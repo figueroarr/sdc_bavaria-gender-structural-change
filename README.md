@@ -1,101 +1,101 @@
-# Datenprojekt: Strukturwandelregionen und Geschlechterverhältnisse
+# Data Project: Structural Change Regions and Gender Disparities in Bavaria
 
-Dieses Projekt untersucht Geschlechterverhältnisse in **96 bayerischen Kreisen** (25 kreisfreie Städte, 71 Landkreise) aus einer datenfeministischen Perspektive — im Querschnitt (**2023**) sowie im **Zehnjahresvergleich (2013–2023)**. Im Mittelpunkt steht die Frage, wie sich geschlechtsspezifische Wanderungs-, Arbeitsmarkt- und Care-Muster in bayerischen Strukturwandelregionen entwickeln und welche Gleichstellungsdimensionen in amtlichen Regionaldaten systematisch fehlen.
-
----
-
-## Zentrale Ergebnisse im Überblick
-
-- **Wanderung (2013–2023):** Männer weisen in allen 96 bayerischen Kreisen höhere Fortzugsraten auf als Frauen (Median 2023: −9,95 je 1.000 Einwohner:innen). Im unkontrollierten Gesamtvergleich unterscheidet sich die Veränderung zwischen 2013 und 2023 nicht signifikant zwischen Strukturwandel- und Vergleichskreisen ($p = 0{,}175$). Im **1:1-Matching strukturell ähnlicher Landkreise** ($n = 12$ Paare) sinkt der Fortzugsrate-Gap in Strukturwandel-Landkreisen hingegen deutlich (Median −4,09 vs. +0,05; $p = 0{,}019$).
-- **Einkommen & Care als flächendeckendes Muster:** Die Lohnlücke (Frauen verdienen im Median rund 85 % der Männerlöhne bzw. ca. −571 €) sowie hohe weibliche Teilzeitquoten betreffen ganz Bayern gleichermaßen und sind kein isoliertes Phänomen einzelner Industrieregionen.
-- **Amtliche Datenlücken:** Unbezahlte Care-Arbeit und Mental Load sind auf Kreisebene nicht messbar; bestehende Infrastrukturquoten erfassen lediglich das Angebot, nicht die tatsächliche Belastungsverteilung.
+This project examines gender disparities across **96 Bavarian districts** (25 independent cities, 71 rural districts) from a data-feminist perspective—both in cross-section (**2023**) and over a **ten-year comparison (2013–2023)**. It investigates how gender-specific migration, labor market, and care patterns evolve in Bavarian regions undergoing industrial structural change, and which dimensions of gender equality remain systematically absent from official regional statistics.
 
 ---
 
-## Projektordner
+## Key Findings at a Glance
 
-- `RawData/` — unveränderte Ausgangsdaten und zugehörige Dokumentation
-- `DatenProjekt_Report/scripts/` — Skripte (`00` bis `20`) zur Bereinigung, Analyse und Visualisierung
-- `DatenProjekt_Report/data/processed/` — verarbeitete Datensätze, GeoJSON und Ergebnistabellen
-- `DatenProjekt_Report/data/metadata/` — Metadaten, Indikatoren-, Kreis- und Branchentabellen
-- `DatenProjekt_Report/figures/` — generierte Abbildungen (`abb1` bis `abb9`, 300 dpi)
-- `DatenProjekt_Report/Report.qmd` — Quarto-Bericht (HTML)
-- `DatenProjekt_Report/midterm.qmd` — Quarto-Midterm-Präsentation (Reveal.js)
-- `Dokumentation/`, `Studien/` — Projektunterlagen, Fachliteratur, Quellen
+- **Migration (2013–2023):** Across all 96 Bavarian districts, men exhibit higher out-migration rates than women (2023 median: −9.95 per 1,000 inhabitants). In the uncontrolled overall comparison, the ten-year shift does not differ significantly between structural-change and comparison districts ($p = 0.175$). However, in **1:1 nearest-neighbor matching of structurally similar rural districts** ($n = 12$ pairs), the out-migration gender gap widens significantly more toward higher male out-migration in structural-change districts (median −4.09 vs. +0.05; $p = 0.019$).
+- **Income & Care as Statewide Patterns:** The gender pay gap (women earn a median of ~85% of men's wages, or roughly −€571/month) and high female part-time employment rates occur uniformly across Bavaria rather than being confined to industrial restructuring regions.
+- **Official Data Gaps:** Unpaid care work and mental load cannot be measured at the district level; existing institutional indicators (childcare coverage, nursing care capacity) capture service supply rather than the actual distribution of unpaid labor.
 
 ---
 
-## Verwendete Ausgangsdaten
+## Repository Structure
 
-Alle Rohdaten liegen in `RawData/` bzw. den zugehörigen Metadaten-Unterordnern und bleiben dort unverändert. Verarbeitete und abgeleitete Dateien werden in `DatenProjekt_Report/data/` abgelegt.
-
-### INKAR — Indikatoren und Karten zur Raum- und Stadtentwicklung
-
-- Quelle: Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR), Ausgabe 07/2025
-- Dateien: `Tabelle 20261007.csv`, `inkar-2.xls` (Querschnitt 2023) sowie INKAR-Zeitreihen-Exporte (2013 und 2023)
-- Liefert: **43 Querschnitts-Indikatoren** (Bevölkerung, Wanderung, Bildung, Ausbildung, Raumstruktur) sowie **Zeitreihen-Indikatoren** (Wanderung, Erwerbsbeteiligung, Teilzeit/Minijobs, Einkommen, Care-Infrastruktur, Prekarität, politische Repräsentation, Sekundärer Sektor)[cite: 2].
-
-### Bundesagentur für Arbeit & Statistik Bayern (Genesis-Online) — Branchenbeschäftigung
-
-- Quellen: Statistik Bayern, Genesis-Online Tabelle `13111-006z` (Stichtag 30.06.2013) und Bundesagentur für Arbeit (Stichtag Juni 2023)
-- Liefert: Sozialversicherungspflichtig Beschäftigte nach Wirtschaftszweigen (WZ08 B–F: Produzierendes Gewerbe inkl. Bau) zur Abgrenzung der **16 bayerischen Strukturwandelregionen**.
-
-### VG250 — Verwaltungsgebiete 1:250 000
-
-- Quelle: Bundesamt für Kartographie und Geodäsie (BKG)[cite: 2]
-- Datei: `vg250_01-01.utm32s.gpkg.ebenen/vg250_ebenen_0101/DE_VG250.gpkg`[cite: 2]
-- Liefert: **Kreisgrenzen** als Geometrien, bundesweit 430 Kreise, davon 96 in Bayern[cite: 2].
-
-### StMWi — Raumstruktur nach LEP-Gebietskategorien
-
-- Quelle: Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie, Stand 1. Juni 2023[cite: 2]
-- Liefert pro Kreis: **Regierungsbezirk**, **LEP-Gebietskategorie** (LR = Ländlicher Raum, VR = Verdichtungsraum) und **RmbH-Status** (Raum mit besonderem Handlungsbedarf)[cite: 2].
-
-Die Quellen werden über die **AGS** (Amtliche Gemeindekennziffer, 5-stellig) zusammengeführt[cite: 2].
+- `RawData/` — Unmodified source datasets and documentation
+- `DatenProjekt_Report/scripts/` — Modular Python pipeline (`00` to `20`) for cleaning, statistical analysis, and visualization
+- `DatenProjekt_Report/data/processed/` — Cleaned datasets, GeoJSON geometries, and analytical result tables
+- `DatenProjekt_Report/data/metadata/` — Metadata catalogs, district classifications, and sector employment tables
+- `DatenProjekt_Report/figures/` — Generated publication-ready figures (`abb1` to `abb9`, 300 dpi)
+- `DatenProjekt_Report/Report.qmd` — Main Quarto report (HTML)
+- `DatenProjekt_Report/midterm.qmd` — Quarto midterm presentation (Reveal.js)
+- `Dokumentation/`, `Studien/` — Project documentation, literature, and references
 
 ---
 
-## Verarbeitungskette
+## Data Sources
 
-Die nummerierten Skripte in `DatenProjekt_Report/scripts/` bauen aufeinander auf und lassen sich gesammelt über `00_run_all.py` ausführen[cite: 2]. Pfade, Schwellenwerte und Parameter sind zentral in `config.py`, gemeinsame Statistikfunktionen (Mann-Whitney-U, Cliff's Delta, Bootstrap, HC3, Benjamini-Hochberg) in `stats_utils.py` gebündelt[cite: 2].
+All raw files reside in `RawData/` or the respective metadata subdirectories and remain unmodified. Processed and derived outputs are stored in `DatenProjekt_Report/data/`.
 
-### Teil A: INKAR-Querschnitt 2023 & Datenlücken
+### INKAR — Indicators and Maps on Spatial and Urban Development
 
-| Skript | Aufgabe | Ausgabe |
+- **Source:** Federal Institute for Research on Building, Urban Affairs and Spatial Development (BBSR), Edition 07/2025
+- **Files:** `Tabelle 20261007.csv`, `inkar-2.xls` (2023 cross-section) and INKAR time-series exports (2013 and 2023)
+- **Provides:** **43 cross-sectional indicators** (demographics, migration, education, vocational training, spatial structure) plus **time-series indicators** (migration, labor force participation, part-time/mini-jobs, median income, childcare & nursing care infrastructure, precariousness, political representation, secondary sector employment).
+
+### Federal Employment Agency (BA) & Bavarian State Office for Statistics (Genesis-Online)
+
+- **Sources:** Genesis-Online Bavaria Table `13111-006z` (as of June 30, 2013) and Federal Employment Agency (as of June 2023)
+- **Provides:** Employees subject to social security contributions by economic sector (`WZ08 B–F`: Manufacturing & Construction) to identify the **16 Bavarian structural-change districts**.
+
+### VG250 — Administrative Areas 1:250,000
+
+- **Source:** Federal Agency for Cartography and Geodesy (BKG)
+- **File:** `vg250_01-01.utm32s.gpkg.ebenen/vg250_ebenen_0101/DE_VG250.gpkg`
+- **Provides:** District boundary geometries (96 districts in Bavaria).
+
+### StMWi — Bavarian Spatial Structure Categories
+
+- **Source:** Bavarian State Ministry of Economic Affairs, Regional Development and Energy (as of June 1, 2023)
+- **Provides:** Administrative district (*Regierungsbezirk*), LEP spatial category (`LR` = Rural Area, `VR` = Urban/Densified Area), and special action area status (`RmbH`).
+
+All sources are joined via the 5-digit Official Municipality Key (**AGS / Kennziffer**).
+
+---
+
+## Processing Pipeline
+
+The numbered scripts in `DatenProjekt_Report/scripts/` run sequentially and can be executed end-to-end via `00_run_all.py`. Paths, thresholds, and parameters are centralized in `config.py`, while shared statistical routines (Mann-Whitney U, Cliff's Delta, bootstrap confidence intervals, HC3-robust OLS/ANCOVA, Benjamini-Hochberg FDR correction) are implemented in `stats_utils.py`.
+
+### Part A: 2023 Cross-Section & Data Gap Audit
+
+| Script | Description | Output |
 |---|---|---|
-| `01_bereinige_inkar.py` | Liest die INKAR-CSV, vereinheitlicht AGS, wandelt deutsche Zahlenformate, prüft auf doppelte AGS und fehlende Werte[cite: 2] | `processed/inkar_bayern_2023_bereinigt.csv`[cite: 2] |
-| `02_erstelle_metadaten.py` | Erstellt Indikatoren- und Kreisliste aus den bereinigten Daten[cite: 2] | `metadata/indikatorenliste.csv`, `metadata/kreisliste.csv`[cite: 2] |
-| `02b_ergaenze_indikatorenliste.py` | Gleicht CSV und INKAR-Metadaten ab, ergänzt Einheit, Geschlechtsbezug, Berechnung, Datenhinweise[cite: 2] | `metadata/indikatorenliste_final.csv`[cite: 2] |
-| `03_erstelle_stmwi_raumstruktur.py` | Ordnet jedem Kreis Regierungsbezirk, LEP-Kategorie (LR/VR) und RmbH-Status zu[cite: 2] | `metadata/stmwi_raumstruktur_2023.csv`[cite: 2] |
-| `04_erstelle_master.py` | Führt INKAR, Kreisliste und Raumstruktur über den AGS zusammen[cite: 2] | `processed/inkar_bayern_2023_master.csv`[cite: 2] |
-| `05_validieren_master.py` | Prüft 96 Kreise, AGS-Eindeutigkeit, Kreistyp, Metadaten-Vollständigkeit (`VALIDIERUNG BESTANDEN`)[cite: 2] | `processed/inkar_bayern_2023_master_validiert.csv`[cite: 2] |
-| `06_erstelle_geojson.py` | Verbindet Master mit VG250-Geometrien, vereinfacht Grenzen, exportiert nach WGS84[cite: 2] | `processed/bayern_kreise_2023.geojson`[cite: 2] |
-| `07_analysiere_gender_gaps.py` | Berechnet Gender-Gaps (Frauen − Männer) pro Kreis und Regionstyp (2023)[cite: 2] | `processed/analyse_gaps_kreise.csv`, `analyse_gaps_regionen.csv`, `analyse_rankings.csv`[cite: 2] |
-| `08_analysiere_datenluecken.py` | Quantifiziert, welche Gleichstellungsdimensionen in den Daten vorliegen und welche fehlen[cite: 2] | `processed/analyse_datenluecken.csv`[cite: 2] |
+| `01_bereinige_inkar.py` | Cleans INKAR CSV, standardizes AGS codes, converts German decimal formats, checks duplicates & missing values | `processed/inkar_bayern_2023_bereinigt.csv` |
+| `02_erstelle_metadaten.py` | Extracts indicator and district lists from cleaned data | `metadata/indikatorenliste.csv`, `metadata/kreisliste.csv` |
+| `02b_ergaenze_indikatorenliste.py` | Reconciles CSV with INKAR metadata (`.xls`), adds units, gender breakdown, and methodological notes | `metadata/indikatorenliste_final.csv` |
+| `03_erstelle_stmwi_raumstruktur.py` | Assigns administrative region, LEP category (`LR`/`VR`), and `RmbH` status | `metadata/stmwi_raumstruktur_2023.csv` |
+| `04_erstelle_master.py` | Merges INKAR, district list, and spatial structure via AGS | `processed/inkar_bayern_2023_master.csv` |
+| `05_validieren_master.py` | Validates 96 districts, AGS uniqueness, district types, and completeness (`VALIDIERUNG BESTANDEN`) | `processed/inkar_bayern_2023_master_validiert.csv` |
+| `06_erstelle_geojson.py` | Joins master data with VG250 geometries, simplifies polygons, exports to WGS84 | `processed/bayern_kreise_2023.geojson` |
+| `07_analysiere_gender_gaps.py` | Computes gender gaps (Women − Men) by district and spatial type (2023) | `processed/analyse_gaps_kreise.csv`, `analyse_gaps_regionen.csv`, `analyse_rankings.csv` |
+| `08_analysiere_datenluecken.py` | Quantifies which equality dimensions are present vs. missing in official data | `processed/analyse_datenluecken.csv` |
 
-### Teil B: Branchenstruktur & Strukturwandel-Definition (2013–2023)
+### Part B: Sectoral Employment & Structural Change Definition (2013–2023)
 
-| Skript | Aufgabe | Ausgabe |
+| Script | Description | Output |
 |---|---|---|
-| `09_extrahiere_ba_2013.py` | Lädt und bereinigt Genesis-Branchendaten (30.06.2013, Tab. `13111-006z`) inkl. lokalem Cache | `metadata/Branchenstruktur_2013/branchen_2013_bereinigt.csv` |
-| `10_extrahiere_ba_2023.py` | Harmonisiert grobe und detaillierte BA-Branchenstrukturen (Juni 2023) auf WZ08-Gruppen | `metadata/Branchenstruktur_BA/branchen_2023_bereinigt.csv` |
-| `11_berechne_strukturwandel.py` | Berechnet Anteils- und absolute Beschäftigungsveränderungen in WZ08 B–F (2013–2023) | `processed/strukturwandel_2013_2023.csv` |
-| `12_analysiere_strukturwandel.py` | Deskriptive Übersicht des sektoralen Wandels (Anteilsverlust vs. Dienstleistungs-Boom) | Konsolenauswertung |
-| `13_integriere_master_strukturwandel.py` | Definiert Strukturwandelregionen (Anteilsrückgang $\le -2\text{ Pp}$ & absoluter Jobverlust) | `processed/inkar_bayern_2023_master_final.csv` |
-| `14_vergleiche_gender_gaps.py` | Vergleicht 2023er Wanderungs-Gaps zwischen Strukturwandel- und Vergleichskreisen | `processed/analyse_strukturwandel_vergleich.csv` |
+| `09_extrahiere_ba_2013.py` | Fetches and cleans Genesis sector data (June 30, 2013, Table `13111-006z`) with local caching | `metadata/Branchenstruktur_2013/branchen_2013_bereinigt.csv` |
+| `10_extrahiere_ba_2023.py` | Harmonizes coarse and detailed BA sector classifications (June 2023) into WZ08 groups | `metadata/Branchenstruktur_BA/branchen_2023_bereinigt.csv` |
+| `11_berechne_strukturwandel.py` | Computes percentage-point share shifts and absolute employment changes in WZ08 B–F (2013–2023) | `processed/strukturwandel_2013_2023.csv` |
+| `12_analysiere_strukturwandel.py` | Descriptive overview separating true industrial job losses from service-sector growth | Console summary |
+| `13_integriere_master_strukturwandel.py` | Defines structural-change districts (share drop $\le -2\text{ pp}$ & absolute job loss) | `processed/inkar_bayern_2023_master_final.csv` |
+| `14_vergleiche_gender_gaps.py` | Compares 2023 migration gender gaps between structural-change and comparison districts | `processed/analyse_strukturwandel_vergleich.csv` |
 
-### Teil C: Zeitvergleich (2013–2023), Robustheit, Care & Visualisierungen
+### Part C: Ten-Year Comparison (2013–2023), Robustness, Care & Visualizations
 
-| Skript | Aufgabe | Ausgabe |
+| Script | Description | Output |
 |---|---|---|
-| `15_lese_inkar_zeitreihe.py` | Konvertiert INKAR-Zeitreihen (2013/2023) in eine einheitliche Panel-Tabelle (`<Indikator>__<Jahr>`) | `processed/inkar_bayern_zeitreihe.csv`, `inkar_zeitreihe_indikatoren.csv` |
-| `16_gaps_zeitreihe.py` | Berechnet Gap-Veränderungen (2013–2023), Ausreißer-Filter und ANCOVA-Modelle (HC3) | `processed/gaps_zeitreihe_kreise.csv`, `analyse_gaps_zeitreihe.csv`, `analyse_gaps_ancova.csv` |
-| `17_strukturwandel_inkar.py` | Unabhängige Robustheitsprüfung über den INKAR-Indikator *Sekundärer Sektor* | `processed/strukturwandel_inkar_kreise.csv`, `analyse_strukturwandel_inkar.csv` |
-| `18_care_einkommen_prekaritaet.py` | Untersucht Verdienstabstand (2023), Kita-/Pflege-Ausbau (2013–2023) und Prekaritätsindikatoren | `processed/analyse_care_einkommen_gruppen.csv`, `analyse_care_einkommen_spearman.csv` |
-| `19_kontrolle_hochschule_stadtland.py` | Kontrolliert auf Stadt-Land & Hochschulstandorte (OLS/ANCOVA mit HC3 sowie 1:1-Landkreis-Matching) | `processed/analyse_kontrolle_regression.csv`, `analyse_kontrolle_matching.csv` |
-| `20_erstelle_visualisierungen.py` | Erzeugt alle 9 Abbildungen (`abb1` bis `abb9`, 300 dpi) für den Bericht | `figures/abb1_*.png` bis `figures/abb9_*.png` |
+| `15_lese_inkar_zeitreihe.py` | Converts INKAR time series (2013/2023) into a unified panel table (`<Indicator>__<Year>`) | `processed/inkar_bayern_zeitreihe.csv`, `inkar_zeitreihe_indikatoren.csv` |
+| `16_gaps_zeitreihe.py` | Computes 10-year gap changes (2013–2023), MAD outlier filters, and HC3-robust ANCOVA models | `processed/gaps_zeitreihe_kreise.csv`, `analyse_gaps_zeitreihe.csv`, `analyse_gaps_ancova.csv` |
+| `17_strukturwandel_inkar.py` | Independent robustness check using the INKAR *Secondary Sector* indicator | `processed/strukturwandel_inkar_kreise.csv`, `analyse_strukturwandel_inkar.csv` |
+| `18_care_einkommen_prekaritaet.py` | Analyzes gender pay gap (2023), childcare/eldercare changes (2013–2023), and precarious employment | `processed/analyse_care_einkommen_gruppen.csv`, `analyse_care_einkommen_spearman.csv` |
+| `19_kontrolle_hochschule_stadtland.py` | Controls for urban-rural structure & university towns (HC3 OLS/ANCOVA and 1:1 district matching) | `processed/analyse_kontrolle_regression.csv`, `analyse_kontrolle_matching.csv` |
+| `20_erstelle_visualisierungen.py` | Generates all 9 publication-ready figures (`abb1` to `abb9`, 300 dpi) | `figures/abb1_*.png` to `figures/abb9_*.png` |
 
-### Pipeline ausführen
+### Running the Pipeline
 
 ```bash
 cd DatenProjekt_Report/scripts
