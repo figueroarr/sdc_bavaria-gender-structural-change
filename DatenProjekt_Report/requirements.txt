@@ -1,0 +1,22 @@
+cat << 'EOF' > requirements.txt
+# Kern-Bibliotheken für Datenverarbeitung und Numerik (Skripte 01-19)
+numpy>=1.26.0,<3.0.0
+pandas>=2.1.0,<3.0.0
+
+# Statistische Tests, Bootstrap, FDR (Benjamini-Hochberg) & Matching (Skripte 14, 16-19)
+scipy>=1.11.0,<2.0.0
+
+# Excel-Unterstützung für INKAR- und StMWi-Metadaten (Skripte 01-03)
+openpyxl>=3.1.0,<4.0.0
+xlrd>=2.0.1,<3.0.0
+
+# GENESIS-Online API-Download (Skripte 09, 10)
+requests>=2.31.0,<3.0.0
+
+# Visualisierung & Export der Abbildungen (Skript 14 & Plots)
+matplotlib>=3.8.0,<4.0.0
+
+# Geodaten-Aufbereitung für Bayern-Karten (Skript 06 & Kartenplots)
+geopandas>=0.14.0,<2.0.0
+shapely>=2.0.0,<3.0.0
+EOF

@@ -1,0 +1,13 @@
+﻿SW_Kennziffer;SW_Landkreis;SW_Gap_Veränderung;SW_Studierende;SW_LEP;Kontroll_Kennziffer;Kontroll_Landkreis;Kontroll_Gap_Veränderung;Kontroll_Studierende;Kontroll_LEP;Paar_Differenz;Distanz_z
+09182;Miesbach;-1.0900;0.0000;LR;09773;Dillingen a.d.Donau;1.5400;0.0000;LR;-2.6300;0.0054
+09183;Mühldorf a.Inn;-18.2400;7.8400;LR;09185;Neuburg-Schrobenhausen;-4.5300;2.8400;LR;-13.7100;0.3129
+09187;Rosenheim;-0.1400;1.0500;LR;09373;Neumarkt i.d.OPf.;-2.0200;0.0000;LR;1.8800;0.1135
+09190;Weilheim-Schongau;-2.3300;0.0000;LR;09577;Weißenburg-Gunzenhausen;0.3800;1.3400;LR;-2.7100;0.0735
+09275;Passau;-4.0600;0.0000;LR;09189;Traunstein;0.8300;0.0000;LR;-4.8900;0.0054
+09375;Regensburg;-4.0000;0.0000;LR;09172;Berchtesgadener Land;0.1500;0.0000;LR;-4.1500;0.2179
+09471;Bamberg;-9.7900;0.0000;LR;09673;Rhön-Grabfeld;-5.9700;0.0000;LR;-3.8200;0.0363
+09473;Coburg;-6.4300;0.0000;LR;09780;Oberallgäu;-3.0100;0.0000;LR;-3.4200;0.0091
+09479;Wunsiedel i.Fichtelgebirge;-4.1200;0.0000;LR;09672;Bad Kissingen;-2.2900;0.0000;LR;-1.8300;0.0109
+09771;Aichach-Friedberg;7.4800;0.0000;LR;09779;Donau-Ries;1.0000;0.0000;LR;6.4800;0.0091
+09775;Neu-Ulm;-19.6400;30.0300;VR;09188;Starnberg;-0.0500;15.2200;VR;-19.5900;1.3460
+09778;Unterallgäu;-8.0800;0.0000;LR;09374;Neustadt a.d.Waldnaab;4.2900;0.0000;LR;-12.3700;0.0054

@@ -814,6 +814,45 @@ print(
 )
 
 
+# ------------------------------------------------------------
+# Plausibilität: Verdichtungsraum UND RmbH
+#
+# Die Vergleiche oben prüfen nur, ob der Merge korrekt lief; LR/VR/RmbH
+# stammen aus derselben handgepflegten Liste (Skript 03) und sind damit
+# nicht unabhängig kontrolliert. Diese Kombination ist ungewöhnlich und
+# sollte einmal gegen die offizielle StMWi-Tabelle geprüft werden.
+# ------------------------------------------------------------
+
+vr_und_rmbh = master[
+    (master["lep_gebietskategorie"] == "VR")
+    & (master["rmbh"] == "Ja")
+]
+
+if vr_und_rmbh.empty:
+
+    print(
+        "\n  OK       Keine Kreise, die zugleich VR und RmbH sind"
+    )
+
+else:
+
+    print(
+        f"\n  HINWEIS  {len(vr_und_rmbh)} Kreise sind zugleich "
+        "VR und RmbH (an der StMWi-Tabelle prüfen):"
+    )
+
+    print(
+        vr_und_rmbh[
+            ["Kennziffer", "kreisname"]
+        ].to_string(index=False)
+    )
+
+    warnungen.append(
+        f"{len(vr_und_rmbh)} Kreise zugleich VR und RmbH "
+        "(manuell gegen StMWi-Tabelle prüfen)"
+    )
+
+
 # ============================================================
 # 4.8 Fehlende wichtige Metadaten
 # ============================================================

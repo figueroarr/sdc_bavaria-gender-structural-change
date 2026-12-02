@@ -1,0 +1,28 @@
+﻿Definition;Zielgröße;Teilmenge;n Ja;n Nein;Median Ja;Median Nein;Differenz (Mittel);CI95 unten;CI95 oben;Mann-Whitney p;Cliffs delta;q (BH)
+strukturwandelregion;Fortzugsrate-Gap Veränderung;alle Kreise;16;74;-4.0900;-3.2400;-6.0506;-19.5225;3.1309;0.1751;-0.2179;0.2626
+strukturwandelregion;Zuzugsrate-Gap Veränderung;alle Kreise;16;74;-7.5350;-5.3800;-5.1247;-18.8902;4.1320;0.3342;-0.1554;0.3342
+strukturwandelregion;Fortzugsrate F/M Veränderung;alle Kreise;16;74;-0.0693;-0.0275;-0.0367;-0.1070;0.0265;0.1620;-0.2247;0.2626
+strukturwandelregion;Fortzugsrate-Gap Veränderung;nur Landkreise;12;57;-4.0900;-3.1500;0.3446;-4.7369;5.4634;0.2511;-0.2135;0.4954
+strukturwandelregion;Zuzugsrate-Gap Veränderung;nur Landkreise;12;57;-6.6400;-5.6800;1.7054;-2.7580;6.7232;0.8062;-0.0468;0.8062
+strukturwandelregion;Fortzugsrate F/M Veränderung;nur Landkreise;12;57;-0.0693;-0.0380;-0.0081;-0.0668;0.0550;0.3302;-0.1813;0.4954
+strukturwandelregion;Fortzugsrate-Gap Veränderung;ohne Ausreißer;14;67;-4.0300;-2.6600;-2.5796;-6.4140;1.0667;0.1753;-0.2324;0.2630
+strukturwandelregion;Zuzugsrate-Gap Veränderung;ohne Ausreißer;14;67;-6.6400;-4.4000;-1.3332;-5.0931;2.4876;0.3586;-0.1578;0.3586
+strukturwandelregion;Fortzugsrate F/M Veränderung;ohne Ausreißer;14;67;-0.0531;-0.0233;-0.0308;-0.0797;0.0184;0.1527;-0.2452;0.2630
+sw_inkar_quartil;Fortzugsrate-Gap Veränderung;alle Kreise;23;69;-4.0000;-3.3300;-7.6875;-18.5207;0.7466;0.1582;-0.1979;0.1582
+sw_inkar_quartil;Zuzugsrate-Gap Veränderung;alle Kreise;23;69;-9.5900;-4.9500;-7.7259;-17.6889;-0.1170;0.0259;-0.3119;0.0778
+sw_inkar_quartil;Fortzugsrate F/M Veränderung;alle Kreise;23;69;-0.0674;-0.0281;-0.0571;-0.1223;0.0005;0.0548;-0.2691;0.0822
+sw_inkar_quartil;Fortzugsrate-Gap Veränderung;nur Landkreise;18;53;-3.9150;-3.1500;-4.8021;-13.4008;1.9025;0.1405;-0.2348;0.1405
+sw_inkar_quartil;Zuzugsrate-Gap Veränderung;nur Landkreise;18;53;-10.1300;-4.5900;-5.4610;-12.1726;-0.2450;0.0105;-0.4067;0.0316
+sw_inkar_quartil;Fortzugsrate F/M Veränderung;nur Landkreise;18;53;-0.0677;-0.0380;-0.0488;-0.1170;0.0091;0.0672;-0.2914;0.1007
+sw_inkar_quartil;Fortzugsrate-Gap Veränderung;ohne Ausreißer;19;64;-3.7700;-2.8700;-0.9345;-3.6931;1.6099;0.4416;-0.1176;0.4416
+sw_inkar_quartil;Zuzugsrate-Gap Veränderung;ohne Ausreißer;19;64;-8.3000;-4.4950;-2.3552;-5.0318;0.2976;0.0746;-0.2714;0.1917
+sw_inkar_quartil;Fortzugsrate F/M Veränderung;ohne Ausreißer;19;64;-0.0600;-0.0253;-0.0280;-0.0655;0.0073;0.1278;-0.2319;0.1917
+sw_inkar_3pp;Fortzugsrate-Gap Veränderung;alle Kreise;35;57;-3.7700;-3.5500;-3.4718;-11.1307;2.7637;0.7814;-0.0351;0.7845
+sw_inkar_3pp;Zuzugsrate-Gap Veränderung;alle Kreise;35;57;-7.9200;-5.0800;-3.5075;-10.6091;2.1864;0.3148;-0.1258;0.7845
+sw_inkar_3pp;Fortzugsrate F/M Veränderung;alle Kreise;35;57;-0.0482;-0.0420;-0.0178;-0.0697;0.0308;0.7845;-0.0346;0.7845
+sw_inkar_3pp;Fortzugsrate-Gap Veränderung;nur Landkreise;28;43;-3.4600;-3.5500;-1.1836;-7.6481;4.2480;0.8369;-0.0299;0.9765
+sw_inkar_3pp;Zuzugsrate-Gap Veränderung;nur Landkreise;28;43;-7.5000;-4.6800;-1.6353;-6.7804;3.2194;0.2713;-0.1561;0.8139
+sw_inkar_3pp;Fortzugsrate F/M Veränderung;nur Landkreise;28;43;-0.0541;-0.0444;-0.0038;-0.0610;0.0499;0.9765;0.0050;0.9765
+sw_inkar_3pp;Fortzugsrate-Gap Veränderung;ohne Ausreißer;31;52;-3.0100;-3.1650;-0.0589;-2.3826;2.2467;0.9775;-0.0043;0.9775
+sw_inkar_3pp;Zuzugsrate-Gap Veränderung;ohne Ausreißer;31;52;-7.0700;-4.6350;-0.8820;-3.2955;1.6355;0.3636;-0.1203;0.9775
+sw_inkar_3pp;Fortzugsrate F/M Veränderung;ohne Ausreißer;31;52;-0.0170;-0.0280;-0.0060;-0.0418;0.0293;0.9362;-0.0112;0.9775

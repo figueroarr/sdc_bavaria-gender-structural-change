@@ -1,0 +1,28 @@
+﻿Zielgröße;Teilmenge;term;koeff;se_hc3;t;p;ci95_unten;ci95_oben;n
+Fortzugsrate-Gap 2023;alle Kreise;Konstante;-9.2559;3.6271;-2.5519;0.0125;-16.4651;-2.0467;90
+Fortzugsrate-Gap 2023;alle Kreise;Strukturwandel (Ja=1);-5.8419;6.0769;-0.9613;0.3391;-17.9204;6.2366;90
+Fortzugsrate-Gap 2023;alle Kreise;Fortzugsrate-Gap 2013;0.5953;0.3597;1.6549;0.1016;-0.1197;1.3104;90
+Zuzugsrate-Gap 2023;alle Kreise;Konstante;-12.4803;3.1022;-4.0231;0.0001;-18.6463;-6.3144;90
+Zuzugsrate-Gap 2023;alle Kreise;Strukturwandel (Ja=1);-5.4319;6.3979;-0.8490;0.3982;-18.1484;7.2847;90
+Zuzugsrate-Gap 2023;alle Kreise;Zuzugsrate-Gap 2013;0.5677;0.2507;2.2646;0.0260;0.0694;1.0660;90
+Fortzugsrate F/M 2023;alle Kreise;Konstante;0.4886;0.1370;3.5662;0.0006;0.2163;0.7610;90
+Fortzugsrate F/M 2023;alle Kreise;Strukturwandel (Ja=1);-0.0319;0.0316;-1.0071;0.3167;-0.0947;0.0310;90
+Fortzugsrate F/M 2023;alle Kreise;Fortzugsrate F/M 2013;0.3557;0.1691;2.1039;0.0383;0.0197;0.6917;90
+Fortzugsrate-Gap 2023;nur Landkreise;Konstante;-7.2762;3.8843;-1.8732;0.0655;-15.0315;0.4791;69
+Fortzugsrate-Gap 2023;nur Landkreise;Strukturwandel (Ja=1);0.3127;2.8793;0.1086;0.9138;-5.4359;6.0613;69
+Fortzugsrate-Gap 2023;nur Landkreise;Fortzugsrate-Gap 2013;0.8575;0.4334;1.9786;0.0520;-0.0078;1.7228;69
+Zuzugsrate-Gap 2023;nur Landkreise;Konstante;-10.5236;2.6894;-3.9130;0.0002;-15.8933;-5.1540;69
+Zuzugsrate-Gap 2023;nur Landkreise;Strukturwandel (Ja=1);1.2034;2.6063;0.4617;0.6458;-4.0004;6.4071;69
+Zuzugsrate-Gap 2023;nur Landkreise;Zuzugsrate-Gap 2013;0.7484;0.2103;3.5587;0.0007;0.3285;1.1682;69
+Fortzugsrate F/M 2023;nur Landkreise;Konstante;0.4613;0.1497;3.0811;0.0030;0.1624;0.7602;69
+Fortzugsrate F/M 2023;nur Landkreise;Strukturwandel (Ja=1);-0.0116;0.0297;-0.3916;0.6966;-0.0710;0.0477;69
+Fortzugsrate F/M 2023;nur Landkreise;Fortzugsrate F/M 2013;0.3807;0.1843;2.0654;0.0428;0.0127;0.7488;69
+Fortzugsrate-Gap 2023;ohne Ausreißer;Konstante;-4.1331;0.8211;-5.0334;0.0000;-5.7678;-2.4983;81
+Fortzugsrate-Gap 2023;ohne Ausreißer;Strukturwandel (Ja=1);-2.5407;2.1048;-1.2071;0.2311;-6.7310;1.6497;81
+Fortzugsrate-Gap 2023;ohne Ausreißer;Fortzugsrate-Gap 2013;0.8100;0.0896;9.0447;0.0000;0.6317;0.9883;81
+Zuzugsrate-Gap 2023;ohne Ausreißer;Konstante;-8.1878;0.9423;-8.6890;0.0000;-10.0638;-6.3118;81
+Zuzugsrate-Gap 2023;ohne Ausreißer;Strukturwandel (Ja=1);-1.6620;2.0182;-0.8235;0.4127;-5.6799;2.3559;81
+Zuzugsrate-Gap 2023;ohne Ausreißer;Zuzugsrate-Gap 2013;0.7004;0.0804;8.7106;0.0000;0.5403;0.8605;81
+Fortzugsrate F/M 2023;ohne Ausreißer;Konstante;0.3487;0.0757;4.6031;0.0000;0.1979;0.4995;81
+Fortzugsrate F/M 2023;ohne Ausreißer;Strukturwandel (Ja=1);-0.0298;0.0253;-1.1775;0.2426;-0.0802;0.0206;81
+Fortzugsrate F/M 2023;ohne Ausreißer;Fortzugsrate F/M 2013;0.5526;0.0915;6.0413;0.0000;0.3705;0.7348;81

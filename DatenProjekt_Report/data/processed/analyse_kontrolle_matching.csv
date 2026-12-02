@@ -1,0 +1,2 @@
+﻿Vergleich;n_ja;n_nein;mittel_ja;mittel_nein;median_ja;median_nein;diff_mittel;diff_median;ci95_unten;ci95_oben;p_mannwhitney;cliffs_delta;p_wilcoxon_gepaart
+1:1 Matched Landkreise;12;12;-5.8700;-0.8067;-4.0900;0.0500;-5.0633;-4.1400;-9.4767;-0.7650;0.0194;-0.5694;0.0269

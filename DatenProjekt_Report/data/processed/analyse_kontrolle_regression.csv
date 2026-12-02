@@ -1,0 +1,38 @@
+﻿Modell;Teilmenge;term;koeff;se_hc3;t;p;ci95_unten;ci95_oben;n
+M1: Baseline (nur SW);alle Kreise;Konstante;-5.7069;1.3923;-4.0988;0.0001;-8.4738;-2.9399;90
+M1: Baseline (nur SW);alle Kreise;Strukturwandel (Ja=1);-6.0506;6.2128;-0.9739;0.3328;-18.3972;6.2960;90
+M2: + Kreistyp, LEP & Studierende;alle Kreise;Konstante;-5.9379;2.2214;-2.6731;0.0090;-10.3546;-1.5212;90
+M2: + Kreistyp, LEP & Studierende;alle Kreise;Strukturwandel (Ja=1);-4.9276;5.9782;-0.8243;0.4121;-16.8138;6.9586;90
+M2: + Kreistyp, LEP & Studierende;alle Kreise;Kreisfreie Stadt;5.0217;4.7245;1.0629;0.2908;-4.3719;14.4152;90
+M2: + Kreistyp, LEP & Studierende;alle Kreise;Ländlicher Raum (LR);1.4120;3.2990;0.4280;0.6697;-5.1473;7.9713;90
+M2: + Kreistyp, LEP & Studierende;alle Kreise;Studierende;-0.0755;0.0634;-1.1905;0.2372;-0.2015;0.0506;90
+M3: ANCOVA (Gap 2023 + Kontrollen);alle Kreise;Konstante;-11.8474;6.0152;-1.9696;0.0522;-23.8093;0.1145;90
+M3: ANCOVA (Gap 2023 + Kontrollen);alle Kreise;Strukturwandel (Ja=1);-4.8521;5.8260;-0.8328;0.4073;-16.4377;6.7336;90
+M3: ANCOVA (Gap 2023 + Kontrollen);alle Kreise;Fortzugsrate-Gap 2013;0.4343;0.5458;0.7956;0.4285;-0.6512;1.5197;90
+M3: ANCOVA (Gap 2023 + Kontrollen);alle Kreise;Kreisfreie Stadt;1.7190;5.6479;0.3044;0.7616;-9.5124;12.9504;90
+M3: ANCOVA (Gap 2023 + Kontrollen);alle Kreise;Ländlicher Raum (LR);3.4461;4.3883;0.7853;0.4345;-5.2805;12.1727;90
+M3: ANCOVA (Gap 2023 + Kontrollen);alle Kreise;Studierende;-0.0646;0.0599;-1.0779;0.2842;-0.1836;0.0545;90
+M1: Baseline (nur SW);ohne Ausreißer;Konstante;-2.4933;0.5158;-4.8342;0.0000;-3.5199;-1.4667;81
+M1: Baseline (nur SW);ohne Ausreißer;Strukturwandel (Ja=1);-2.5796;2.0781;-1.2413;0.2182;-6.7159;1.5567;81
+M2: + Kreistyp, LEP & Studierende;ohne Ausreißer;Konstante;-1.8257;1.2579;-1.4514;0.1508;-4.3311;0.6796;81
+M2: + Kreistyp, LEP & Studierende;ohne Ausreißer;Strukturwandel (Ja=1);-2.3240;2.2358;-1.0394;0.3019;-6.7769;2.1290;81
+M2: + Kreistyp, LEP & Studierende;ohne Ausreißer;Kreisfreie Stadt;0.8750;2.1933;0.3989;0.6911;-3.4933;5.2433;81
+M2: + Kreistyp, LEP & Studierende;ohne Ausreißer;Ländlicher Raum (LR);-1.2612;1.5495;-0.8140;0.4182;-4.3473;1.8248;81
+M2: + Kreistyp, LEP & Studierende;ohne Ausreißer;Studierende;0.0011;0.0172;0.0659;0.9476;-0.0332;0.0354;81
+M3: ANCOVA (Gap 2023 + Kontrollen);ohne Ausreißer;Konstante;-3.4812;1.4200;-2.4516;0.0165;-6.3100;-0.6525;81
+M3: ANCOVA (Gap 2023 + Kontrollen);ohne Ausreißer;Strukturwandel (Ja=1);-2.4738;2.2319;-1.1084;0.2712;-6.9200;1.9723;81
+M3: ANCOVA (Gap 2023 + Kontrollen);ohne Ausreißer;Fortzugsrate-Gap 2013;0.8288;0.1033;8.0261;0.0000;0.6231;1.0345;81
+M3: ANCOVA (Gap 2023 + Kontrollen);ohne Ausreißer;Kreisfreie Stadt;-0.1696;2.2201;-0.0764;0.9393;-4.5922;4.2529;81
+M3: ANCOVA (Gap 2023 + Kontrollen);ohne Ausreißer;Ländlicher Raum (LR);-0.7111;1.5682;-0.4534;0.6516;-3.8351;2.4130;81
+M3: ANCOVA (Gap 2023 + Kontrollen);ohne Ausreißer;Studierende;0.0025;0.0177;0.1438;0.8860;-0.0327;0.0378;81
+M1: Baseline (nur SW);nur Landkreise;Konstante;-6.2146;1.6742;-3.7120;0.0004;-9.5562;-2.8729;69
+M1: Baseline (nur SW);nur Landkreise;Strukturwandel (Ja=1);0.3446;2.8147;0.1224;0.9029;-5.2736;5.9627;69
+M2: + Kreistyp, LEP & Studierende;nur Landkreise;Konstante;-4.6915;3.2866;-1.4274;0.1582;-11.2553;1.8724;69
+M2: + Kreistyp, LEP & Studierende;nur Landkreise;Strukturwandel (Ja=1);0.2742;3.0228;0.0907;0.9280;-5.7628;6.3112;69
+M2: + Kreistyp, LEP & Studierende;nur Landkreise;Ländlicher Raum (LR);-1.3024;4.0666;-0.3203;0.7498;-9.4239;6.8192;69
+M2: + Kreistyp, LEP & Studierende;nur Landkreise;Studierende;-0.0798;0.2406;-0.3317;0.7412;-0.5604;0.4007;69
+M3: ANCOVA (Gap 2023 + Kontrollen);nur Landkreise;Konstante;-7.1535;4.2319;-1.6904;0.0958;-15.6076;1.3006;69
+M3: ANCOVA (Gap 2023 + Kontrollen);nur Landkreise;Strukturwandel (Ja=1);-0.0049;2.9723;-0.0017;0.9987;-5.9427;5.9329;69
+M3: ANCOVA (Gap 2023 + Kontrollen);nur Landkreise;Fortzugsrate-Gap 2013;0.7391;0.5959;1.2403;0.2194;-0.4514;1.9296;69
+M3: ANCOVA (Gap 2023 + Kontrollen);nur Landkreise;Ländlicher Raum (LR);-0.4187;3.5431;-0.1182;0.9063;-7.4969;6.6595;69
+M3: ANCOVA (Gap 2023 + Kontrollen);nur Landkreise;Studierende;-0.1017;0.2526;-0.4028;0.6884;-0.6063;0.4028;69

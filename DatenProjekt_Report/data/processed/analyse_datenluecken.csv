@@ -1,12 +1,12 @@
-﻿dimension;geschlechterdifferenziert;nur gesamt;gesamt
-Bildung und Ausbildung;10;5;15
-Bevölkerung und Demografie;2;8;10
-Wanderung und Mobilität;8;2;10
-Raumstruktur;0;6;6
-Geschlechterstruktur;2;0;2
-Einkommen / Gender Pay Gap;0;0;0
-Erwerbsbeteiligung / Beschäftigung;0;0;0
-Care-Arbeit / Pflege;0;0;0
-Mental Load;0;0;0
-Ehrenamt;0;0;0
-Alltagsmobilität / Wegezeiten;0;0;0
+﻿dimension;geschlechterdifferenziert;nur gesamt;gesamt;status
+Bildung und Ausbildung;10;5;15;in der Auswahl vorhanden
+Bevölkerung und Demografie;2;8;10;in der Auswahl vorhanden
+Wanderung und Mobilität;8;2;10;in der Auswahl vorhanden
+Raumstruktur;0;6;6;in der Auswahl vorhanden
+Geschlechterstruktur;2;0;2;in der Auswahl vorhanden
+Einkommen / Gender Pay Gap;0;0;0;nicht in der INKAR-Auswahl - vor der Aussage 'nicht verfügbar' in INKAR/Regionaldatenbank prüfen
+Erwerbsbeteiligung / Beschäftigung;0;0;0;nicht in der INKAR-Auswahl - vor der Aussage 'nicht verfügbar' in INKAR/Regionaldatenbank prüfen
+Care-Arbeit / Pflege;0;0;0;"unbezahlte Care-Arbeit nicht erfasst; Teilaspekte (Betreuungsquoten, Pflegestatistik) prüfen"
+Mental Load;0;0;0;in der amtlichen Statistik nicht (oder nicht kreisscharf) erfasst - Annahme, mit Quelle belegen
+Ehrenamt;0;0;0;in der amtlichen Statistik nicht (oder nicht kreisscharf) erfasst - Annahme, mit Quelle belegen
+Alltagsmobilität / Wegezeiten;0;0;0;nicht in der INKAR-Auswahl - vor der Aussage 'nicht verfügbar' in INKAR/Regionaldatenbank prüfen

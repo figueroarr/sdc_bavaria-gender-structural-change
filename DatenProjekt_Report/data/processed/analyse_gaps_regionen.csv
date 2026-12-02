@@ -1,8 +1,6 @@
 ﻿regionstyp;mittelwert;median;n;merkmal;familie
 LR;-1.4660869565217391;-0.25;69;lep_gebietskategorie;Außenwanderungssaldo
 VR;-7.14111111111111;-1.25;27;lep_gebietskategorie;Außenwanderungssaldo
-LR;433.59420289855075;580.0;69;lep_gebietskategorie;Bevölkerung
-VR;3108.1481481481483;1696.0;27;lep_gebietskategorie;Bevölkerung
 LR;-2.9715942028985505;-4.18;69;lep_gebietskategorie;Binnenwanderungssaldo
 VR;3.197777777777778;-3.19;27;lep_gebietskategorie;Binnenwanderungssaldo
 LR;-13.774057971014493;-9.619999999999997;69;lep_gebietskategorie;Fortzugsrate
@@ -19,8 +17,6 @@ LR;-18.21159420289855;-15.759999999999998;69;lep_gebietskategorie;Zuzugsrate
 VR;-25.437037037037037;-18.919999999999995;27;lep_gebietskategorie;Zuzugsrate
 Ja;-1.3385714285714287;-0.33000000000000007;42;rmbh;Außenwanderungssaldo
 Nein;-4.402777777777778;-0.2550000000000001;54;rmbh;Außenwanderungssaldo
-Ja;677.5952380952381;684.5;42;rmbh;Bevölkerung
-Nein;1581.0925925925926;947.0;54;rmbh;Bevölkerung
 Ja;-3.097619047619047;-4.025;42;rmbh;Binnenwanderungssaldo
 Nein;0.2111111111111111;-3.6799999999999997;54;rmbh;Binnenwanderungssaldo
 Ja;-12.282857142857143;-7.885000000000002;42;rmbh;Fortzugsrate
@@ -37,8 +33,6 @@ Ja;-16.718095238095238;-13.694999999999997;42;rmbh;Zuzugsrate
 Nein;-22.985925925925926;-18.44;54;rmbh;Zuzugsrate
 Kreisfreie Stadt;-6.814;-1.8499999999999996;25;kreistyp;Außenwanderungssaldo
 Landkreis;-1.7411267605633804;-0.16000000000000014;71;kreistyp;Außenwanderungssaldo
-Kreisfreie Stadt;2906.36;1224.0;25;kreistyp;Bevölkerung
-Landkreis;579.9859154929577;441.0;71;kreistyp;Bevölkerung
 Kreisfreie Stadt;2.1972;-2.79;25;kreistyp;Binnenwanderungssaldo
 Landkreis;-2.445492957746479;-4.24;71;kreistyp;Binnenwanderungssaldo
 Kreisfreie Stadt;-22.2388;-16.86;25;kreistyp;Fortzugsrate
@@ -60,13 +54,6 @@ Oberfranken;-7.132307692307692;-1.25;13;regierungsbezirk;Außenwanderungssaldo
 Oberpfalz;-5.334999999999999;-1.5100000000000002;10;regierungsbezirk;Außenwanderungssaldo
 Schwaben;-0.45857142857142874;1.2049999999999996;14;regierungsbezirk;Außenwanderungssaldo
 Unterfranken;-3.8016666666666663;-0.56;12;regierungsbezirk;Außenwanderungssaldo
-Mittelfranken;1860.5833333333333;970.0;12;regierungsbezirk;Bevölkerung
-Niederbayern;-56.083333333333336;23.0;12;regierungsbezirk;Bevölkerung
-Oberbayern;2317.695652173913;1048.0;23;regierungsbezirk;Bevölkerung
-Oberfranken;1030.6923076923076;942.0;13;regierungsbezirk;Bevölkerung
-Oberpfalz;252.3;217.0;10;regierungsbezirk;Bevölkerung
-Schwaben;648.1428571428571;669.5;14;regierungsbezirk;Bevölkerung
-Unterfranken;1156.75;739.0;12;regierungsbezirk;Bevölkerung
 Mittelfranken;-0.27666666666666634;-2.78;12;regierungsbezirk;Binnenwanderungssaldo
 Niederbayern;-0.5891666666666671;-2.5150000000000006;12;regierungsbezirk;Binnenwanderungssaldo
 Oberbayern;-2.991739130434783;-3.79;23;regierungsbezirk;Binnenwanderungssaldo

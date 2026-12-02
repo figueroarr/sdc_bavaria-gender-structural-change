@@ -47,22 +47,39 @@ tabelle["gesamt"] = tabelle["geschlechterdifferenziert"] + tabelle["nur gesamt"]
 tabelle = tabelle.sort_values("gesamt", ascending=False)
 
 # Fehlende Dimensionen explizit ergänzen
-FEHLENDE_DIMENSIONEN = [
-    "Einkommen / Gender Pay Gap",
-    "Erwerbsbeteiligung / Beschäftigung",
-    "Care-Arbeit / Pflege",
-    "Mental Load",
-    "Ehrenamt",
-    "Alltagsmobilität / Wegezeiten",
-]
+# "Fehlend" heißt hier zunächst nur: nicht in der INKAR-Auswahl dieses
+# Projekts. Ob die Daten amtlich überhaupt existieren, ist ein eigener
+# Befund. Der Status trennt deshalb beide Fälle.
+STATUS_NICHT_IN_AUSWAHL = (
+    "nicht in der INKAR-Auswahl - vor der Aussage 'nicht verfügbar' "
+    "in INKAR/Regionaldatenbank prüfen"
+)
+STATUS_NICHT_ERFASST = (
+    "in der amtlichen Statistik nicht (oder nicht kreisscharf) erfasst "
+    "- Annahme, mit Quelle belegen"
+)
+
+FEHLENDE_DIMENSIONEN = {
+    "Einkommen / Gender Pay Gap": STATUS_NICHT_IN_AUSWAHL,
+    "Erwerbsbeteiligung / Beschäftigung": STATUS_NICHT_IN_AUSWAHL,
+    "Care-Arbeit / Pflege": (
+        "unbezahlte Care-Arbeit nicht erfasst; Teilaspekte "
+        "(Betreuungsquoten, Pflegestatistik) prüfen"
+    ),
+    "Mental Load": STATUS_NICHT_ERFASST,
+    "Ehrenamt": STATUS_NICHT_ERFASST,
+    "Alltagsmobilität / Wegezeiten": STATUS_NICHT_IN_AUSWAHL,
+}
 
 fehlend = pd.DataFrame({
-    "dimension": FEHLENDE_DIMENSIONEN,
+    "dimension": list(FEHLENDE_DIMENSIONEN.keys()),
     "geschlechterdifferenziert": 0,
     "nur gesamt": 0,
     "gesamt": 0,
+    "status": list(FEHLENDE_DIMENSIONEN.values()),
 })
 
+tabelle["status"] = "in der Auswahl vorhanden"
 tabelle = pd.concat([tabelle, fehlend], ignore_index=True)
 
 tabelle.to_csv(PROCESSED / "analyse_datenluecken.csv", sep=";",

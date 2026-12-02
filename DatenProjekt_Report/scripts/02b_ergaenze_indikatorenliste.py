@@ -264,7 +264,8 @@ except ImportError:
 
 # Zeile 0 = Spaltennamen
 # Zeile 1 = Jahr
-# Ab Spalte 4 beginnen die Indikatoren
+# Spalten 1-3 (Index 0-2): Kennziffer, Raumeinheit, Aggregat
+# Indikatoren ab der 4. Spalte (Index 3), daher iloc[..., 3:]
 
 indikatoren_daten = (
     daten.iloc[0, 3:]

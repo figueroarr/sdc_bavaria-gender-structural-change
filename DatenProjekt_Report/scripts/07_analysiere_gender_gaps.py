@@ -2,24 +2,24 @@
 07_analysiere_gender_gaps.py
 
 Berechnet für alle Geschlechter-Familien mit konsistenter Einheit die
-Differenz Frauen − Männer (Gender-Gap) auf Kreisebene.
+Differenz Frauen − Männer (Gender-Gap) auf Kreisebene (Querschnitt 2023).
+
+Hinweis zur Datenkonsistenz: Für Längsschnitt- und Hauptanalysen sind die
+Zeitreihen-Gaps aus Skript 15/16 (gaps_zeitreihe_kreise.csv) autoritativ.
+Skript 16 prüft automatisch gegen die hier erzeugten 2023er-Werte.
 
 Ausgaben in data/processed/:
 - analyse_gaps_kreise.csv      eine Zeile je Kreis, eine Gap-Spalte je Familie
 - analyse_gaps_regionen.csv    lang: Merkmal × Regionstyp × Familie × Mittel/Median
 - analyse_rankings.csv         Top-10 / Bottom-10 je Gap
 """
-from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PROJEKT   = Path(__file__).resolve().parents[2]
-REPORT    = PROJEKT / "DatenProjekt_Report"
-PROCESSED = REPORT / "data" / "processed"
-METADATA  = REPORT / "data" / "metadata"
+from config import METADATA_DIR, PROCESSED_DIR
 
-MASTER  = PROCESSED / "inkar_bayern_2023_master_validiert.csv"
-KATALOG = METADATA  / "indikatorenliste_final.csv"
+MASTER  = PROCESSED_DIR / "inkar_bayern_2023_master_validiert.csv"
+KATALOG = METADATA_DIR  / "indikatorenliste_final.csv"
 
 # Abitur-Sonderfall: 0,0 in den Rohdaten bedeutet "keine Daten",
 # nicht "0 %". Laut 02b: 09471 (Bamberg, LK) und 09678 (Schweinfurt, LK).
@@ -38,10 +38,22 @@ katalog = pd.read_csv(KATALOG, sep=";", dtype=str).fillna("")
 # --------------------------------------------------------------------------
 # 2. Nur Familien, deren Frauen- und Männerwerte direkt vergleichbar sind
 # --------------------------------------------------------------------------
+AUSSCHLUSS_FAMILIEN = {
+    "Bevölkerung":
+        "absolute Personenzahl: F-M hängt nur von der Kreisgröße ab",
+    "Auszubildende":
+        "Anteile an allen Azubis, F + M = 100: der Gap ist nur der "
+        "umskalierte Frauenanteil",
+}
+
 gueltig = katalog[
     (katalog["gap_berechenbar"] == "ja")
     & (katalog["einheit_konsistent_in_familie"] == "ja")
+    & (~katalog["indikator_familie"].isin(AUSSCHLUSS_FAMILIEN))
 ]
+
+for fam, grund in AUSSCHLUSS_FAMILIEN.items():
+    print(f"AUSGESCHLOSSEN {fam}: {grund}")
 
 gaps = master[
     ["Kennziffer", "kreisname", "kreistyp", "regierungsbezirk",
@@ -78,7 +90,7 @@ for familie in familien:
             print(f"Hinweis: {gap_name} bei {ABITUR_NULL_AGS} "
                   f"auf NaN gesetzt (keine Daten).")
 
-gaps.to_csv(PROCESSED / "analyse_gaps_kreise.csv", sep=";",
+gaps.to_csv(PROCESSED_DIR / "analyse_gaps_kreise.csv", sep=";",
             index=False, encoding="utf-8-sig")
 
 
@@ -101,7 +113,7 @@ for gruppe in ["lep_gebietskategorie", "rmbh", "kreistyp", "regierungsbezirk"]:
         region_lang.append(s)
 
 regionen = pd.concat(region_lang, ignore_index=True)
-regionen.to_csv(PROCESSED / "analyse_gaps_regionen.csv", sep=";",
+regionen.to_csv(PROCESSED_DIR / "analyse_gaps_regionen.csv", sep=";",
                 index=False, encoding="utf-8-sig")
 
 
@@ -128,7 +140,7 @@ for col in gap_cols:
 
 rankings = pd.concat(rankings, ignore_index=True)
 rankings = rankings[["familie", "richtung", "Kennziffer", "kreisname", "wert"]]
-rankings.to_csv(PROCESSED / "analyse_rankings.csv", sep=";",
+rankings.to_csv(PROCESSED_DIR / "analyse_rankings.csv", sep=";",
                 index=False, encoding="utf-8-sig")
 
 
@@ -136,7 +148,7 @@ rankings.to_csv(PROCESSED / "analyse_rankings.csv", sep=";",
 # 5. Zusammenfassung
 # --------------------------------------------------------------------------
 print("\n" + "=" * 60)
-print("GENDER-GAP-ANALYSE")
+print("GENDER-GAP-ANALYSE (QUERSCHNITT 2023)")
 print("=" * 60)
 
 print(f"\nKreise: {len(gaps)}   Gap-Spalten: {len(gap_cols)}")
@@ -155,4 +167,4 @@ print("\nGespeichert:")
 for f in ("analyse_gaps_kreise.csv",
           "analyse_gaps_regionen.csv",
           "analyse_rankings.csv"):
-    print(" ", PROCESSED / f)
+    print(" ", PROCESSED_DIR / f)
