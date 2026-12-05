@@ -1,0 +1,1 @@
+print([c for c in zr.columns if "eilzeit" in c.lower()])

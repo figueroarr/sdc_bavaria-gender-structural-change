@@ -415,8 +415,8 @@ html_content = f"""
 try:
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(html_content)
-    print("\n✅ Fertig! Die Datei wurde erfolgreich erstellt.")
+    print("\n Fertig! Die Datei wurde erfolgreich erstellt.")
     print("Du kannst sie jetzt mit diesem Befehl öffnen:")
     print(f"open \"{OUTPUT_FILE}\"")
 except Exception as e:
-    print(f"❌ Fehler beim Schreiben der HTML-Datei: {e}")
+    print(f"Fehler beim Schreiben der HTML-Datei: {e}")

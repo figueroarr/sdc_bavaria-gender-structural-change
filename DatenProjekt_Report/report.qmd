@@ -24,7 +24,7 @@ execute:
   </div>
   <div class="cover-text">
     <h1 class="cover-title">
-      <span class="title-line">WER PROFITTIERT</span>
+      <span class="title-line">WER PROFITIERT</span>
       <span class="title-line">VOM STRUKTURWANDEL?</span>
     </h1>
     <p class="cover-subtitle">
@@ -37,13 +37,14 @@ execute:
 ```{=html}
 <nav class="section-nav" aria-label="Abschnitte des Berichts">
   <a href="#forschungsfrage"><span class="nav-number">01</span><span>Forschungsfrage</span></a>
-  <a href="#rahmen"><span class="nav-number">02</span><span>Rahmen</span></a>
+  <a href="#rahmen"><span class="nav-number">02</span><span>Theorie</span></a>
   <a href="#daten"><span class="nav-number">03</span><span>Daten</span></a>
-  <a href="#querschnitt"><span class="nav-number">04</span><span>Querschnitt 2023</span></a>
+  <a href="#querschnitt"><span class="nav-number">04</span><span>Paradoxon</span></a>
   <a href="#strukturwandel"><span class="nav-number">05</span><span>Strukturwandel</span></a>
   <a href="#care"><span class="nav-number">06</span><span>Care &amp; Einkommen</span></a>
-  <a href="#grenzen"><span class="nav-number">07</span><span>Grenzen</span></a>
-  <a href="#projektphasen"><span class="nav-number">08</span><span>Projektphasen</span></a>
+  <a href="#karten"><span class="nav-number">07</span><span>Karten</span></a>
+  <a href="#grenzen"><span class="nav-number">08</span><span>Grenzen</span></a>
+  <a href="#projektphasen"><span class="nav-number">09</span><span>Projektphasen</span></a>
 </nav>
 <script>
 (() => {
@@ -75,9 +76,13 @@ Der Befund für die Hauptfrage ist vorsichtig: Männer ziehen in ganz Bayern hä
 
 :::: {#forschungsfrage .page-section .section-purple .question-section}
 ::: {.question-primary}
-## Forschungsfrage {#hauptfrage}
+## 01 Forschungsfrage {#hauptfrage}
 
-**Hauptfrage**
+Einordnung
+
+Die Untersuchung verbindet eine übergeordnete Frage zur Sichtbarkeit geschlechtsspezifischer Unterschiede mit einer konkreten empirischen Analyse. Die erste Ebene bestimmt die datenfeministische Perspektive; die zweite bildet den statistischen Schwerpunkt des Projekts.
+
+**Übergeordnete Forschungsfrage**
 Inwiefern bilden verfügbare regionale Daten geschlechtsspezifische Unterschiede in bayerischen Kreisen ab, und welche relevanten Dimensionen bleiben aus datenfeministischer Perspektive unsichtbar?
 
 **Empirische Leitfrage (primäre Zielgröße)**
@@ -103,62 +108,11 @@ Verändert sich der Fortzugsrate-Gap (Frauen minus Männer) von 2013 bis 2023 in
 :::
 
 ::: {#rahmen .page-section .section-light .theory-section}
-## Theoretischer Rahmen: Datenfeminismus
+## 02 Theoretischer Rahmen: Datenfeminismus
 
-Das Projekt verbindet zwei analytische Ebenen: Auf der **quantitativen Ebene** werden geschlechtsspezifische Unterschiede und Veränderungen 2013–2023 anhand amtlicher Indikatoren statistisch geprüft. Auf der **reflexiven Ebene** wird hinterfragt, welche Lebensbereiche in diesen Datensätzen fehlen oder verzerrt abgebildet werden. Datenfeministische Prinzipien wie *„Count what counts, but also ask what's not counted"* oder *„Elevate emotion and embodiment"* (D'Ignazio & Klein) dienen als Analyseraster. Die inhaltliche Einbettung stützt sich auf die feministische Wirtschaftsgeographie (u. a. Massey, Gibson-Graham, Strauss, Nelson), die Wirtschaft nicht ohne bezahlte und unbezahlte Reproduktionsarbeit denkt.
+Die Forschungsfrage wird aus einer Perspektive bearbeitet, die sowohl statistische Messbarkeit als auch die Grenzen der verfügbaren Kategorien berücksichtigt. Das Projekt verbindet zwei analytische Ebenen: Auf der **quantitativen Ebene** werden geschlechtsspezifische Unterschiede und Veränderungen 2013–2023 anhand amtlicher Indikatoren statistisch geprüft. Auf der **reflexiven Ebene** wird hinterfragt, welche Lebensbereiche in diesen Datensätzen fehlen oder verzerrt abgebildet werden. Datenfeministische Prinzipien wie *„Count what counts, but also ask what's not counted"* oder *„Elevate emotion and embodiment"* (D'Ignazio & Klein) dienen als Analyseraster. Die inhaltliche Einbettung stützt sich auf die feministische Wirtschaftsgeographie (u. a. Massey, Gibson-Graham, Strauss, Nelson), die Wirtschaft nicht ohne bezahlte und unbezahlte Reproduktionsarbeit denkt.
 
 **Grundsatz der Auswertung:** Es gibt eine vorab festgelegte primäre Zielgröße. Alles andere ist ergänzend oder explorativ und wird so gekennzeichnet. Ergebnisse sind Zusammenhänge im Querschnitt bzw. im Zweizeitpunktvergleich, keine Ursachen.
-:::
-
-:::: {#daten .page-section .section-rose .data-section}
-## Datenbasis und Datenlücken
-
-::: {.callout-datagap}
-<span class="eyebrow">Zentrale Beobachtung</span>
-Amtliche Statistiken erfassen Geschlecht überwiegend binär und bilden Sorge- und Pflegearbeit, Mental Load, Ehrenamt oder intersektionale Mehrfachbelastungen auf Kreisebene kaum ab. Diese Tätigkeiten werden überwiegend von Frauen geleistet, und sie entscheiden mit darüber, wer im Strukturwandel mobil sein kann und wer die Transformationskosten trägt.
-:::
-
-### Matrix: Vorhandene vs. fehlende Daten
-
-Der Querschnitts-Master enthält 43 INKAR-Indikatoren (Bezugsjahr 2023). Die INKAR-Zeitreihe (2013 und 2023, 95 Indikatoren in 172 Wertespalten) schließt einen Teil der Lücken des Querschnitts.
-
-| Bereich | Querschnitt 2023 (43 Indikatoren) | Zeitreihe 2013/2023 | Anmerkung |
-|---|---|---|---|
-| Demografie (Bevölkerung, Altersgruppen) | Ja | teilweise | nach Geschlecht aufgeschlüsselt |
-| Wanderung (Zu-/Fortzüge, Salden) | Ja | **Ja** | Fort- und Zuzugsrate nach Geschlecht, 2013 und 2023 |
-| Bildung, Ausbildung | Ja | nein | nur Querschnitt |
-| Erwerbsbeteiligung | **Nein** | **Ja** | Erwerbs-, Beschäftigten-, Arbeitslosenquote nach Geschlecht |
-| Einkommen / Gender Pay Gap | **Nein** | **Ja, nur 2023** | Medianeinkommen Frauen/Männer, Verdienstabstand |
-| Care-Arbeit / Pflege | **Nein** | teilweise | Betreuungsquoten, Pflege, Alleinerziehende; unbezahlte Care-Arbeit nicht erfasst |
-| Prekarität | **Nein** | **Ja** | z. B. Teilzeit, Grundsicherung im Alter, SGB II |
-| Politische Repräsentation | **Nein** | **Ja** | Frauenanteil in Stadtrat bzw. Kreistag |
-| Alltagsmobilität / Wegezeiten | **Nein** | teilweise | Erreichbarkeiten; in diesem Bericht nicht ausgewertet |
-| Mental Load | **Nein** | **Nein** | nicht in amtlichen Regionaldaten |
-| Ehrenamt | **Nein** | **Nein** | nicht in amtlichen Regionaldaten |
-::::
-
-::: {.page-section .section-rose .data-section}
-## Datenquellen
-
-| Quelle | Verwendet für |
-|---|---|
-| INKAR 07/2025 (BBSR), Querschnitt 2023 | 43 Indikatoren zu Bevölkerung, Wanderung, Bildung, Ausbildung, Raumstruktur |
-| INKAR, Zeitreihen-Exporte 2013/2023 | Wanderung, Erwerbsbeteiligung, Einkommen, Care, Prekarität nach Geschlecht; zweite Messung des Strukturwandels (Sekundärer Sektor) |
-| Bundesagentur für Arbeit, Beschäftigte nach Branche (Juni 2023, auf 10 gerundet) | Strukturwandel-Definition (Hauptmessung), Endwert |
-| Statistik Bayern, Genesis, Tabelle 13111-006z (30.06.2013, exakt) | Strukturwandel-Definition, Ausgangswert |
-| Verwaltungsgebiete VG250 (BKG) | Kreisgrenzen für die Karten |
-| StMWi-Raumstruktur 2023 | LEP-Gebietskategorie (LR/VR) und RmbH |
-| Bundesstiftung Gleichstellung (2025); D'Ignazio & Klein (2020) | Theoretischer Rahmen und Einordnung |
-
-## Analytischer Ansatz
-
-1. **Querschnitt 2023:** Für alle Indikatorfamilien mit konsistenten Frauen- und Männerwerten wird der **Gender-Gap (Frauen − Männer)** je Kreis berechnet. Ausgeschlossen sind *Bevölkerung* (absolute Zahl) und *Auszubildende* (Gesamtwert je 1.000 SV-Beschäftigte, Geschlechterwerte als Anteile, nicht vergleichbar).
-2. **Strukturwandel:** Ein Kreis gilt als Strukturwandelregion, wenn der Anteil von Produzierendem Gewerbe und Bau (WZ08 B–F) an den SV-Beschäftigten deutlich sinkt **und** die Beschäftigtenzahl in B–F absolut sinkt. Details im Abschnitt *Strukturwandel*.
-3. **Längsschnitt:** Gaps werden für 2013 und 2023 berechnet; verglichen wird ihre Veränderung zwischen Strukturwandelregionen und übrigen Kreisen (Median, Bootstrap-Intervall, Mann-Whitney-U, Cliff's Delta). Weil die Differenz am Ausgangswert hängt, wird zusätzlich ein ANCOVA-Modell (Gap 2023 ~ Strukturwandel + Gap 2013, HC3-robuste Standardfehler) geschätzt.
-4. **Robustheit:** nur Landkreise, ohne Ausreißer (robustes z > 3,5, überwiegend Asyl-Effekt in INKAR), zweite Strukturwandel-Messung aus INKAR, Kontrolle für Kreistyp und Studierendendichte sowie 1:1-Matching.
-5. **Multiples Testen:** Für ergänzende Auswertungen werden Benjamini-Hochberg-q-Werte ausgewiesen. Nur die primäre Zielgröße wird unkorrigiert gelesen, weil sie vorab festgelegt wurde.
-
-Für Bereiche ohne amtliche Daten (Mental Load, unbezahlte Care-Arbeit) wird **kein Ersatzdatensatz** konstruiert; die Lücke selbst ist Gegenstand der Analyse.
 :::
 
 ```{python}
@@ -226,245 +180,122 @@ INDIKATOREN = pd.read_csv(
 ).fillna("")
 ```
 
-::: {.page-section .section-light .data-overview}
-## Datenbasis: Was ist da?
-
-Der bereinigte Master-Datensatz enthält 96 bayerische Kreise (25 kreisfreie Städte, 71 Landkreise) mit 43 INKAR-Indikatoren zum Bezugsjahr 2023. Nach Geschlecht aufgeschlüsselt und damit für Gender-Gaps nutzbar sind 10 Indikatorfamilien; nach Ausschluss der Familie *Auszubildende* bleiben 9 Familien.
-
 ```{python}
-#| label: tbl-indikatoren
-#| tbl-cap: "Indikatorfamilien mit berechenbarem Gender-Gap"
-uebersicht = (
-    INDIKATOREN[
-        (INDIKATOREN["gap_berechenbar"] == "ja")
-        & (INDIKATOREN["einheit_konsistent_in_familie"] == "ja")
-    ]
-    .groupby(["dimension", "indikator_familie", "einheit"])
-    .size()
-    .reset_index(name="anzahl_geschlechterwerte")
-    .sort_values(["dimension", "indikator_familie"])
-)
-uebersicht.columns = ["Dimension", "Indikatorfamilie", "Einheit", "Anzahl Werte"]
-uebersicht.reset_index(drop=True)
-```
-:::
-
-::: {.page-section .section-rose .dataluecken-section}
-## Was die Daten nicht zeigen
-
-In der Querschnitts-Auswahl (43 Indikatoren) ist nur etwa die Hälfte nach Geschlecht aufgeschlüsselt, und zwar ausschließlich in Demografie, Wanderung, Bildung und Ausbildung. Einkommen, Erwerbsbeteiligung, Care und Alltagsmobilität fehlen dort; die Zeitreihen-Exporte füllen einen Teil davon (siehe Matrix). Unbezahlte Sorgearbeit, Mental Load und Ehrenamt fehlen auf Kreisebene in beiden Datenquellen.
-
-```{python}
-#| label: fig-datenluecken
-#| fig-cap: "Geschlechterdifferenzierte vs. nur gesamt vorliegende Indikatoren pro Dimension (Querschnitts-Auswahl, 43 Indikatoren)"
-luecken = pd.read_csv("data/processed/analyse_datenluecken.csv", sep=";")
-luecken_long = luecken.melt(
-    id_vars="dimension",
-    value_vars=["geschlechterdifferenziert", "nur gesamt"],
-    var_name="kategorie", value_name="anzahl"
-)
-fig = px.bar(
-    luecken_long, x="anzahl", y="dimension", color="kategorie",
-    orientation="h", barmode="stack",
-    labels={"dimension": "", "anzahl": "Anzahl Indikatoren", "kategorie": ""},
-    color_discrete_map={"geschlechterdifferenziert": "#641a7b", "nur gesamt": "#cf9295"},
-)
-fig.update_layout(height=450, margin=dict(l=0, r=0, t=20, b=0))
-fig.show()
+#| label: setup-care
+#| include: false
+CARE = pd.read_csv("data/processed/analyse_care_einkommen_gruppen.csv", sep=";")
+DEFNAMEN = {"sw_inkar_quartil": "INKAR-Quartil", "strukturwandelregion": "BA-Hauptdefinition"}
+CARE["Definition"] = CARE["Definition"].map(DEFNAMEN).fillna(CARE["Definition"])
 ```
 
-Wo eine Dimension in den Daten **gar nicht vorkommt**, kann sie auch nicht in die Bewertung des Strukturwandels eingehen. Dimensionen ohne Balken in der Grafik sind nicht in der Auswahl; ob sie amtlich existieren, ist ein eigener Befund (siehe Matrix).
+:::: {#daten .page-section .section-rose .data-section}
+## 03 Der blinde Fleck: Daten
 
-**Mental Load** lässt sich auf Kreisebene nicht messen. Es gibt nationale Studien (u. a. Hipp et al. 2026, WSI 2023) und die Zeitverwendungserhebung 2022 des Statistischen Bundesamts, die einen Gender Care Gap von rund 43 % ausweist; kreisscharfe Daten daraus liegen nicht vor.
+Bevor es um den Strukturwandel geht, geht es um das Messen selbst: Ein wesentlicher Teil der Lebensrealität wird in den Kreisdaten nicht erfasst.
+
+### 3.1 Datenbasis und Datenlücken
+
+Der Querschnitt umfasst **43 INKAR-Indikatoren** für **96 bayerische Kreise** (25 kreisfreie Städte, 71 Landkreise), Bezugsjahr **2023**. Die Zeitreihe 2013/2023 ergänzt ihn.
+
+#### Matrix: Vorhandene vs. fehlende Daten
+
+Der Querschnitts-Master enthält 43 INKAR-Indikatoren (Bezugsjahr 2023). Die INKAR-Zeitreihe (2013 und 2023, 95 Indikatoren in 172 Wertespalten) schließt einen Teil der Lücken des Querschnitts.
+
+| Bereich | Querschnitt 2023 (43 Indikatoren) | Zeitreihe 2013/2023 | Anmerkung |
+|---|---|---|---|
+| Demografie (Bevölkerung, Altersgruppen) | Ja | teilweise | nach Geschlecht aufgeschlüsselt |
+| Wanderung (Zu-/Fortzüge, Salden) | Ja | **Ja** | Fort- und Zuzugsrate nach Geschlecht, 2013 und 2023 |
+| Bildung, Ausbildung | Ja | nein | nur Querschnitt |
+| Erwerbsbeteiligung | **Nein** | **Ja** | Erwerbs-, Beschäftigten-, Arbeitslosenquote nach Geschlecht |
+| Einkommen / Gender Pay Gap | **Nein** | **Ja, nur 2023** | Medianeinkommen Frauen/Männer, Verdienstabstand |
+| Care-Arbeit / Pflege | **Nein** | teilweise | Betreuungsquoten, Pflege, Alleinerziehende; unbezahlte Care-Arbeit nicht erfasst |
+| Prekarität | **Nein** | **Ja** | z. B. Teilzeit, Grundsicherung im Alter, SGB II |
+| Politische Repräsentation | **Nein** | **Ja** | Frauenanteil in Stadtrat bzw. Kreistag |
+| Alltagsmobilität / Wegezeiten | **Nein** | teilweise | Erreichbarkeiten; in diesem Bericht nicht ausgewertet |
+| Mental Load | **Nein** | **Nein** | nicht in amtlichen Regionaldaten |
+| Ehrenamt | **Nein** | **Nein** | nicht in amtlichen Regionaldaten |
+
+::: {.callout-datagap}
+<span class="eyebrow">Zentrale Beobachtung</span>
+Amtliche Statistiken erfassen Geschlecht überwiegend binär und bilden Sorge- und Pflegearbeit, Mental Load, Ehrenamt oder intersektionale Mehrfachbelastungen auf Kreisebene kaum ab. Diese Tätigkeiten werden überwiegend von Frauen geleistet, und sie entscheiden mit darüber, wer im Strukturwandel mobil sein kann und wer die Transformationskosten trägt.
 :::
 
-::: {.page-section .section-light .visual-section}
-## Visualisierungskonzept
+### 3.2 Was die Daten zeigen und was nicht
 
-Gezeigt werden Gender-Gaps für ausgewählte Indikatorfamilien: räumlich als Karte, vergleichend als Boxplot nach Raumtyp und als Ranking-Tabelle.
+![Datenverfügbarkeit im Querschnitt: 22 Indikatoren geschlechterdifferenziert (51 %), 21 nur gesamt (49 %)](figures/01_datenverfuegbarkeit.png){#fig-verfuegbarkeit}
 
-- **Karte:** Gender-Gap Fortzugsrate (Frauen − Männer, je 1.000 Einwohner:innen)
-- **Karte:** Gender-Gap Schulabgänger:innen mit allgemeiner Hochschulreife (Pp)
-- **Boxplot:** Bildungs-Gaps nach LEP-Gebietskategorie; Wanderungs-Gaps nach RmbH
-- **Tabelle:** Top-5 und Bottom-5 Kreise für ausgewählte Familien
+Nach Geschlecht aufgeschlüsselt sind die Indikatoren nur in Bildung, Wanderung, Demografie und Geschlechterstruktur. Wo eine Differenzierung fehlt, kann Geschlecht nicht in die Bewertung eingehen.
 
-Bewusste Einschränkung: Die Familie *Bevölkerung gesamt* wird nicht als Gap gezeigt, weil die Differenz Frauen − Männer hier den demografischen Frauenüberschuss abbildet und die Skalengröße (z. B. München) andere Familien überstrahlen würde.
-:::
+### 3.3 Wer trägt Care?
+![Frauenanteil in der Bevölkerung und unter Empfänger:innen von Sozialleistungen; darunter nicht getrennt erfasste Dimensionen](figures/12_care_geschlecht_donut.png){#fig-donut}
+
+Die Ringe zeigen Anteile an den jeweiligen Gruppen, keine Quoten je Geschlecht. Ein höherer Frauenanteil unter den Empfänger:innen im Alter ist für sich genommen kein Gap, weil Frauen in dieser Altersgruppe ohnehin in der Mehrheit sind. Unbezahlte Sorgearbeit selbst wird nicht gemessen.
+
+### 3.4 Datenquellen
+
+| Quelle | Verwendet für |
+|---|---|
+| INKAR 07/2025 (BBSR), Querschnitt 2023 | 43 Indikatoren zu Bevölkerung, Wanderung, Bildung, Ausbildung, Raumstruktur |
+| INKAR, Zeitreihen-Exporte 2013/2023 | Wanderung, Erwerbsbeteiligung, Einkommen, Care, Prekarität nach Geschlecht; zweite Messung des Strukturwandels (Sekundärer Sektor) |
+| Bundesagentur für Arbeit, Beschäftigte nach Branche (Juni 2023, auf 10 gerundet) | Strukturwandel-Definition (Hauptmessung), Endwert |
+| Statistik Bayern, Genesis, Tabelle 13111-006z (30.06.2013, exakt) | Strukturwandel-Definition, Ausgangswert |
+| Verwaltungsgebiete VG250 (BKG) | Kreisgrenzen für die Karten |
+| StMWi-Raumstruktur 2023 | LEP-Gebietskategorie (LR/VR) und RmbH |
+| Bundesstiftung Gleichstellung (2025); D'Ignazio & Klein (2020) | Theoretischer Rahmen und Einordnung |
+
+### 3.5 Analytischer Ansatz
+
+1. **Querschnitt 2023:** Für alle Indikatorfamilien mit konsistenten Frauen- und Männerwerten wird der **Gender-Gap (Frauen − Männer)** je Kreis berechnet. Ausgeschlossen sind *Bevölkerung* (absolute Zahl) und *Auszubildende* (Gesamtwert je 1.000 SV-Beschäftigte, Geschlechterwerte als Anteile, nicht vergleichbar).
+2. **Strukturwandel:** Ein Kreis gilt als Strukturwandelregion, wenn der Anteil von Produzierendem Gewerbe und Bau (WZ08 B–F) an den SV-Beschäftigten deutlich sinkt **und** die Beschäftigtenzahl in B–F absolut sinkt. Details im Abschnitt *Strukturwandel*.
+3. **Längsschnitt:** Gaps werden für 2013 und 2023 berechnet; verglichen wird ihre Veränderung zwischen Strukturwandelregionen und übrigen Kreisen (Median, Bootstrap-Intervall, Mann-Whitney-U, Cliff's Delta). Weil die Differenz am Ausgangswert hängt, wird zusätzlich ein ANCOVA-Modell (Gap 2023 ~ Strukturwandel + Gap 2013, HC3-robuste Standardfehler) geschätzt.
+4. **Robustheit:** nur Landkreise, ohne Ausreißer (robustes z > 3,5, überwiegend Asyl-Effekt in INKAR), zweite Strukturwandel-Messung aus INKAR, Kontrolle für Kreistyp und Studierendendichte sowie 1:1-Matching.
+5. **Multiples Testen:** Für ergänzende Auswertungen werden Benjamini-Hochberg-q-Werte ausgewiesen. Nur die primäre Zielgröße wird unkorrigiert gelesen, weil sie vorab festgelegt wurde.
+
+Für Bereiche ohne amtliche Daten (Mental Load, unbezahlte Care-Arbeit) wird **kein Ersatzdatensatz** konstruiert; die Lücke selbst ist Gegenstand der Analyse.
+::::
 
 :::: {#querschnitt .page-section .section-purple-light .results-section}
-## Querschnitt 2023
+## 04 Das Paradoxon: Bildungsvorsprung und Mobilität
 
-### Gender-Gap Fortzugsrate
+Frauen erreichen häufiger die Hochschulreife, Männer haben meist die höheren Fortzugsraten. Wie passt das zusammen?
 
-```{python}
-#| label: fig-map-fortzug
-#| fig-cap: "Gender-Gap Fortzugsrate (Frauen − Männer, je 1.000 Einwohner:innen). Negative Werte = Männer ziehen häufiger fort."
-FOKUS = "gap_Fortzugsrate"
-karte = GEO.merge(GAPS[["Kennziffer", FOKUS]], on="Kennziffer", how="left")
+### 4.1 Der Abitur-Gap
 
-fig = px.choropleth(
-    karte,
-    geojson=karte.__geo_interface__,
-    locations="Kennziffer",
-    featureidkey="properties.Kennziffer",
-    color=FOKUS,
-    color_continuous_scale="RdBu",
-    color_continuous_midpoint=0,
-    hover_name="kreisname",
-    labels={FOKUS: "Frauen − Männer (je 1.000)"},
-)
-fig.update_geos(fitbounds="locations", visible=False)
-fig.update_layout(margin=dict(l=0, r=0, t=20, b=0), height=560,
-                  coloraxis_colorbar_title="Gap")
-fig.show()
-```
+![Gender-Gap bei der allgemeinen Hochschulreife 2023 (Frauen − Männer, Prozentpunkte); schraffiert: keine Daten](figures/14_hochschulreife_gap_2023_karte.png){#fig-map-abi}
 
 ```{python}
 #| output: asis
-g = GAPS["gap_Fortzugsrate"].dropna()
-n_neg = int((g < 0).sum())
-extrem = GAPS.loc[g.idxmin(), "kreisname"]
-satz = (f"In {n_neg} von {len(g)} Kreisen ist der Gap negativ "
-        f"(Spanne {de(g.min(), 0)} bis {de(g.max(), 0)}, Median {de(g.median(), 2)}): "
-        "Männer haben fast überall höhere Fortzugsraten als Frauen. "
-        f"Der stärkste Ausschlag liegt in {extrem}")
-if "Bamberg" in extrem:
-    satz += ", das in den INKAR-Metadaten als Sonderfall zentraler Aufnahmestellen dokumentiert ist (Asyl-Effekt)"
-print(satz + ".")
+a = GAPS["gap_Schulabgänger mit allgemeiner Hochschulreife"].dropna()
+print(f"In {int((a > 0).sum())} von {len(a)} Kreisen mit Daten ist der Abituranteil der Frauen höher "
+      f"(Median {de(a.median(), 2, vorz=True)} Prozentpunkte). Violett steht für positive Werte.")
 ```
 
-### Gender-Gap Hochschulreife
+### 4.2 Der Fortzugsrate-Gap 2023
 
-```{python}
-#| label: fig-map-abi
-#| fig-cap: "Gender-Gap Schulabgänger:innen mit allgemeiner Hochschulreife (Frauen − Männer, Prozentpunkte). Positive Werte = höherer Frauenanteil. Bamberg LK und Schweinfurt LK ohne Daten."
-FOKUS = "gap_Schulabgänger mit allgemeiner Hochschulreife"
-karte = GEO.merge(GAPS[["Kennziffer", FOKUS]], on="Kennziffer", how="left")
-
-fig = px.choropleth(
-    karte,
-    geojson=karte.__geo_interface__,
-    locations="Kennziffer",
-    featureidkey="properties.Kennziffer",
-    color=FOKUS,
-    color_continuous_scale="RdBu",
-    color_continuous_midpoint=0,
-    hover_name="kreisname",
-    labels={FOKUS: "Frauen − Männer (Pp)"},
-)
-fig.update_geos(fitbounds="locations", visible=False)
-fig.update_layout(margin=dict(l=0, r=0, t=20, b=0), height=560,
-                  coloraxis_colorbar_title="Gap")
-fig.show()
-```
-
-```{python}
-#| output: asis
-a = GAPS["gap_Schulabgänger mit allgemeiner Hochschulreife"]
-ok = a.dropna()
-fehlt = GAPS.loc[a.isna(), "kreisname"].tolist()
-print(f"In {int((ok > 0).sum())} von {len(ok)} Kreisen mit Daten haben Frauen einen höheren "
-      f"Abituranteil als Männer (Median {de(ok.median(), 2, vorz=True)} Pp). "
-      f"Für {len(fehlt)} Kreise fehlen die Werte ({', '.join(fehlt)}), weil die Rohdaten dort 0,0 "
-      "ausweisen (laut INKAR nicht erklärt); sie werden als „keine Daten\" behandelt.")
-```
-
-### Bildungs-Gaps nach Ländlichem Raum und Verdichtungsraum
-
-```{python}
-#| label: fig-box-bildung
-#| fig-cap: "Gender-Gaps der Schulabschlüsse nach LEP-Gebietskategorie (Prozentpunkte, Frauen − Männer)"
-familien_bildung = [
-    "gap_Schulabgänger mit allgemeiner Hochschulreife",
-    "gap_Schulabgänger mit mittlerem Abschluss",
-    "gap_Schulabgänger mit Hauptschulabschluss",
-    "gap_Schulabgänger ohne Abschluss",
-]
-plot_df = (
-    GAPS[["Kennziffer", "lep_gebietskategorie"] + familien_bildung]
-    .melt(id_vars=["Kennziffer", "lep_gebietskategorie"],
-          var_name="familie", value_name="gap")
-    .dropna(subset=["gap"])
-)
-plot_df["familie"] = plot_df["familie"].str.replace("gap_Schulabgänger ", "", regex=False)
-
-fig = px.box(
-    plot_df, x="familie", y="gap", color="lep_gebietskategorie",
-    points="all", color_discrete_sequence=px.colors.qualitative.Set2,
-    labels={"familie": "Schulabschluss", "gap": "Frauen − Männer (Pp)",
-            "lep_gebietskategorie": "LEP"},
-)
-fig.update_layout(height=520, xaxis_tickangle=-20, margin=dict(l=0, r=0, t=20, b=60))
-fig.show()
-```
-
-Das Muster ist in beiden Raumtypen gleich: Frauen erreichen häufiger Hochschulreife und mittleren Abschluss, Männer häufiger Hauptschulabschluss oder gar keinen Abschluss. Die Unterschiede zwischen LR und VR sind klein.
-
-### Wanderungs-Gaps nach Raum mit besonderem Handlungsbedarf
-
-```{python}
-#| label: fig-box-wanderung
-#| fig-cap: "Gender-Gaps der Zu- und Fortzugsrate nach RmbH-Status (je 1.000 Einwohner:innen)"
-familien_wander = ["gap_Fortzugsrate", "gap_Zuzugsrate"]
-plot_df = (
-    GAPS[["Kennziffer", "rmbh"] + familien_wander]
-    .melt(id_vars=["Kennziffer", "rmbh"],
-          var_name="familie", value_name="gap")
-    .dropna(subset=["gap"])
-)
-plot_df["familie"] = plot_df["familie"].str.replace("gap_", "", regex=False)
-
-fig = px.box(
-    plot_df, x="familie", y="gap", color="rmbh",
-    points="all", color_discrete_sequence=px.colors.qualitative.Set1,
-    labels={"familie": "Indikator", "gap": "Frauen − Männer (je 1.000)",
-            "rmbh": "RmbH"},
-)
-fig.update_layout(height=480, margin=dict(l=0, r=0, t=20, b=20))
-fig.show()
-```
+![Gender-Gap der Fortzugsrate 2023 (Frauen − Männer, je 1.000 Einwohner:innen)](figures/13_fortzugsgap_2023_karte.png){#fig-map-fortzug}
 
 ```{python}
 #| output: asis
 w = GAPS[["gap_Fortzugsrate", "gap_Zuzugsrate"]].dropna()
-neg_f, neg_z = int((w["gap_Fortzugsrate"] < 0).sum()), int((w["gap_Zuzugsrate"] < 0).sum())
-med = GAPS.groupby("rmbh")["gap_Fortzugsrate"].median()
-print(f"Der Fortzugsrate-Gap ist in {neg_f} von {len(w)} Kreisen negativ, der Zuzugsrate-Gap in "
-      f"{neg_z} von {len(w)}: Männer haben meist höhere Fortzugs- **und** Zuzugsraten. "
-      "Der mediane Fortzugsrate-Gap liegt in RmbH-Kreisen bei "
-      f"{de(med.get('Ja'), 2)}, in den übrigen bei {de(med.get('Nein'), 2)}; der Unterschied ist gering.")
+print(f"Der Fortzugsrate-Gap ist in {int((w['gap_Fortzugsrate'] < 0).sum())} von {len(w)} Kreisen negativ: "
+      f"Männer ziehen dort häufiger fort. Auch der Zuzugsrate-Gap ist in {int((w['gap_Zuzugsrate'] < 0).sum())} "
+      "Kreisen negativ. Männer sind also meist in beide Richtungen mobiler; daraus folgt nicht, dass netto mehr Männer abwandern.")
 ```
 
-### Ranking: Kreise mit den größten und kleinsten Abitur-Gaps
+### 4.3 Die Veränderung 2013–2023
 
-```{python}
-#| label: tbl-ranking-abi
-#| tbl-cap: "Top-5 und Bottom-5 Kreise für den Gender-Gap Schulabgänger:innen mit allgemeiner Hochschulreife"
-ranking = RANKINGS[RANKINGS["familie"] == "Schulabgänger mit allgemeiner Hochschulreife"]
-rb = GAPS[["Kennziffer", "regierungsbezirk"]]
-ranking = ranking.merge(rb, on="Kennziffer", how="left")
-oben = ranking[ranking["richtung"] == "top"].head(5)[["kreisname", "regierungsbezirk", "wert"]]
-unten = ranking[ranking["richtung"] == "bottom"].head(5)[["kreisname", "regierungsbezirk", "wert"]]
-oben.columns = ["Kreis (höchster Frauenanteil)", "Reg.-Bez.", "Gap (Pp)"]
-unten.columns = ["Kreis (niedrigster Frauenanteil)", "Reg.-Bez.", "Gap (Pp)"]
-pd.concat([oben.reset_index(drop=True), unten.reset_index(drop=True)], axis=1).round(1)
-```
+![Veränderung des Fortzugsrate-Gaps (Frauen − Männer) 2013–2023; umrandet: Strukturwandelregionen](figures/04_fortzugsgap_veraenderung_karte.png){#fig-delta-karte}
 
-```{python}
-#| output: asis
-o = ranking[ranking["richtung"] == "top"].iloc[0]
-u = ranking[ranking["richtung"] == "bottom"].iloc[0]
-print(f"Die Spannweite reicht von {de(o['wert'], 1, vorz=True)} Prozentpunkten in **{o['kreisname']} "
-      f"({o['regierungsbezirk']})** bis {de(u['wert'], 1, vorz=True)} in **{u['kreisname']} "
-      f"({u['regierungsbezirk']})**. Eine systematische Nord-Süd-Teilung lässt sich aus der "
-      "Ranking-Tabelle allein nicht ablesen; die Karte oben zeigt das räumliche Muster.")
-```
+Ein negativer Wert bedeutet, dass sich der Gap zuungunsten des Frauenwerts verschoben hat, die Fortzugsrate der Männer also relativ gestiegen ist.
+
 ::::
 
 :::: {#strukturwandel .page-section .section-purple-light .results-section}
-## Strukturwandel: Wer ist betroffen?
+## 05 Die Strukturwandel-Hypothese
 
-### Definition
+Die naheliegende Vermutung lautet: Wo die Industrie schrumpft, verschiebt sich der Fortzugsrate-Gap. Die Daten stützen das nur begrenzt.
+
+### Abgrenzung der Strukturwandelregionen
 
 ```{python}
 #| output: asis
@@ -513,23 +344,17 @@ print(f"Ergebnis: **{n_ja} Strukturwandelregionen**, **{n_nein} übrige Kreise**
       "Fehlen vor allem kreisfreie Städte, ist der Vergleich für Städte nicht aussagekräftig.")
 ```
 
-```{python}
-#| label: tbl-sw-kreise
-#| tbl-cap: "Strukturwandelregionen laut Hauptdefinition (sortiert nach Anteilsverlust B–F)"
-t = (
-    MF[MF["strukturwandelregion"] == "Ja"]
-    [["kreisname", "kreistyp", "regierungsbezirk",
-      "Delta_WZ08-BF", "Veraenderung_BF_abs", "Veraenderung_BF_rel"]]
-    .sort_values("Delta_WZ08-BF")
-)
-t.columns = ["Kreis", "Kreistyp", "Regierungsbezirk", "Δ Anteil B–F (Pp)",
-             "Δ Beschäftigte B–F (abs.)", "Δ Beschäftigte B–F (%)"]
-t.round(1).reset_index(drop=True)
-```
+### 5.1 Wo ist der industrielle Rückgang?
 
-### Primäre Zielgröße: Veränderung des Fortzugsrate-Gaps
+![Veränderung des Beschäftigtenanteils in WZ08 B–F, 2013–2023 (Prozentpunkte)](figures/02_strukturwandel_karte.png){#fig-sw-karte}
 
-Gap = Frauen minus Männer; ein negativer Wert heißt, dass der Männerwert höher ist. Die Veränderung ist Gap 2023 minus Gap 2013; ein negativer Wert bedeutet, dass Männer relativ noch stärker vorn liegen.
+Orange steht für einen sinkenden, Violett für einen steigenden Anteil. Starke Rückgänge zeigen sich unter anderem in Teilen Oberfrankens, rund um Regensburg, im Raum Passau und in Miesbach. Schraffierte Kreise haben keine Daten.
+
+### 5.2 Der erste Gruppenvergleich
+
+![Fortzugsrate-Gap in stabilen Kreisen und Strukturwandelregionen](figures/03_fortzugsgap_regionstyp.png){#fig-regionstyp}
+
+Im Querschnitt 2023 ist der mittlere Gap in den 16 Strukturwandelregionen größer als in den 74 übrigen Kreisen (−20,0 gegenüber −14,5 je 1.000 Einwohner:innen; 6 Kreise ohne Einstufung). Der Unterschied ist jedoch **nicht signifikant** (p = 0,196). Ein Zusammenhang mit dem Strukturwandel ist damit weder belegt noch ausgeschlossen.
 
 ```{python}
 #| output: asis
@@ -547,24 +372,146 @@ if p >= 0.05:
           "dass es keinen Effekt gibt.")
 ```
 
+
+### 5.3 Wie belastbar ist das?
+Von den geprüften Spezifikationen schließt nur beim 1:1-Matching der Landkreise das 95-%-Intervall die Null aus (@fig-matching, @fig-forest im Anhang). Es war nicht die vorab festgelegte Hauptauswertung und ist ein Hinweis, kein Beleg.
+
+#### Einordnung
+
+In der Gesamtschau ergibt sich ein differenziertes Bild. Die Richtung ist über alle Auswertungen hinweg dieselbe: **Männer ziehen häufiger fort als Frauen**, nicht umgekehrt. Ob dieser Abstand in Strukturwandelregionen anders wächst als anderswo, lässt sich in der primären Auswertung nicht sichern. Zusammenhänge im Querschnitt und im Zweizeitpunktvergleich sind keine Ursachen; Wanderungsraten können zudem durch Asyl-Aufnahmeeinrichtungen verzerrt sein (Ausreißer-Auswertung).
+
+::::
+
+:::: {#care .page-section .section-rose-light .results-section}
+## 06 Care als möglicher Anker
+
+Wenn der Strukturwandel die Muster nicht gesichert erklärt, lohnt der Blick auf Sorgearbeit als mögliche Rahmenbedingung.
+
+### 6.1 Care-Last und weibliche Teilzeit
+![A: Care-Last-Index je Kreis. B: Care-Last-Index und Teilzeitquote der Frauen](figures/11_care_last_index.png){#fig-carelast}
+
+Der Care-Last-Index ist ein z-Wert (höher = mehr Sorgelast): Mittel der Belastungsindikatoren (Pflegebedürftige, Alleinerziehende, Haushalte mit Kindern) minus Mittel der Entlastungsindikatoren (Betreuung, Pflegeangebote).
+
 ```{python}
-#| label: tbl-primaer
-#| tbl-cap: "Primäre Zielgröße in drei Teilmengen (Strukturwandel minus übrige Kreise)"
-cols = ["Teilmenge", "n Strukturwandel", "n übrige", "Median Strukturwandel", "Median übrige",
-        "Differenz (Mittel)", "CI95 unten", "CI95 oben", "Mann-Whitney p", "Cliffs delta"]
-ZR[ZR["Zielgröße"] == PRIM][cols].round(3).reset_index(drop=True)
+#| output: asis
+f = Path("data/processed/care_last_ergebnis.csv")
+if f.exists():
+    c = pd.read_csv(f, sep=";").iloc[0]
+    urteil = "ein statistisch auffälliger" if c["p"] < 0.05 else "kein gesicherter"
+    print(f"Zwischen Care-Last-Index und Teilzeitquote zeigt sich {urteil} Zusammenhang "
+          f"(Spearman ρ = {de(c['rho'], 2)}, {pw(c['p'])}, n = {int(c['n'])}).")
+else:
+    print("**Achtung, vorläufig:** Das korrigierte Ergebnis fehlt. Die Abbildung kann noch aus der fehlerhaften "
+          "Berechnung stammen. `scripts/plots/11_care_last_index.py` ausführen.")
 ```
+
+**Einschränkung:** Dies ist eine Querschnittsbetrachtung auf Kreisebene. Sie belegt weder Kausalität noch individuelle Entscheidungen und sagt nichts über den Fortzugsrate-Gap.
+
+### 6.2 Kein gesicherter Strukturwandel-Effekt bei Care und Einkommen
+```{python}
+#| output: asis
+cp = CARE[CARE["Dimension"].isin(["Care", "Prekarität"])]
+print(f"Verglichen wurden {cp['Kennzahl'].nunique()} Kennzahlen aus Care und Prekarität. ")
+hinweise = cp[cp["q (BH)"] < 0.10]
+if hinweise.empty:
+    kl = cp.sort_values("q (BH)").iloc[0]
+    print(f"Nach Korrektur für multiples Testen erreicht keine Kennzahl q < 0,10; der kleinste q-Wert "
+          f"liegt bei {de(kl['q (BH)'], 2)} ({kl['Kennzahl']}, {kl['Definition']}, {kl['Teilmenge']}).")
+else:
+    print("Nach Korrektur für multiples Testen erreichen q < 0,10:\n")
+    for _, h in hinweise.iterrows():
+        print(f"- {h['Kennzahl']} ({h['Definition']}, {h['Teilmenge']}): q = {de(h['q (BH)'], 2)}")
+    print("\nSolche Treffer sind Hinweise, keine Belege, und sollten nur berichtet werden, wenn sie "
+          "über Definitionen und Teilmengen hinweg dieselbe Richtung zeigen.")
+```
+
+```{python}
+#| output: asis
+ek2 = CARE[(CARE["Kennzahl"].str.contains("Einkommens-Gap")) & (CARE["Teilmenge"] == "alle Kreise")]
+if len(ek2):
+    k = ek2.iloc[0]
+    print(f"Der Einkommens-Gap in Euro (Frauen minus Männer, Medianeinkommen) liegt bei etwa "
+          f"{de(k['Median Ja'], 0)} € in den Strukturwandelkreisen und {de(k['Median Nein'], 0)} € in den übrigen "
+          f"({pw(k['Mann-Whitney p'])}). Die Lücke besteht in beiden Gruppen und ist keine Besonderheit "
+          "des Strukturwandels.")
+```
+
+Die Care-Last korreliert mit Teilzeit, für den Strukturwandel lässt sich nach Korrektur für multiples Testen jedoch kein Unterschied sichern. Das belegt nicht, dass es keinen gibt.
+Die Effektstärken aller Kennzahlen zeigt @fig-cliff im Anhang.
+
+::::
+
+::: {#karten .page-section .section-light .results-section}
+## 07 Karten im Vergleich
+Jedes Thema erscheint als Choroplethe, Tile-Grid (jeder Kreis gleich groß) und Fokus auf die Strukturwandelregionen.
+
+![Fortzugsrate-Gap 2023 in drei Darstellungen](figures/05a_fortzugsrate_3x1.png){#fig-3x1-fortzug}
+
+![Abitur-Gap 2023 in drei Darstellungen](figures/05b_abitur_3x1.png){#fig-3x1-abitur}
+
+![Veränderung des Fortzugsrate-Gaps 2013–2023 in drei Darstellungen](figures/05c_veraenderung_3x1.png){#fig-3x1-delta}
+:::
+
+::: {#grenzen .page-section .section-light .requirements-section}
+## 08 Grenzen der Analyse
+
+### 8.1 Was die Daten nicht zeigen
+
+Zurück zum Anfang (@fig-verfuegbarkeit):
+
+Mental Load und unbezahlte Care-Arbeit kommen in den Kreisdaten nicht vor. Aus datenfeministischer Sicht liegt hier die zentrale Leerstelle: Mögliche Kosten des Wandels könnten genau dort anfallen, wo nicht gezählt wird.
+
+### 8.2 Drei Limitationen
+
+1. **Kleine Gruppe.** 16 Strukturwandelkreise sind wenig; nicht signifikant heißt nicht „kein Effekt“.
+2. **Keine Kausalität.** Querschnitte und Zweizeitpunktvergleiche zeigen Zusammenhänge, keine Ursachen.
+3. **Geschlechtsblinde BA-Daten.** Die Branchenbeschäftigung ist hier nicht nach Geschlecht auswertbar; Schlüsse von Kreisen auf Personen wären ein ökologischer Fehlschluss.
+
+### 8.3 Nationale Kontextdaten
+
+Nationale Studien machen sichtbar, was auf Kreisebene fehlt, etwa Hipp et al. (2026) und WSI (2023) zu Mental Load. Laut Zeitverwendungserhebung 2022 des Statistischen Bundesamts beträgt der Gender Care Gap 43,4 % (revidierter Wert). Kreisscharfe Daten liegen daraus nicht vor.
+
+<!-- TODO: vollständige Quellenangaben für Hipp et al. 2026 und WSI 2023 im Quellenverzeichnis ergänzen. -->
+:::
+
+::: {#projektphasen .page-section .section-purple-light .phases-section}
+## 09 Projektphasen
+
+| Phase | Zeitraum | Inhalt |
+|---|---|---|
+| I | Woche 1–2 | Einarbeitung in Datenfeminismus, Literaturrecherche, Zugang zu Datenquellen |
+| II | Woche 3–5 | Datenbeschaffung, -bereinigung, Aufbau der Matrix |
+| III | Woche 6–8 | Explorative Analyse, erste Karten und Diagramme |
+| IV | Woche 9 | Zwischenstandspräsentation (Folien: `midterm.html` im Projektordner) |
+| V | Woche 10–11 | Längsschnitt 2013–2023, Strukturwandel-Definition, Kontrollmodelle, Dashboard |
+| VI | Woche 12–13 | Kritische Einordnung, Vergleich mit BSG-Studie |
+| VII | Woche 14 | Bericht & Repository fertigstellen, Präsentation |
+
+### Reproduzierbarkeit
+
+Die Analyse-Pipeline besteht aus nummerierten Skripten in `scripts/`; `00_run_all.py` führt sie in der richtigen Reihenfolge aus. Pfade, Schwellenwerte und Zufallssamen stehen in `config.py`, gemeinsame Statistikfunktionen in `stats_utils.py`.
+:::
+
+::: {.page-section .section-light .requirements-section}
+### Technische und inhaltliche Anforderungen
+
+| Bereich | Anforderung |
+|---|---|
+| Datenzugang | INKAR (Querschnitt und Zeitreihe), BA, Genesis, StMWi-Raumstruktur, VG250 |
+| Datenaufbereitung | Bereinigung und Harmonisierung, AGS-basierter Join, Umgang mit Geheimhaltung |
+| Statistische Methoden | Gender-Gaps, Gruppenvergleiche (Mann-Whitney, Cliff's Delta, Bootstrap), ANCOVA/OLS mit HC3, Matching, Benjamini-Hochberg-Korrektur |
+| Technische Umsetzung | Python (pandas, numpy, scipy, geopandas, plotly), Quarto |
+| Geodaten | GeoJSON der bayerischen Kreisgrenzen |
+| Theoretischer Rahmen | Datenfeminismus (D'Ignazio & Klein) |
+| Zeitbudget | ca. 120 Stunden über ein Semester (4 ECTS) |
+:::
+
+::: {#anhang .page-section .section-light .data-section}
+## Anhang: Detailtabellen und ergänzende Karten
+
+### A.1 Matching und Robustheit
 
 **Kontrolle des Ausgangsniveaus (ANCOVA).** Die Differenz „2023 minus 2013" hängt mechanisch am Ausgangswert (Regression zur Mitte) und ist bei einem instabilen Gap besonders verrauscht (Korrelation zwischen 2013 und 2023 nur etwa 0,3). Das ANCOVA-Modell schätzt den Gap 2023 bei gleichem Gap 2013:
-
-```{python}
-#| label: tbl-ancova
-#| tbl-cap: "ANCOVA: Fortzugsrate-Gap 2023 ~ Strukturwandel + Fortzugsrate-Gap 2013 (HC3-robuste Standardfehler)"
-a = ANC[(ANC["Zielgröße"] == "Fortzugsrate-Gap 2023") & (ANC["term"] != "Konstante")]
-a = a[["Teilmenge", "term", "n", "koeff", "se_hc3", "ci95_unten", "ci95_oben", "p"]]
-a.columns = ["Teilmenge", "Term", "n", "Koeffizient", "SE (HC3)", "CI95 unten", "CI95 oben", "p"]
-a.round(3).reset_index(drop=True)
-```
 
 ```{python}
 #| output: asis
@@ -577,9 +524,135 @@ if len(s):
           f"{pw(s['p'])}).")
 ```
 
-### Ergänzende Zielgrößen (explorativ)
+![A: Fortzugsrate-Gap 2013 gegen 2023 (n = 96). B: 12 gematchte Landkreis-Paare](figures/08_ausgangsniveau_und_matching.png){#fig-matching}
 
-Für alle weiteren Zielgrößen gilt: Die Auswertungen waren nicht vorab festgelegt. Die Spalte *q (BH)* korrigiert für die Zahl der Vergleiche je Teilmenge; nur q-Werte, nicht die rohen p-Werte, sollten als Hinweis gelesen werden.
+Im Matching der 12 Landkreis-Paare fällt die Differenz in 10 Paaren negativ aus (p = 0,019 laut Skript 19). **Einordnung:** Dieser Befund ist eine von mehreren Spezifikationen und war nicht die vorab festgelegte Hauptauswertung. Er beruht auf 12 Paaren, schließt die Städte aus und wurde nicht für die Zahl der Spezifikationen korrigiert. Er ist ein Hinweis für weitere Forschung, kein Beleg.
+
+
+![16 Spezifikationen (3 BA, 3 INKAR, 9 HC3-Modelle, 1 Matching) mit 95-%-Intervallen](figures/09_robustheit_forest.png){#fig-forest}
+
+Nur beim Matching schließt das 95-%-Intervall die Null aus. Die meisten übrigen Schätzungen sind negativ, aber unsicher; bei der Beschränkung auf Landkreise liegen sie nahe null. Bei 16 Strukturwandelkreisen reicht die Datenbasis nicht, um den Zusammenhang zu sichern.
+
+### A.2 Care, Einkommen und Prekarität
+![Effektstärken (Cliff's δ) für 20 Kennzahlen, gruppiert nach Dimension](figures/10_care_einkommen_prekaritaet.png){#fig-cliff}
+
+### A.3 Raumtypen: Bildung und Wanderung
+#### Bildungs-Gaps: stabil über die Raumtypen
+
+![Gender-Gaps der vier Schulabschlüsse in Verdichtungsraum und Ländlichem Raum (Frauen − Männer, Prozentpunkte)](figures/06_bildungs_gaps_raumtyp.png){#fig-bildung}
+
+Beim Abitur liegt der Gap bei rund +6 Prozentpunkten, beim Hauptschulabschluss bei rund −6 Prozentpunkten. Die Richtung ist in beiden Raumtypen gleich. Beim mittleren Abschluss und beim Hauptschulabschluss sind die Abstände im Ländlichen Raum jedoch sichtbar größer als im Verdichtungsraum.
+
+#### Wanderungs-Gaps nach RmbH
+
+Bevor die eigene Strukturwandel-Definition eingeführt wird, vergleicht dieser Abschnitt die Wanderung nach einer etablierten Kategorie: dem Raum mit besonderem Handlungsbedarf (RmbH).
+
+![Gender-Gaps der Fortzugs- und Zuzugsrate nach RmbH-Status](figures/07_wanderungs_gaps_rmbh.png){#fig-rmbh}
+
+```{python}
+#| output: asis
+med = GAPS.groupby("rmbh")["gap_Fortzugsrate"].median()
+n = GAPS.groupby("rmbh")["gap_Fortzugsrate"].count()
+print(f"Der mediane Fortzugsrate-Gap liegt in RmbH-Kreisen (n = {n.get('Ja')}) bei {de(med.get('Ja'), 2)}, "
+      f"in den übrigen Kreisen (n = {n.get('Nein')}) bei {de(med.get('Nein'), 2)}. "
+      "Das ist ein beschreibender Vergleich ohne Signifikanztest.")
+```
+
+### A.4 Tabellen
+
+
+
+
+```{=html}
+<details><summary>Indikatorfamilien</summary>
+```
+
+```{python}
+#| label: tbl-indikatoren
+#| tbl-cap: "Indikatorfamilien mit berechenbarem Gender-Gap"
+uebersicht = (
+    INDIKATOREN[
+        (INDIKATOREN["gap_berechenbar"] == "ja")
+        & (INDIKATOREN["einheit_konsistent_in_familie"] == "ja")
+    ]
+    .groupby(["dimension", "indikator_familie", "einheit"])
+    .size()
+    .reset_index(name="anzahl_geschlechterwerte")
+    .sort_values(["dimension", "indikator_familie"])
+)
+uebersicht.columns = ["Dimension", "Indikatorfamilie", "Einheit", "Anzahl Werte"]
+uebersicht.reset_index(drop=True)
+```
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details><summary>Ranking Abitur-Gap</summary>
+```
+
+
+
+```{python}
+#| label: tbl-ranking-abi
+#| tbl-cap: "Top-5 und Bottom-5 Kreise für den Gender-Gap Schulabgänger:innen mit allgemeiner Hochschulreife"
+ranking = RANKINGS[RANKINGS["familie"] == "Schulabgänger mit allgemeiner Hochschulreife"]
+rb = GAPS[["Kennziffer", "regierungsbezirk"]]
+ranking = ranking.merge(rb, on="Kennziffer", how="left")
+oben = ranking[ranking["richtung"] == "top"].head(5)[["kreisname", "regierungsbezirk", "wert"]]
+unten = ranking[ranking["richtung"] == "bottom"].head(5)[["kreisname", "regierungsbezirk", "wert"]]
+oben.columns = ["Kreis (höchster Frauenanteil)", "Reg.-Bez.", "Gap (Pp)"]
+unten.columns = ["Kreis (niedrigster Frauenanteil)", "Reg.-Bez.", "Gap (Pp)"]
+pd.concat([oben.reset_index(drop=True), unten.reset_index(drop=True)], axis=1).round(1)
+```
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details><summary>Strukturwandelregionen und primäre Zielgröße</summary>
+```
+
+```{python}
+#| label: tbl-sw-kreise
+#| tbl-cap: "Strukturwandelregionen laut Hauptdefinition (sortiert nach Anteilsverlust B–F)"
+t = (
+    MF[MF["strukturwandelregion"] == "Ja"]
+    [["kreisname", "kreistyp", "regierungsbezirk",
+      "Delta_WZ08-BF", "Veraenderung_BF_abs", "Veraenderung_BF_rel"]]
+    .sort_values("Delta_WZ08-BF")
+)
+t.columns = ["Kreis", "Kreistyp", "Regierungsbezirk", "Δ Anteil B–F (Pp)",
+             "Δ Beschäftigte B–F (abs.)", "Δ Beschäftigte B–F (%)"]
+t.round(1).reset_index(drop=True)
+```
+
+```{python}
+#| label: tbl-primaer
+#| tbl-cap: "Primäre Zielgröße in drei Teilmengen (Strukturwandel minus übrige Kreise)"
+cols = ["Teilmenge", "n Strukturwandel", "n übrige", "Median Strukturwandel", "Median übrige",
+        "Differenz (Mittel)", "CI95 unten", "CI95 oben", "Mann-Whitney p", "Cliffs delta"]
+ZR[ZR["Zielgröße"] == PRIM][cols].round(3).reset_index(drop=True)
+```
+
+```{python}
+#| label: tbl-ancova
+#| tbl-cap: "ANCOVA: Fortzugsrate-Gap 2023 ~ Strukturwandel + Fortzugsrate-Gap 2013 (HC3-robuste Standardfehler)"
+a = ANC[(ANC["Zielgröße"] == "Fortzugsrate-Gap 2023") & (ANC["term"] != "Konstante")]
+a = a[["Teilmenge", "term", "n", "koeff", "se_hc3", "ci95_unten", "ci95_oben", "p"]]
+a.columns = ["Teilmenge", "Term", "n", "Koeffizient", "SE (HC3)", "CI95 unten", "CI95 oben", "p"]
+a.round(3).reset_index(drop=True)
+```
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details><summary>Robustheit, Kontrollmodelle und Matching</summary>
+```
 
 ```{python}
 #| label: tbl-ergaenzend
@@ -590,10 +663,6 @@ e = e[["Zielgröße", "n Strukturwandel", "Median Strukturwandel", "Median übri
        "Differenz (Mittel)", "Mann-Whitney p", "q (BH)"]]
 e.round(3).reset_index(drop=True)
 ```
-
-### Zweite, unabhängige Messung des Strukturwandels (INKAR)
-
-Als Robustheitsprüfung wird der Strukturwandel ein zweites Mal aus INKAR gemessen (Veränderung des Beschäftigtenanteils im Sekundären Sektor 2013–2023). Weil der Anteil fast überall sinkt, werden zwei relative Definitionen verwendet: das untere Quartil der Veränderung und eine Schwelle von −3 Pp. In INKAR ist die zusätzliche Bedingung „absolute Beschäftigung sinkt" nicht prüfbar.
 
 ```{python}
 #| label: tbl-inkar
@@ -607,12 +676,6 @@ i = i[["Definition", "Teilmenge", "n Ja", "n Nein", "Differenz (Mittel)", "CI95 
        "Mann-Whitney p"]]
 i.round(3).reset_index(drop=True)
 ```
-
-Beide Messungen stimmen nur schwach überein (Spearman-Korrelation der Veränderungen etwa 0,35, nur wenige gemeinsame Strukturwandelkreise). Das ist ein eigener Befund: „Strukturwandelregion" hängt stark davon ab, wie man sie misst.
-
-### Kontrolle für Stadt-Land und Hochschulstandorte
-
-Der Einwand „das sind doch nur Städte" wird auf zwei Wegen geprüft (Skript 19): (1) OLS- und ANCOVA-Modelle mit Kreistyp, Raumtyp und Studierendendichte, HC3-robuste Standardfehler; (2) 1:1-Matching von Strukturwandel-Landkreisen mit strukturell ähnlichen Kontroll-Landkreisen (Studierendendichte, LEP-Raumtyp, Ausgangs-Gap 2013), ohne Zurücklegen.
 
 ```{python}
 #| label: tbl-kontrolle
@@ -636,36 +699,13 @@ else:
 display_df
 ```
 
-Im Matching der 12 Landkreis-Paare zeigt sich ein Unterschied im Fortzugsrate-Gap (p = 0,019 laut Skript 19). **Einordnung:** Dieser Befund ist eine von mehreren Spezifikationen und war nicht die vorab festgelegte Hauptauswertung. Er beruht auf 12 Paaren, schließt die Städte aus und wurde nicht für die Zahl der Spezifikationen korrigiert. Er ist ein Hinweis für weitere Forschung, kein Beleg.
-
-### Abbildungen
-
-![Räumliche Verteilung der Veränderung des Fortzugsrate-Gaps 2013–2023, Strukturwandelregionen hervorgehoben](figures/abb1_karte_fortzugsgap_veraenderung.png){#fig-abb1}
-
-![Entwicklung der geschlechtsspezifischen Fortzugsraten: alle Kreise und gematchte Landkreis-Paare](figures/abb2_zeitverlauf_und_matching.png){#fig-abb2}
-
-![Zwillingstest: 1:1-Vergleich der 12 gematchten Landkreis-Paare](figures/abb7_zwillingstest_poster.png){#fig-abb7}
-
-![Robustheit: Mittelwertdifferenzen und 95-%-Intervalle über alle Spezifikationen](figures/abb3_forest_plot_robustheit.png){#fig-abb3}
-### Einordnung
-
-Die Richtung ist über alle Auswertungen hinweg dieselbe: **Männer ziehen häufiger fort als Frauen**, nicht umgekehrt. Ob dieser Abstand in Strukturwandelregionen anders wächst als anderswo, lässt sich in der primären Auswertung nicht sichern. Zusammenhänge im Querschnitt und im Zweizeitpunktvergleich sind keine Ursachen; Wanderungsraten können zudem durch Asyl-Aufnahmeeinrichtungen verzerrt sein (Ausreißer-Auswertung).
-::::
-
-:::: {#care .page-section .section-rose-light .results-section}
-## Care, Einkommen und Prekarität
-
-Die Wanderungsdaten allein zeigen nicht, was Frauen im Strukturwandel bindet oder belastet. Deshalb werden Einkommen, Care-Infrastruktur und Prekarität aus der INKAR-Zeitreihe verglichen (Skript 18; Strukturwandel nach INKAR-Quartil und nach BA-Hauptdefinition). Care-Kennzahlen sind Veränderungen 2013–2023, Einkommen gibt es nur für 2023.
-
-```{python}
-#| label: setup-care
-#| include: false
-CARE = pd.read_csv("data/processed/analyse_care_einkommen_gruppen.csv", sep=";")
-DEFNAMEN = {"sw_inkar_quartil": "INKAR-Quartil", "strukturwandelregion": "BA-Hauptdefinition"}
-CARE["Definition"] = CARE["Definition"].map(DEFNAMEN).fillna(CARE["Definition"])
+```{=html}
+</details>
 ```
 
-### Einkommen
+```{=html}
+<details><summary>Care, Einkommen und Prekarität</summary>
+```
 
 ```{python}
 #| label: tbl-einkommen
@@ -677,36 +717,6 @@ ek.round(2).reset_index(drop=True)
 ```
 
 ```{python}
-#| output: asis
-ek2 = CARE[(CARE["Kennzahl"].str.contains("Einkommens-Gap")) & (CARE["Teilmenge"] == "alle Kreise")]
-if len(ek2):
-    k = ek2.iloc[0]
-    print(f"Der Einkommens-Gap in Euro (Frauen minus Männer, Medianeinkommen) liegt bei etwa "
-          f"{de(k['Median Ja'], 0)} € in den Strukturwandelkreisen und {de(k['Median Nein'], 0)} € in den übrigen "
-          f"({pw(k['Mann-Whitney p'])}). Die Lücke besteht in beiden Gruppen und ist keine Besonderheit "
-          "des Strukturwandels.")
-```
-
-### Care und Prekarität
-
-```{python}
-#| output: asis
-cp = CARE[CARE["Dimension"].isin(["Care", "Prekarität"])]
-print(f"Verglichen wurden {cp['Kennzahl'].nunique()} Kennzahlen aus Care und Prekarität. ")
-hinweise = cp[cp["q (BH)"] < 0.10]
-if hinweise.empty:
-    kl = cp.sort_values("q (BH)").iloc[0]
-    print(f"Nach Korrektur für multiples Testen erreicht keine Kennzahl q < 0,10; der kleinste q-Wert "
-          f"liegt bei {de(kl['q (BH)'], 2)} ({kl['Kennzahl']}, {kl['Definition']}, {kl['Teilmenge']}).")
-else:
-    print("Nach Korrektur für multiples Testen erreichen q < 0,10:\n")
-    for _, h in hinweise.iterrows():
-        print(f"- {h['Kennzahl']} ({h['Definition']}, {h['Teilmenge']}): q = {de(h['q (BH)'], 2)}")
-    print("\nSolche Treffer sind Hinweise, keine Belege, und sollten nur berichtet werden, wenn sie "
-          "über Definitionen und Teilmengen hinweg dieselbe Richtung zeigen.")
-```
-
-```{python}
 #| label: tbl-care
 #| tbl-cap: "Care und Prekarität: Vergleich Strukturwandel vs. übrige Kreise, alle Kreise (q = Benjamini-Hochberg)"
 cp2 = CARE[(CARE["Dimension"].isin(["Care", "Prekarität"])) & (CARE["Teilmenge"] == "alle Kreise")]
@@ -715,25 +725,13 @@ cp2 = cp2[["Definition", "Dimension", "Kennzahl", "n Ja", "n Nein", "Differenz (
 cp2.round(3).sort_values("q (BH)").reset_index(drop=True)
 ```
 
-**Lesehinweis:** „Anteil weiblich/männlich" unter Grundsicherungs- oder SGB-II-Empfängern ist ein *Anteil an den Empfängern* (beide summieren sich zu 100), keine Quote je Geschlecht. Ein Frauenanteil von 58 % unter den Empfängern von Grundsicherung im Alter ist nicht an sich ein Gap, weil Frauen unter den Älteren ohnehin in der Mehrheit sind.
+```{=html}
+</details>
+```
 
-![Care, Verdienstabstand und Prekarität nach Strukturwandel](figures/abb4_care_einkommen_prekaritaet.png){#fig-abb4}
-
-![Die Strukturwandel-Zange: Mehr Teilzeit und Pflegebedarf bei gebremstem Kita-Ganztag](figures/abb6_strukturwandel_zange.png){#fig-abb6}
-
-![Preis- und Machtlücke: Einkommensabstand und Frauenanteil im Kreistag in den 16 Strukturwandelregionen](figures/abb8_preis_und_machtluecke.png){#fig-abb8}
-
-![Mobilitäts- und Bleibefalle: Teilzeitdruck, Ganztagsbetreuung und Fortzugs-Gap](figures/abb9_mobilitaets_bleibefalle.png){#fig-abb9}
-
-![Was nicht gezählt wird: gemessene Wirtschafts- und Wanderungsindikatoren vs. Datenlücken bei Sorgearbeit und Mental Load](figures/abb5_mental_load_datenluecken.png){#fig-abb5}
-
-### Folgerung für die Datenlücken
-
-Ein Gender Care Gap lässt sich aus Kreisdaten nicht bestimmen. Die vorhandenen Infrastrukturkennzahlen (Betreuungsquoten, Pflegeplätze) messen Angebot, nicht die unbezahlte Arbeit, die dazwischen liegt. Dass hier nach Korrektur kaum Muster erkennbar sind, belegt daher nicht, dass es keine gibt, sondern auch, dass die Daten sie womöglich nicht zeigen können.
-::::
-
-::: {#grenzen .page-section .section-light .requirements-section}
-## Grenzen der Analyse
+```{=html}
+<details><summary>Weitere methodische Hinweise</summary>
+```
 
 - **Kleine Gruppen.** Die Zahl der Strukturwandelregionen ist klein; ein nicht signifikantes Ergebnis ist kein Beleg für „kein Effekt".
 - **Zusammenhänge, keine Ursachen.** Alle Ergebnisse stammen aus Querschnitten bzw. Zweizeitpunktvergleichen.
@@ -744,41 +742,13 @@ Ein Gender Care Gap lässt sich aus Kreisdaten nicht bestimmen. Die vorhandenen 
 - **Binäres Geschlecht.** INKAR verteilt „divers" und „unbekannt" per Umschlüsselungsverfahren auf männlich und weiblich.
 - **Multiples Testen.** Ergänzende Auswertungen sind explorativ. Auch die Zahl der Robustheitsspezifikationen erhöht die Chance auf Zufallstreffer.
 
-## Reproduzierbarkeit
-
-Die Pipeline besteht aus nummerierten Skripten (01–20) in `scripts/`; `00_run_all.py` führt sie in der richtigen Reihenfolge aus. Pfade, Schwellenwerte, Zufallssamen und die Liste der INKAR-Nullwerte stehen zentral in `config.py`, gemeinsame Statistikfunktionen in `stats_utils.py`.
+```{=html}
+</details>
+```
 :::
 
-::: {#projektphasen .page-section .section-purple-light .phases-section}
-## Projektphasen
-
-| Phase | Zeitraum | Inhalt |
-|---|---|---|
-| I | Woche 1–2 | Einarbeitung in Datenfeminismus, Literaturrecherche, Zugang zu Datenquellen |
-| II | Woche 3–5 | Datenbeschaffung, -bereinigung, Aufbau der Matrix |
-| III | Woche 6–8 | Explorative Analyse, erste Karten und Diagramme |
-| IV | Woche 9 | Zwischenstandspräsentation (Folien: `midterm.html` im Projektordner) |
-| V | Woche 10–11 | Längsschnitt 2013–2023, Strukturwandel-Definition, Kontrollmodelle, Dashboard |
-| VI | Woche 12–13 | Kritische Einordnung, Vergleich mit BSG-Studie |
-| VII | Woche 14 | Bericht & Repository fertigstellen, Präsentation |
-:::
-
-::: {.page-section .section-light .requirements-section}
-## Anforderungen
-
-| Bereich | Anforderung |
-|---|---|
-| Datenzugang | INKAR (Querschnitt und Zeitreihe), BA, Genesis, StMWi-Raumstruktur, VG250 |
-| Datenaufbereitung | Bereinigung und Harmonisierung, AGS-basierter Join, Umgang mit Geheimhaltung |
-| Statistische Methoden | Gender-Gaps, Gruppenvergleiche (Mann-Whitney, Cliff's Delta, Bootstrap), ANCOVA/OLS mit HC3, Matching, Benjamini-Hochberg-Korrektur |
-| Technische Umsetzung | Python (pandas, numpy, scipy, geopandas, plotly), Quarto |
-| Geodaten | GeoJSON der bayerischen Kreisgrenzen |
-| Theoretischer Rahmen | Datenfeminismus (D'Ignazio & Klein) |
-| Zeitbudget | ca. 120 Stunden über ein Semester (4 ECTS) |
-:::
-
-::: {.page-section .section-rose-light .closing-section}
-## Zusammenfassung der Quelle
+::: {.page-section .section-light .closing-section}
+## Einordnung der zentralen Referenzstudie
 
 Die Studie der Bundesstiftung Gleichstellung untersucht die Geschlechterverhältnisse in deutschen Strukturwandelregionen und zeigt, dass wirtschaftliche Transformationsprozesse Frauen und Männer unterschiedlich betreffen. Sie weist zudem auf grundlegende Probleme der Datenlage hin: Amtliche Statistiken erfassen Geschlecht überwiegend binär, und es fehlt an intersektionalen Daten. Besonders aufschlussreich ist die eigene Textanalyse der Studie: Der 278-seitige KWSB-Abschlussbericht von 2019 erwähnt Geschlechterfragen nur an sehr wenigen Stellen. Diese Beobachtung liefert die methodische Vorlage für den datenfeministischen Ansatz dieses Projekts.
 
@@ -790,6 +760,7 @@ Die Studie der Bundesstiftung Gleichstellung untersucht die Geschlechterverhält
 - Bundesagentur für Arbeit. *Sozialversicherungspflichtig Beschäftigte nach Wirtschaftszweigen*, Kreisebene, Stichtag Juni 2023.
 - Bayerisches Landesamt für Statistik. *Genesis-Online Bayern*, Tabelle 13111-006z, Stichtag 30.06.2013.
 - Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie (StMWi) (2023). *LEP-Gebietskategorien, Stand 1. Juni 2023*.
+- Statistisches Bundesamt. *Zeitverwendungserhebung 2022*. <https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/Zeitverwendung/Ergebnisse/_inhalt.html>
 - Benjamini, Y. & Hochberg, Y. (1995). Controlling the false discovery rate. *Journal of the Royal Statistical Society B*, 57(1), 289–300.
 - Long, J. S. & Ervin, L. H. (2000). Using heteroscedasticity consistent standard errors in the linear regression model. *The American Statistician*, 54(3), 217–224.
 :::

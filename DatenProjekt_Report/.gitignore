@@ -1,2 +1,6 @@
-/.quarto/
-**/*.quarto_ipynb
+# Quarto Cache-Dateien
+*.quarto_ipynb*
+
+# Vorschau-Dateien (Prototypen)
+scripts/preview_*
+DatenProjekt_Report/scripts/preview_*
