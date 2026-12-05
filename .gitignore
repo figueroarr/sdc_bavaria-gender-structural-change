@@ -1,10 +1,17 @@
+# macOS & System
 .DS_Store
-**/.DS_Store
-**/.quarto/
-**/__pycache__/
-*.py[cod]
 
-# Backup-Dateien
-DatenProjekt_Report/*backup*.qmd
-DatenProjekt_Report/data/metadata/*.backup.csv
-*.backup.*
+# Quarto Caches und Build-Ordner
+.quarto/
+*_files/
+*.quarto_ipynb*
+report.html
+report_preview.html
+midterm.html
+
+# Temporäre Skript-Vorschauen
+scripts/preview_*
+data/processed/abbildungen/
+
+# RawData (falls du sie nicht im Report-Ordner brauchst)
+data/raw/
