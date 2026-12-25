@@ -27,6 +27,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -48,7 +55,7 @@ BILDUNGS_SPALTEN = [
     ("gap_Schulabgänger ohne Abschluss", "ohne Abschluss"),
 ]
 
-PALETTE = {"VR": "#43b592", "LR": "#ff8a5b"}
+PALETTE = {"VR": STIL.LILA, "LR": STIL.GOLD}
 LEGEND_LABEL = {"VR": "Verdichtungsraum (VR)", "LR": "Ländlicher Raum (LR)"}
 
 
@@ -147,9 +154,9 @@ def main() -> None:
     # ------------------------------------------------------------
     raumtypen = ["VR", "LR"]
 
-    fig, ax = plt.subplots(figsize=(13.0, 6.6), facecolor="#ffffff")
-    ax.set_facecolor("#eef2f6")
-    ax.grid(axis="y", color="#ffffff", linewidth=1.3, zorder=0)
+    fig, ax = plt.subplots(figsize=(13.0, 6.6), facecolor=STIL.BG)
+    ax.set_facecolor(STIL.BG)
+    ax.grid(axis="y", color=STIL.LINIE, linewidth=1.0, zorder=0)
 
     rng = np.random.default_rng(42)
     x_positions = []
@@ -157,7 +164,11 @@ def main() -> None:
     group_gap = 1.65
     item_offset = 0.24
 
-    n_per_group = {r: 0 for r in raumtypen}
+    # n = Zahl der Kreise (nicht der Punkte über alle Abschlüsse)
+    gap_cols = [c for c, _ in verfuegbar]
+    n_per_group = {
+        r: int(df.loc[df["_lep"] == r, gap_cols].notna().any(axis=1).sum()) for r in raumtypen
+    }
     for idx_g, (col, label) in enumerate(verfuegbar):
         center = idx_g * group_gap
         x_ticks.append((center, label))
@@ -170,7 +181,6 @@ def main() -> None:
             if len(vals) == 0:
                 continue
 
-            n_per_group[rtyp] += len(vals)
             col_hex = PALETTE[rtyp]
 
             # Punkte links neben den Boxplot setzen
@@ -208,21 +218,21 @@ def main() -> None:
                 cap.set_linewidth(1.4)
 
     ax.set_xticks([t[0] for t in x_ticks])
-    ax.set_xticklabels([t[1] for t in x_ticks], fontsize=9.8, color="#374151")
-    ax.set_xlabel("Schulabschluss", fontsize=11, color="#374151", labelpad=10)
-    ax.set_ylabel("Frauen − Männer (Pp)", fontsize=11, color="#374151", labelpad=10)
+    ax.set_xticklabels([t[1] for t in x_ticks], fontsize=9.8, color=STIL.MUTED)
+    ax.set_xlabel("Schulabschluss", fontsize=11, color=STIL.MUTED, labelpad=10)
+    ax.set_ylabel("Frauen − Männer (Pp)", fontsize=11, color=STIL.MUTED, labelpad=10)
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_visible(False)
-    ax.tick_params(axis="both", length=0, labelsize=9.5, labelcolor="#4b5563")
+    ax.tick_params(axis="both", length=0, labelsize=9.5, labelcolor=STIL.MUTED)
 
     # Legende mit ausgeschriebenen Labels
     handles = [
         mpatches.Patch(
             facecolor=PALETTE[r], edgecolor=PALETTE[r], alpha=0.55,
-            label=f"{LEGEND_LABEL[r]} (n={n_per_group[r]})",
+            label=f"{LEGEND_LABEL[r]} ({n_per_group[r]} Kreise)",
         )
         for r in raumtypen
     ]

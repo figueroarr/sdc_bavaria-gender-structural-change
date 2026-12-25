@@ -28,6 +28,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -119,15 +126,21 @@ def main() -> None:
         except Exception as e:
             print(f"Hinweis: p-Wert konnte nicht aus {ZR_FILE.name} gelesen werden: {e}")
 
+    n_nein = int((sub[sw_col] == "Nein").sum())
+    n_ja = int((sub[sw_col] == "Ja").sum())
+    diff_txt = f"{diff:+.1f}".replace("-", "−").replace(".", ",")
+
     if p_val is not None:
+        signif = "signifikant" if p_val < 0.05 else "nicht signifikant"
+        p_txt = f"{p_val:.2f}".replace(".", ",")
         untertitel = (
             "Durchschnittlicher Gender-Gap 2023 (Frauen − Männer, je 1.000 Ew.) "
-            f"· Differenz {diff:+.1f} Pp · Mann-Whitney p = {p_val:.2f} (nicht signifikant)"
+            f"· Differenz {diff_txt} · Mann-Whitney p = {p_txt} ({signif})"
         )
     else:
         untertitel = (
             "Durchschnittlicher Gender-Gap 2023 (Frauen − Männer, je 1.000 Ew.) "
-            f"· Differenz {diff:+.1f} Pp"
+            f"· Differenz {diff_txt}"
         )
 
     # ------------------------------------------------------------
@@ -135,15 +148,15 @@ def main() -> None:
     # ------------------------------------------------------------
     labels = ["Stabile Regionen", "Strukturwandelregionen"]
     values = [mean_stabil, mean_sw]
-    colors = ["#a487b9", "#7346ad"]
+    colors = [STIL.FLIEDER, STIL.LILA]
 
-    fig, ax = plt.subplots(figsize=(10.5, 6.2), facecolor="#ffffff")
-    ax.set_facecolor("#ffffff")
+    fig, ax = plt.subplots(figsize=(10.5, 6.2), facecolor=STIL.BG)
+    ax.set_facecolor(STIL.BG)
 
     bars = ax.bar(labels, values, color=colors, width=0.40, zorder=3)
 
-    ax.axhline(0, color="#111114", linewidth=1.6, zorder=4)
-    ax.grid(axis="y", linestyle="--", linewidth=0.7, color="#d4d4d8", zorder=0)
+    ax.axhline(0, color=STIL.INK, linewidth=1.6, zorder=4)
+    ax.grid(axis="y", linestyle="--", linewidth=0.7, color=STIL.LINIE, zorder=0)
 
     # Dynamische y-Achse: mindestens 15 % Puffer unter dem kleinsten Wert,
     # aber wenigstens 1,5 Einheiten, damit das Wertelabel Platz hat.
@@ -153,18 +166,18 @@ def main() -> None:
 
     ax.set_ylabel(
         "Gender-Gap Fortzugsrate (Frauen − Männer, je 1.000 Ew.)",
-        fontsize=10.5, color="#18181b", labelpad=10,
+        fontsize=10.5, color=STIL.INK, labelpad=10,
     )
 
     for bar, val in zip(bars, values):
-        val_text = f"{val:.1f} Pp".replace(".", ",")
+        val_text = f"{val:.1f}".replace(".", ",").replace("-", "−")
         if val < 0:
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
                 val - abs(ymin - min(values)) * 0.03,
                 val_text,
                 ha="center", va="top",
-                fontsize=12.5, fontweight="bold", color="#111114",
+                fontsize=12.5, fontweight="bold", color=STIL.INK,
             )
         else:
             ax.text(
@@ -172,18 +185,18 @@ def main() -> None:
                 val + abs(ymin - min(values)) * 0.03,
                 val_text,
                 ha="center", va="bottom",
-                fontsize=12.5, fontweight="bold", color="#111114",
+                fontsize=12.5, fontweight="bold", color=STIL.INK,
             )
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_visible(False)
-    ax.spines["bottom"].set_color("#d4d4d8")
-    ax.tick_params(axis="y", length=0, labelsize=9.5, labelcolor="#52525b")
+    ax.spines["bottom"].set_color(STIL.LINIE)
+    ax.tick_params(axis="y", length=0, labelsize=9.5, labelcolor=STIL.MUTED)
     ax.tick_params(axis="x", length=0, labelsize=11, pad=10)
     for tick in ax.get_xticklabels():
         tick.set_fontweight("bold")
-        tick.set_color("#111114")
+        tick.set_color(STIL.INK)
 
     # ------------------------------------------------------------
     # 4. Titel & Fußnote (ehrlich formuliert)
@@ -192,19 +205,19 @@ def main() -> None:
         -0.07, 1.14,
         "Gender-Gap bei der Fortzugsrate 2023 nach Regionstyp",
         transform=ax.transAxes,
-        fontsize=16, fontweight="bold", color="#111114",
+        fontfamily=STIL.TITEL, fontsize=19, fontweight="bold", color=STIL.INK,
     )
     ax.text(
         -0.07, 1.06,
         untertitel,
         transform=ax.transAxes,
-        fontsize=10.0, color="#52525b",
+        fontsize=10.0, color=STIL.MUTED,
     )
 
     fussnote = (
         "Ein negativer Wert bedeutet, dass die Fortzugsrate der Männer höher ist als die der Frauen. "
-        "In Regionen mit starkem industriellen Wandel ist die Lücke im Mittel etwas größer, "
-        "der Unterschied ist bei dieser Gruppengröße (16 vs. 74 Kreise) aber statistisch nicht gesichert."
+        "Je weiter der Wert unter null liegt, desto größer ist der Abstand. "
+        f"Verglichen werden {n_ja} Strukturwandelregionen und {n_nein} übrige Kreise (Mittelwerte)."
     )
     if n_geheim > 0:
         fussnote += f" {n_geheim} Kreise ohne BA-Einstufung (Geheimhaltung) ausgeschlossen."
@@ -212,7 +225,7 @@ def main() -> None:
         -0.07, -0.16,
         fussnote,
         transform=ax.transAxes,
-        fontsize=8.8, color="#71717a", va="top", wrap=True,
+        fontsize=8.8, color=STIL.MUTED, va="top", wrap=True,
     )
 
     fig.savefig(OUTPUT_FILE, dpi=300, bbox_inches="tight")
@@ -221,10 +234,10 @@ def main() -> None:
     print(
         f"Gespeichert: {OUTPUT_FILE}\n"
         f"  Stabile Regionen (n={(sub[sw_col] == 'Nein').sum()}): "
-        f"{mean_stabil:+.2f} Pp\n"
+        f"{mean_stabil:+.2f}\n"
         f"  Strukturwandel  (n={(sub[sw_col] == 'Ja').sum()}):   "
-        f"{mean_sw:+.2f} Pp\n"
-        f"  Differenz: {diff:+.2f} Pp"
+        f"{mean_sw:+.2f}\n"
+        f"  Differenz: {diff:+.2f}"
         + (f"  |  Mann-Whitney p = {p_val:.3f}" if p_val is not None else "")
     )
 

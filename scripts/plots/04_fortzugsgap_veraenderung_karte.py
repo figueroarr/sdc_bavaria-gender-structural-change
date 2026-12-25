@@ -23,12 +23,19 @@ import geopandas as gpd
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import ListedColormap
+from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeNorm, to_rgba
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
+
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
 
 try:
     import config as CFG
@@ -170,7 +177,7 @@ def main() -> None:
 
     print(
         f"Skala: vmin={vmin:.2f}, vmax={vmax:.2f}, "
-        f"n={len(vals)} (Median {vals.median():.2f} Pp)"
+        f"n={len(vals)} (Median {vals.median():.2f} je 1.000 Ew.)"
     )
 
     # ------------------------------------------------------------
@@ -180,10 +187,10 @@ def main() -> None:
     norm_zero = np.linspace(0.45, 0.55, 20)
     norm_pos = np.linspace(0.56, 1.0, 108)
     sample_positions = np.concatenate([norm_neg, norm_zero, norm_pos])
-    base_cmap = plt.get_cmap("RdBu")
+    base_cmap = LinearSegmentedColormap.from_list("praesentation", STIL.DIVERGENT)
     colors_list = base_cmap(sample_positions)
     # 0-Bereich hell neutral halten
-    colors_list[len(norm_neg):len(norm_neg) + len(norm_zero)] = np.array([0.97, 0.96, 0.96, 1.0])
+    colors_list[len(norm_neg):len(norm_neg) + len(norm_zero)] = to_rgba(STIL.DIVERGENT[3])
     custom_cmap = ListedColormap(colors_list)
 
     def val_to_norm(v):
@@ -196,8 +203,8 @@ def main() -> None:
     # ------------------------------------------------------------
     # 7. Zeichnen
     # ------------------------------------------------------------
-    fig, ax = plt.subplots(figsize=(10.5, 9.5), facecolor="#ffffff")
-    ax.set_facecolor("#ffffff")
+    fig, ax = plt.subplots(figsize=(10.5, 9.5), facecolor=STIL.BG)
+    ax.set_facecolor(STIL.BG)
 
     for _, row in plot_gdf.iterrows():
         n_pos = val_to_norm(row["_val"])
@@ -205,8 +212,8 @@ def main() -> None:
             # Geheimhaltung / fehlende Daten → schraffiert
             gpd.GeoSeries([row.geometry]).plot(
                 ax=ax,
-                facecolor="#e5e7eb",
-                edgecolor="#6b7280",
+                facecolor=STIL.KARTE_LEER,
+                edgecolor=STIL.MUTED,
                 linewidth=0.7,
                 hatch="////",
             )
@@ -214,50 +221,51 @@ def main() -> None:
             gpd.GeoSeries([row.geometry]).plot(
                 ax=ax,
                 facecolor=custom_cmap(n_pos),
-                edgecolor="#ffffff",
+                edgecolor=STIL.KARTE_RAND,
                 linewidth=0.7,
             )
 
     # Umrisse aller Kreise fein nachziehen & Strukturwandel hervorheben
-    plot_gdf.boundary.plot(ax=ax, color="#4b5563", linewidth=0.55)
+    plot_gdf.boundary.plot(ax=ax, color=STIL.KARTE_RAND, linewidth=0.55)
     sw_gdf = plot_gdf[plot_gdf["_is_sw"]]
     if not sw_gdf.empty:
-        sw_gdf.boundary.plot(ax=ax, color="#ca8a04", linewidth=2.2)
-        sw_gdf.boundary.plot(ax=ax, color="#111114", linewidth=0.9, linestyle="--")
+        sw_gdf.boundary.plot(ax=ax, color=STIL.INK, linewidth=1.8)
 
     ax.set_axis_off()
 
     # Titel & Untertitel
     ax.text(
-        0.52, 1.07,
+        0.0, 1.07,
         "Veränderung des Fortzugsrate-Gaps (Frauen − Männer) in Bayern, 2013–2023",
-        transform=ax.transAxes, ha="center",
-        fontsize=11.5, fontweight="bold", color="#111114",
+        transform=ax.transAxes, ha="left",
+        fontfamily=STIL.TITEL, fontsize=16, fontweight="bold", color=STIL.INK,
     )
     ax.text(
-        0.52, 1.03,
-        "− = Fortzugsrate der Frauen sinkt relativ zu Männern (bzw. Männer-Fortzug steigt stärker)",
-        transform=ax.transAxes, ha="center",
-        fontsize=9.5, fontweight="bold", color="#111114",
+        0.0, 1.025,
+        "Je 1.000 Einwohner:innen · Gold: Männer ziehen 2023 noch häufiger weg als 2013 · dunkel umrandet: Strukturwandelregionen",
+        transform=ax.transAxes, ha="left",
+        fontsize=10.5, color=STIL.MUTED,
     )
 
-    # Colorbar (Ticks dynamisch, inkl. 0)
-    sm = plt.cm.ScalarMappable(cmap=custom_cmap, norm=plt.Normalize(vmin=vmin, vmax=vmax))
+    # Colorbar: dieselbe geknickte Skala wie val_to_norm (0 = Mitte = Grau).
+    # Mit plt.Normalize läge Grau fälschlich in der Mitte zwischen vmin und vmax.
+    sm = plt.cm.ScalarMappable(cmap=custom_cmap, norm=TwoSlopeNorm(vmin=vmin, vcenter=0.0, vmax=vmax))
     sm.set_array([])
     cbar = fig.colorbar(sm, ax=ax, fraction=0.032, pad=0.02, shrink=0.72)
 
-    # 5 Ticks gleichmäßig zwischen vmin und vmax, 0 wird aufgenommen falls
-    # es in der Spanne liegt (was es durch die Mindestspanne immer tut).
-    tick_candidates = np.linspace(vmin, vmax, 5)
-    tick_candidates = np.unique(np.round(np.concatenate([tick_candidates, [0.0]]), 1))
-    tick_candidates = tick_candidates[(tick_candidates >= vmin) & (tick_candidates <= vmax)]
-    cbar.set_ticks(tick_candidates)
+    ticks = [vmin, vmin / 2, 0.0, vmax / 2, vmax]
+    cbar.set_ticks(ticks)
+    cbar.set_ticklabels(
+        ["0" if t == 0 else f"{t:+.1f}".replace("-", "−").replace(".", ",") for t in ticks]
+    )
+    cbar.ax.minorticks_off()
 
     cbar.set_label(
-        f"Fortzugsrate-Gap 2013–2023 (Pp, gekappt bei {vmin:.0f} / +{vmax:.0f})",
-        fontsize=9.5, color="#111114", labelpad=10,
+        "Veränderung des Gaps 2013–2023 (je 1.000 Ew.; Enden gekappt)",
+        fontsize=9.5, color=STIL.INK, labelpad=10,
     )
     cbar.ax.tick_params(labelsize=9)
+    cbar.outline.set_visible(False)
 
     fig.savefig(OUTPUT_FILE, dpi=300, bbox_inches="tight")
     plt.close(fig)

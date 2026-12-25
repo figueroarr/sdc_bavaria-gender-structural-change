@@ -16,12 +16,19 @@ import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, Normalize, TwoSlopeNorm
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
+
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
 
 try:
     import config as CFG
@@ -39,11 +46,10 @@ MASTER_VAL_FILE = PROCESSED_DIR / "inkar_bayern_2023_master_validiert.csv"
 GAPS_23_FILE = PROCESSED_DIR / "analyse_gaps_kreise.csv"
 GAPS_ZR_FILE = PROCESSED_DIR / "gaps_zeitreihe_kreise.csv"
 
-PURPLE_DARK = "#581c6b"
-PURPLE_MID = "#8e5bb0"
-PURPLE_LIGHT = "#f3eef7"
-GREY_POS = "#4b5563"
-INK = "#111114"
+PURPLE_DARK = STIL.DIVERGENT[6]   # positiv / hohe Werte
+PURPLE_LIGHT = STIL.LINIE
+GOLD_DARK = STIL.DIVERGENT[0]     # negativ
+INK = STIL.INK
 
 def finde_spalte(df: pd.DataFrame, kandidaten: list[str], fallback_fn) -> str | None:
     for col in kandidaten:
@@ -55,10 +61,10 @@ def finde_spalte(df: pd.DataFrame, kandidaten: list[str], fallback_fn) -> str | 
     return None
 
 def make_div_cmap(neg_hex: str, pos_hex: str) -> LinearSegmentedColormap:
-    return LinearSegmentedColormap.from_list("custom_div", [neg_hex, "#f7f6f9", pos_hex], N=256)
+    return LinearSegmentedColormap.from_list("custom_div", [neg_hex, *STIL.DIVERGENT[1:6], pos_hex], N=256)
 
 def make_seq_cmap(light_hex: str, dark_hex: str) -> LinearSegmentedColormap:
-    return LinearSegmentedColormap.from_list("custom_seq", [light_hex, "#c9b3d9", dark_hex], N=256)
+    return LinearSegmentedColormap.from_list("custom_seq", [light_hex, STIL.FLIEDER, dark_hex], N=256)
 
 def div_color(val: float, vmin: float, vmax: float, cmap: LinearSegmentedColormap) -> str | None:
     if pd.isna(val): return None
@@ -82,28 +88,63 @@ def berechne_skalen(series: pd.Series, mode: str) -> tuple[float, float]:
     else:
         return 0.0, max(float(np.nanpercentile(vals, 98)), 1.0)
 
-def kuerzel(s: str) -> str:
-    s = str(s).replace(",", "").strip()
-    if len(s) <= 5: return s.upper()
-    parts = s.split()
-    if len(parts) >= 2: return "".join(w[0].upper() for w in parts[:2])
-    return s[:3].upper()
+# Kfz-Kennzeichen als eindeutige Kürzel. "-S" = kreisfreie Stadt, wenn Stadt und
+# Landkreis dasselbe Kennzeichen haben (z. B. RO-S = Rosenheim Stadt, RO = Landkreis).
+KFZ = {
+    "09161": "IN", "09162": "M-S", "09163": "RO-S", "09171": "AÖ", "09172": "BGL", "09173": "TÖL",
+    "09174": "DAH", "09175": "EBE", "09176": "EI", "09177": "ED", "09178": "FS", "09179": "FFB",
+    "09180": "GAP", "09181": "LL", "09182": "MB", "09183": "MÜ", "09184": "M", "09185": "ND",
+    "09186": "PAF", "09187": "RO", "09188": "STA", "09189": "TS", "09190": "WM", "09261": "LA-S",
+    "09262": "PA-S", "09263": "SR-S", "09271": "DEG", "09272": "FRG", "09273": "KEH", "09274": "LA",
+    "09275": "PA", "09276": "REG", "09277": "PAN", "09278": "SR", "09279": "DGF", "09361": "AM",
+    "09362": "R-S", "09363": "WEN", "09371": "AS", "09372": "CHA", "09373": "NM", "09374": "NEW",
+    "09375": "R", "09376": "SAD", "09377": "TIR", "09461": "BA-S", "09462": "BT-S", "09463": "CO-S",
+    "09464": "HO-S", "09471": "BA", "09472": "BT", "09473": "CO", "09474": "FO", "09475": "HO",
+    "09476": "KC", "09477": "KU", "09478": "LIF", "09479": "WUN", "09561": "AN-S", "09562": "ER",
+    "09563": "FÜ-S", "09564": "N", "09565": "SC", "09571": "AN", "09572": "ERH", "09573": "FÜ",
+    "09574": "LAU", "09575": "NEA", "09576": "RH", "09577": "WUG", "09661": "AB-S", "09662": "SW-S",
+    "09663": "WÜ-S", "09671": "AB", "09672": "KG", "09673": "NES", "09674": "HAS", "09675": "KT",
+    "09676": "MIL", "09677": "MSP", "09678": "SW", "09679": "WÜ", "09761": "A-S", "09762": "KF",
+    "09763": "KE", "09764": "MM", "09771": "AIC", "09772": "A", "09773": "DLG", "09774": "GZ",
+    "09775": "NU", "09776": "LI", "09777": "OAL", "09778": "MN", "09779": "DON", "09780": "OA",
+}
+
+def add_skala(fig, ax, cmap, mode: str, vmin: float, vmax: float, label: str) -> None:
+    """Farbskala unter der Karte, mit derselben Normierung wie div_color/seq_color."""
+    if mode == "div":
+        norm = TwoSlopeNorm(vmin=vmin, vcenter=0.0, vmax=vmax)
+        ticks = [vmin, vmin / 2, 0.0, vmax / 2, vmax]
+    else:
+        norm = Normalize(vmin=vmin, vmax=vmax)
+        ticks = list(np.linspace(vmin, vmax, 4))
+    sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+    cbar = fig.colorbar(sm, ax=ax, orientation="horizontal", fraction=0.045, pad=0.02, shrink=0.75)
+    cbar.set_ticks(ticks)
+    labels = ["0" if abs(t) < 1e-9 else f"{t:+.1f}".replace("-", "−").replace(".", ",") for t in ticks]
+    if mode == "seq":
+        labels[0] = "≤ 0"
+    cbar.set_ticklabels(labels)
+    cbar.ax.minorticks_off()
+    cbar.ax.tick_params(labelsize=8.5)
+    cbar.outline.set_visible(False)
+    cbar.set_label(label, fontsize=8.5, color=STIL.MUTED)
+
 
 def draw_choropleth(ax, gdf, col, mode, vmin, vmax, cmap):
-    ax.set_facecolor("#ffffff")
+    ax.set_facecolor(STIL.BG)
     for _, row in gdf.iterrows():
         val = row[col]
         fc = div_color(val, vmin, vmax, cmap) if mode == "div" else seq_color(val, vmin, vmax, cmap)
         if fc is None:
-            gpd.GeoSeries([row.geometry]).plot(ax=ax, facecolor="#ffffff", edgecolor="#6b7280", linewidth=0.5, hatch="////")
+            gpd.GeoSeries([row.geometry]).plot(ax=ax, facecolor=STIL.KARTE_LEER, edgecolor=STIL.MUTED, linewidth=0.5, hatch="////")
         else:
-            gpd.GeoSeries([row.geometry]).plot(ax=ax, facecolor=fc, edgecolor="#9ca3af", linewidth=0.35)
+            gpd.GeoSeries([row.geometry]).plot(ax=ax, facecolor=fc, edgecolor=STIL.KARTE_RAND, linewidth=0.35)
     sw_gdf = gdf[gdf["_is_sw"]]
     if not sw_gdf.empty: sw_gdf.boundary.plot(ax=ax, color=INK, linewidth=1.6)
     ax.set_axis_off()
 
 def draw_tile_grid(ax, gdf, col, mode, vmin, vmax, cmap):
-    ax.set_facecolor("#ffffff")
+    ax.set_facecolor(STIL.BG)
     centroids = gdf.geometry.representative_point()
     coords = pd.DataFrame({"idx": gdf.index, "x": centroids.x, "y": centroids.y})
     n_kreise = len(coords); ncols = 11; nrows = int(np.ceil(n_kreise / ncols))
@@ -129,28 +170,28 @@ def draw_tile_grid(ax, gdf, col, mode, vmin, vmax, cmap):
             g_idx = grid[row_i, col_i]
             x_left = col_i; y_bot = nrows - 1 - row_i
             if g_idx == -1:
-                ax.add_patch(mpatches.Rectangle((x_left + 0.05, y_bot + 0.05), 0.90, 0.90, facecolor="#f5f4f8", edgecolor="none"))
+                ax.add_patch(mpatches.Rectangle((x_left + 0.05, y_bot + 0.05), 0.90, 0.90, facecolor="#EFE8F6", edgecolor="none"))
                 continue
             row = gdf.loc[g_idx]; val = row[col]
             fc = div_color(val, vmin, vmax, cmap) if mode == "div" else seq_color(val, vmin, vmax, cmap)
             is_sw = bool(row["_is_sw"])
-            edge_col = INK if is_sw else "#ffffff"; edge_w = 1.6 if is_sw else 0.6
+            edge_col = INK if is_sw else STIL.BG; edge_w = 1.6 if is_sw else 0.6
             if fc is None:
-                rect = mpatches.Rectangle((x_left + 0.04, y_bot + 0.04), 0.92, 0.92, facecolor="#f9fafb", edgecolor="#6b7280", linewidth=0.9, hatch="////")
+                rect = mpatches.Rectangle((x_left + 0.04, y_bot + 0.04), 0.92, 0.92, facecolor=STIL.KARTE_LEER, edgecolor=STIL.MUTED, linewidth=0.9, hatch="////")
             else:
                 rect = mpatches.Rectangle((x_left + 0.04, y_bot + 0.04), 0.92, 0.92, facecolor=fc, edgecolor=edge_col, linewidth=edge_w)
             ax.add_patch(rect)
             abbr = str(row["_kuerzel"])[:5]
-            txt_col = "#ffffff" if (fc is not None and fc.lower() in {PURPLE_DARK, GREY_POS}) else INK
+            txt_col = STIL.textfarbe(fc) if fc is not None else INK
             ax.text(x_left + 0.50, y_bot + 0.50, abbr, ha="center", va="center", fontsize=5.2, fontweight="bold" if is_sw else "normal", color=txt_col)
     ax.set_xlim(0, ncols); ax.set_ylim(0, nrows); ax.set_aspect("equal"); ax.set_axis_off()
 
 def draw_vector_focus(ax, gdf, col, mode, arrow_len):
-    ax.set_facecolor("#ffffff")
-    gdf.plot(ax=ax, facecolor="#f4f3f7", edgecolor="#d4d4d8", linewidth=0.45)
+    ax.set_facecolor(STIL.BG)
+    gdf.plot(ax=ax, facecolor=STIL.DIVERGENT[3], edgecolor=STIL.BG, linewidth=0.45)
     sw_gdf = gdf[gdf["_is_sw"]].copy()
     if not sw_gdf.empty:
-        sw_gdf.plot(ax=ax, facecolor="#dfd2e8", edgecolor=INK, linewidth=1.2)
+        sw_gdf.plot(ax=ax, facecolor=STIL.DIVERGENT[4], edgecolor=INK, linewidth=1.2)
         for _, row in sw_gdf.iterrows():
             val = row[col]
             if pd.isna(val): continue
@@ -159,9 +200,9 @@ def draw_vector_focus(ax, gdf, col, mode, arrow_len):
                 ax.annotate("", xy=(pt.x, pt.y + arrow_len), xytext=(pt.x, pt.y - arrow_len), arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
             else:
                 if val < 0:
-                    ax.annotate("", xy=(pt.x, pt.y - arrow_len), xytext=(pt.x, pt.y + arrow_len), arrowprops=dict(arrowstyle="->", color="#6d28d9", lw=1.6))
+                    ax.annotate("", xy=(pt.x, pt.y - arrow_len), xytext=(pt.x, pt.y + arrow_len), arrowprops=dict(arrowstyle="->", color=GOLD_DARK, lw=1.6))
                 else:
-                    ax.annotate("", xy=(pt.x, pt.y + arrow_len), xytext=(pt.x, pt.y - arrow_len), arrowprops=dict(arrowstyle="->", color=GREY_POS, lw=1.5))
+                    ax.annotate("", xy=(pt.x, pt.y + arrow_len), xytext=(pt.x, pt.y - arrow_len), arrowprops=dict(arrowstyle="->", color=PURPLE_DARK, lw=1.5))
     ax.set_axis_off()
 
 def main() -> None:
@@ -199,7 +240,7 @@ def main() -> None:
 
     plot_gdf = gdf.merge(merged[["_ags", "_fortzug", "_abi", "_ver", "_is_sw"]].drop_duplicates("_ags"), on="_ags", how="left")
     plot_gdf["_is_sw"] = plot_gdf["_is_sw"].fillna(False)
-    plot_gdf["_kuerzel"] = plot_gdf["_name"].apply(kuerzel)
+    plot_gdf["_kuerzel"] = plot_gdf["_ags"].map(KFZ).fillna(plot_gdf["_ags"])
 
     vmin_f, vmax_f = berechne_skalen(plot_gdf["_fortzug"], "div")
     vmin_a, vmax_a = berechne_skalen(plot_gdf["_abi"], "seq")
@@ -208,22 +249,24 @@ def main() -> None:
     xmin, ymin, xmax, ymax = gdf.total_bounds
     arrow_len = float((xmax - xmin) * 0.008)
 
-    cmap_div = make_div_cmap(PURPLE_DARK, GREY_POS)
+    cmap_div = make_div_cmap(GOLD_DARK, PURPLE_DARK)
     cmap_seq = make_seq_cmap(PURPLE_LIGHT, PURPLE_DARK)
 
     # -------------------------------------------------------------
     # Bild A: Fortzugsrate-Gap 2023 (3x1)
     # -------------------------------------------------------------
-    fig, axes = plt.subplots(3, 1, figsize=(6.5, 18), facecolor="#ffffff")
+    fig, axes = plt.subplots(3, 1, figsize=(6.5, 18), facecolor=STIL.BG)
     
     draw_choropleth(axes[0], plot_gdf, "_fortzug", "div", vmin_f, vmax_f, cmap_div)
-    axes[0].set_title("1A. Choroplethe: Fortzugsrate-Gap 2023", fontsize=11, fontweight="bold", loc="left")
+    axes[0].set_title("1A. Choroplethe: Fortzugsrate-Gap 2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
+    add_skala(fig, axes[0], cmap_div, "div", vmin_f, vmax_f, "Frauen − Männer, je 1.000 Ew. (Enden gekappt) · dunkel umrandet: Strukturwandelregionen")
+
     draw_tile_grid(axes[1], plot_gdf, "_fortzug", "div", vmin_f, vmax_f, cmap_div)
-    axes[1].set_title("2A. Tile-Grid: Fortzugsrate-Gap 2023", fontsize=11, fontweight="bold", loc="left")
+    axes[1].set_title("2A. Tile-Grid: Fortzugsrate-Gap 2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
     draw_vector_focus(axes[2], plot_gdf, "_fortzug", "div", arrow_len)
-    axes[2].set_title("3A. Vektor-Fokus: Fortzugsrate-Gap 2023", fontsize=11, fontweight="bold", loc="left")
+    axes[2].set_title("3A. Vektor-Fokus: Fortzugsrate-Gap 2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
     plt.tight_layout(h_pad=3.0)
     fig.savefig(FIGURES_DIR / "05a_fortzugsrate_3x1.png", dpi=250, bbox_inches="tight")
@@ -232,16 +275,18 @@ def main() -> None:
     # -------------------------------------------------------------
     # Bild B: Abitur-Gap 2023 (3x1)
     # -------------------------------------------------------------
-    fig, axes = plt.subplots(3, 1, figsize=(6.5, 18), facecolor="#ffffff")
+    fig, axes = plt.subplots(3, 1, figsize=(6.5, 18), facecolor=STIL.BG)
     
     draw_choropleth(axes[0], plot_gdf, "_abi", "seq", vmin_a, vmax_a, cmap_seq)
-    axes[0].set_title("1B. Choroplethe: Abitur-Gap 2023", fontsize=11, fontweight="bold", loc="left")
+    axes[0].set_title("1B. Choroplethe: Abitur-Gap 2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
+    add_skala(fig, axes[0], cmap_seq, "seq", vmin_a, vmax_a, "Frauen − Männer, Prozentpunkte (oberes Ende gekappt) · dunkel umrandet: Strukturwandelregionen")
+
     draw_tile_grid(axes[1], plot_gdf, "_abi", "seq", vmin_a, vmax_a, cmap_seq)
-    axes[1].set_title("2B. Tile-Grid: Abitur-Gap 2023", fontsize=11, fontweight="bold", loc="left")
+    axes[1].set_title("2B. Tile-Grid: Abitur-Gap 2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
     draw_vector_focus(axes[2], plot_gdf, "_abi", "seq", arrow_len)
-    axes[2].set_title("3B. Vektor-Fokus: Abitur-Gap 2023", fontsize=11, fontweight="bold", loc="left")
+    axes[2].set_title("3B. Vektor-Fokus: Abitur-Gap 2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
     plt.tight_layout(h_pad=3.0)
     fig.savefig(FIGURES_DIR / "05b_abitur_3x1.png", dpi=250, bbox_inches="tight")
@@ -250,16 +295,18 @@ def main() -> None:
     # -------------------------------------------------------------
     # Bild C: Veränderung 2013-2023 (3x1)
     # -------------------------------------------------------------
-    fig, axes = plt.subplots(3, 1, figsize=(6.5, 18), facecolor="#ffffff")
+    fig, axes = plt.subplots(3, 1, figsize=(6.5, 18), facecolor=STIL.BG)
     
     draw_choropleth(axes[0], plot_gdf, "_ver", "div", vmin_v, vmax_v, cmap_div)
-    axes[0].set_title("1C. Choroplethe: Veränderung 2013–2023", fontsize=11, fontweight="bold", loc="left")
+    axes[0].set_title("1C. Choroplethe: Veränderung 2013–2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
+    add_skala(fig, axes[0], cmap_div, "div", vmin_v, vmax_v, "Veränderung des Fortzugs-Gaps, je 1.000 Ew. (Enden gekappt) · dunkel umrandet: Strukturwandelregionen")
+
     draw_tile_grid(axes[1], plot_gdf, "_ver", "div", vmin_v, vmax_v, cmap_div)
-    axes[1].set_title("2C. Tile-Grid: Veränderung 2013–2023", fontsize=11, fontweight="bold", loc="left")
+    axes[1].set_title("2C. Tile-Grid: Veränderung 2013–2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
     draw_vector_focus(axes[2], plot_gdf, "_ver", "div", arrow_len)
-    axes[2].set_title("3C. Vektor-Fokus: Veränderung 2013–2023", fontsize=11, fontweight="bold", loc="left")
+    axes[2].set_title("3C. Vektor-Fokus: Veränderung 2013–2023", fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", loc="left")
     
     plt.tight_layout(h_pad=3.0)
     fig.savefig(FIGURES_DIR / "05c_veraenderung_3x1.png", dpi=250, bbox_inches="tight")

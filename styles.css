@@ -61,6 +61,7 @@ main.content {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  gap: 0;
 }
 
 /* =========================================================
@@ -77,6 +78,7 @@ main.content {
   background: var(--bg);
   border: 1.5px solid var(--grid-line);
   border-bottom: 0;
+  margin-bottom: 0;
 }
 .section-nav a {
   display: flex;
@@ -117,7 +119,7 @@ main.content {
    ========================================================= */
 .cover {
   min-height: 76svh;
-  margin: 0 0 3.5rem;
+  margin: -1.5px 0 3.5rem;
   padding: clamp(2.5rem, 5vw, 4.5rem);
   box-sizing: border-box;
   display: flex;
@@ -141,7 +143,7 @@ main.content {
 }
 .cover-title {
   margin: 0;
-  color: var(--ink);
+  color: #fff;
   font-family: var(--font-sans);
   font-size: clamp(2.8rem, 6.4vw, 6.2rem);
   font-weight: 800;
@@ -193,8 +195,8 @@ main.content {
 
 .page-section h2 {
   margin: 0 0 1.5rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--grid-line);
+  padding-bottom: 0;
+  border-bottom: 0;
   font-family: var(--font-sans);
   font-size: clamp(1.6rem, 2.5vw, 2.3rem);
   font-weight: 800;
@@ -223,7 +225,7 @@ main.content {
 .question-section {
   padding: 0;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.3fr 0.7fr; /* Links breiter (Fragen), rechts schmaler (Unterfragen) */
 }
 .question-primary {
   padding: clamp(2.5rem, 5vw, 4.5rem);
@@ -232,31 +234,102 @@ main.content {
   border-right: 1.5px solid var(--grid-line);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center; /* Zentriert den Inhalt vertikal */
 }
 .question-primary h2 {
   color: #fff;
-  border-bottom-color: rgba(255, 255, 255, 0.35);
+  border-bottom: 0;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  margin-bottom: 2rem;
 }
-.question-primary p { color: #fff; max-width: 100%; }
-.question-primary p:last-of-type {
-  margin-top: 1.4rem;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+
+/* Der kleine "Einordnung"-Text */
+.question-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.5rem;
+}
+
+/* Der Einleitungstext */
+.question-intro {
+  font-size: 1.05rem;
+  color: #fff;
+  max-width: 100%;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+/* Die zwei Boxen nebeneinander */
+.question-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.question-card {
+  border-top: 2px solid rgba(255, 255, 255, 0.4);
+  padding-top: 1rem;
+}
+.question-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+.question-card p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Die Hauptfrage wird extra groß und fett gemacht */
+.question-highlight p {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
   font-weight: 700;
-  line-height: 1.38;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
 }
+
+/* Rechte Spalte (Unterfragen) */
 .question-followup {
   padding: clamp(2.5rem, 5vw, 4.5rem);
   background: var(--purple-tint);
   color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.question-followup h3 { margin-top: 0; }
-.question-followup ul { padding-left: 1.2rem; }
+.question-followup h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--purple);
+}
+.question-followup ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.question-followup li {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .question-section { grid-template-columns: 1fr; }
+  .question-primary { border-right: 0; border-bottom: 1.5px solid var(--grid-line); }
+  .question-pair { grid-template-columns: 1fr; }
+}
 
 /* =========================================================
    5. ZIELE ALS 3 RASTER-KARTEN
@@ -276,9 +349,7 @@ main.content {
   padding: 2.2rem;
   background: var(--surface);
   border-right: 1.5px solid var(--grid-line);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: block;
   counter-increment: goal;
 }
 .objectives-section li:last-child { border-right: 0; }
@@ -323,16 +394,19 @@ main.content {
   max-width: 100%;
   min-width: 0;
   margin: 2rem 0 2.5rem;
-  padding: 1.5rem;
+  padding: 0;
   box-sizing: border-box;
-  background: var(--surface);
-  border: 1.5px solid var(--grid-line);
+  background: transparent;
+  border: 0;
 }
+.page-section figure .quarto-figure,
+.page-section figure .cell-output-display,
+.page-section .quarto-figure .cell-output-display { margin: 0; padding: 0; border: 0; }
 .page-section img,
 .page-section figure img,
 .page-section .quarto-figure img {
   display: block;
-  width: 100%;
+  width: 80%;
   max-width: 1120px;
   height: auto !important;
   margin: 0 auto;
@@ -349,11 +423,51 @@ main.content {
   line-height: 1.5;
 }
 
+/* Kleinere Abbildungen: 3.2, 3.3, 5.1, 5.2 */
+#fig-verfuegbarkeit img, #fig-donut img, #fig-regionstyp img { width: 55%; }
+
+/* Karten in Kapitel 4 und 5 auf volle Spaltenbreite ziehen */
+#fig-map-abi img, #fig-map-fortzug img, #fig-delta-karte img, #fig-sw-karte img {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Karten in Kapitel 4 auf volle Spaltenbreite ziehen */
+#fig-map-abi img, #fig-map-fortzug img, #fig-delta-karte img {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Grafik in Kapitel 3.2 auf volle Spaltenbreite ziehen */
+#fig-verfuegbarkeit img {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Lässt den Donut in Kapitel 3.4 die volle Spaltenbreite einnehmen */
+#fig-donut img {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Optische Trennung: feine Linie und mehr Luft über jedem Unterkapitel */
+.page-section h3:not(:first-child) {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Kapitel 07: Kartenübersichten linksbündig, halbe Größe */
+#karten figure img, #karten .quarto-figure img { width: 50%; margin: 0; }
+#karten figcaption, #karten .figure-caption { margin-left: 0; }
+
 /* =========================================================
    7. TABELLEN IM SWISS-GRID-LOOK
    ========================================================= */
 .page-section .cell-output-display:has(table) {
   padding: 0;
+  border: 0;
+  background: transparent;
   overflow-x: auto;
 }
 .page-section table {
@@ -436,4 +550,37 @@ main.content {
 }
 @media (max-width: 560px) {
   .kpi-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) { .question-pair { grid-template-columns: 1fr; } }
+.question-card .question-label p {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 0.8rem;
+}
+
+/* =========================================================
+   9. TEXT AENDERUNGEN 
+   ========================================================= */
+
+/* Verschiebt den Text in der rechten Spalte etwas nach unten */
+.text-shift-down {
+  padding-top: 11rem; 
+}
+
+/* Zentriert den Text vertikal in der Spalte */
+.center-vertically {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  height: 100%;
+}
+
+/* Größerer Abstand zwischen den Absätzen in Kapitel 3.3 */
+.center-vertically p {
+  margin-bottom: 30rem !important; /* Standard war 1.35rem */
 }

@@ -26,6 +26,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -45,7 +52,7 @@ WANDER_SPALTEN = [
     ("gap_Zuzugsrate", "Zuzugsrate"),
 ]
 
-PALETTE = {"Nein": "#e53935", "Ja": "#4682b4"}
+PALETTE = {"Nein": STIL.FLIEDER, "Ja": STIL.LILA}
 LEGEND_LABEL = {
     "Nein": "Ohne besonderen Handlungsbedarf (RmbH: Nein)",
     "Ja": "Raum mit besonderem Handlungsbedarf (RmbH: Ja)",
@@ -147,16 +154,20 @@ def main() -> None:
     # ------------------------------------------------------------
     gruppen = ["Nein", "Ja"]
 
-    fig, ax = plt.subplots(figsize=(12.5, 6.4), facecolor="#ffffff")
-    ax.set_facecolor("#eef2f6")
-    ax.grid(axis="y", color="#ffffff", linewidth=1.3, zorder=0)
+    fig, ax = plt.subplots(figsize=(12.5, 6.4), facecolor=STIL.BG)
+    ax.set_facecolor(STIL.BG)
+    ax.grid(axis="y", color=STIL.LINIE, linewidth=1.0, zorder=0)
 
     rng = np.random.default_rng(42)
     x_ticks = []
     group_gap = 1.45
     item_offset = 0.24
 
-    n_per_group = {g: 0 for g in gruppen}
+    # n = Zahl der Kreise (nicht der Punkte über beide Indikatoren)
+    gap_cols = [c for c, _ in verfuegbar]
+    n_per_group = {
+        g: int(df.loc[df["_rmbh"] == g, gap_cols].notna().any(axis=1).sum()) for g in gruppen
+    }
     for idx_g, (col, label) in enumerate(verfuegbar):
         center = idx_g * group_gap
         x_ticks.append((center, label))
@@ -169,7 +180,6 @@ def main() -> None:
             if len(vals) == 0:
                 continue
 
-            n_per_group[grp] += len(vals)
             col_hex = PALETTE[grp]
 
             jitter = rng.uniform(-0.04, 0.04, size=len(vals))
@@ -192,7 +202,7 @@ def main() -> None:
             )
             for box in bp["boxes"]:
                 box.set_facecolor(col_hex)
-                box.set_alpha(0.55)
+                box.set_alpha(0.35)
                 box.set_edgecolor(col_hex)
                 box.set_linewidth(1.5)
             for median in bp["medians"]:
@@ -206,21 +216,21 @@ def main() -> None:
                 cap.set_linewidth(1.4)
 
     ax.set_xticks([t[0] for t in x_ticks])
-    ax.set_xticklabels([t[1] for t in x_ticks], fontsize=10, color="#374151")
-    ax.set_xlabel("Indikator", fontsize=11, color="#374151", labelpad=10)
-    ax.set_ylabel("Frauen − Männer (je 1.000 Ew.)", fontsize=11, color="#374151", labelpad=10)
+    ax.set_xticklabels([t[1] for t in x_ticks], fontsize=10, color=STIL.MUTED)
+    ax.set_xlabel("Indikator", fontsize=11, color=STIL.MUTED, labelpad=10)
+    ax.set_ylabel("Frauen − Männer (je 1.000 Ew.)", fontsize=11, color=STIL.MUTED, labelpad=10)
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_visible(False)
-    ax.tick_params(axis="both", length=0, labelsize=9.5, labelcolor="#4b5563")
+    ax.tick_params(axis="both", length=0, labelsize=9.5, labelcolor=STIL.MUTED)
 
     # Legende mit ausgeschriebenen Labels
     handles = [
         mpatches.Patch(
             facecolor=PALETTE[g], edgecolor=PALETTE[g], alpha=0.65,
-            label=f"{LEGEND_LABEL[g]} (n={n_per_group[g]})",
+            label=f"{LEGEND_LABEL[g]} ({n_per_group[g]} Kreise)",
         )
         for g in gruppen
     ]

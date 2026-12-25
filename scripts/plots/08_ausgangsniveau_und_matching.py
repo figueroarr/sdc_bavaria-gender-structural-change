@@ -30,6 +30,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -50,10 +57,10 @@ MATCHING_CANDIDATES = [
 OUTPUT_FILE = FIGURES_DIR / "08_ausgangsniveau_und_matching.png"
 
 # Farben
-COL_NEIN = "#6b7280"
-COL_GEHEIM = "#9ca3af"
-COL_SW = "#c0392b"
-COL_CTRL = "#2c3e50"
+COL_NEIN = STIL.GRAU
+COL_GEHEIM = STIL.HELLGRAU
+COL_SW = STIL.LILA
+COL_CTRL = STIL.GRAU
 
 
 def lade_matching_paare():
@@ -250,18 +257,18 @@ def main() -> None:
     # 5. Abbildung: 1 Panel (ohne Paare) oder 2 Panels (mit Paaren)
     # ------------------------------------------------------------
     if paare is None:
-        fig, ax1 = plt.subplots(1, 1, figsize=(9.5, 8.0), facecolor="#ffffff")
+        fig, ax1 = plt.subplots(1, 1, figsize=(9.5, 8.0), facecolor=STIL.BG)
         axes = (ax1,)
     else:
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 7.2), facecolor="#ffffff")
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 7.2), facecolor=STIL.BG)
         fig.subplots_adjust(wspace=0.46)
         axes = (ax1, ax2)
 
     # ==========================================================
     # PANEL A: Ausgangsniveau 2013 vs. 2023
     # ==========================================================
-    ax1.set_facecolor("#ffffff")
-    ax1.grid(True, linestyle=":", linewidth=0.6, color="#e5e7eb", zorder=0)
+    ax1.set_facecolor(STIL.BG)
+    ax1.grid(True, linestyle=":", linewidth=0.6, color=STIL.LINIE, zorder=0)
 
     valid = df.dropna(subset=["_g13", "_g23"]).copy()
     if valid.empty:
@@ -274,7 +281,7 @@ def main() -> None:
     lim_max = float(all_vals.max() + pad)
 
     ax1.plot([lim_min, lim_max], [lim_min, lim_max],
-             linestyle="--", color="#9ca3af", linewidth=1.0,
+             linestyle="--", color=STIL.MUTED, linewidth=1.0,
              label="Unverändert (2013 = 2023)", zorder=1)
 
     style_map = {
@@ -291,7 +298,7 @@ def main() -> None:
         ax1.scatter(
             sub["_g13"], sub["_g23"],
             s=36, color=col_hex,
-            edgecolors="#374151" if grp_key == "Geheimhaltung" else "none",
+            edgecolors=STIL.MUTED if grp_key == "Geheimhaltung" else "none",
             linewidths=0.8, alpha=0.88,
             label=lbl,
             zorder=4 if grp_key == "Strukturwandel" else 3,
@@ -300,30 +307,31 @@ def main() -> None:
     # Ausreißer beschriften (Top 5 nach Betrag von 2023)
     top5 = valid.reindex(valid["_g23"].abs().sort_values(ascending=False).index).head(5)
     for _, r in top5.iterrows():
+        # Namen links vom Punkt, sonst ragen sie über den rechten Rand hinaus
         ax1.text(
-            r["_g13"] + 0.8, r["_g23"],
-            str(r[name_col]), fontsize=7.6, color="#374151", va="center",
+            r["_g13"] - 1.2, r["_g23"],
+            str(r[name_col]), fontsize=7.6, color=STIL.MUTED, va="center", ha="right",
         )
 
     ax1.set_xlim(lim_min, lim_max)
     ax1.set_ylim(lim_min, lim_max)
-    ax1.set_xlabel("Fortzugsrate-Gap 2013 (F − M, je 1.000 Ew.)", fontsize=9.5, color="#111114")
-    ax1.set_ylabel("Fortzugsrate-Gap 2023 (F − M, je 1.000 Ew.)", fontsize=9.5, color="#111114")
+    ax1.set_xlabel("Fortzugsrate-Gap 2013 (F − M, je 1.000 Ew.)", fontsize=9.5, color=STIL.INK)
+    ax1.set_ylabel("Fortzugsrate-Gap 2023 (F − M, je 1.000 Ew.)", fontsize=9.5, color=STIL.INK)
     ax1.set_title(
         f"A) Ausgangsniveau 2013 vs. 2023 (n={len(valid)} Kreise)",
-        fontsize=10.5, fontweight="bold", color="#111114", pad=10,
+        fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", color=STIL.INK, pad=12, loc="left",
     )
     ax1.tick_params(labelsize=8.8)
     ax1.legend(loc="upper left", fontsize=8.0, frameon=True,
-               facecolor="#ffffff", edgecolor="#e5e7eb")
+               facecolor=STIL.BG, edgecolor=STIL.BG)
 
     # ==========================================================
     # PANEL B: 1:1-Matching (nur wenn Paare vorhanden)
     # ==========================================================
     if paare is not None:
-        ax2.set_facecolor("#ffffff")
-        ax2.grid(axis="x", linestyle=":", linewidth=0.6, color="#e5e7eb", zorder=0)
-        ax2.axvline(0, linestyle="--", color="#6b7280", linewidth=1.0, zorder=2)
+        ax2.set_facecolor(STIL.BG)
+        ax2.grid(axis="x", linestyle=":", linewidth=0.6, color=STIL.LINIE, zorder=0)
+        ax2.axvline(0, linestyle="--", color=STIL.MUTED, linewidth=1.0, zorder=2)
 
         paare_sorted = paare.sort_values("Paar_Differenz", ascending=True).reset_index(drop=True)
         y_pos = np.arange(len(paare_sorted))
@@ -332,7 +340,7 @@ def main() -> None:
             ax2.plot(
                 [r["Kontroll_Gap_Veränderung"], r["SW_Gap_Veränderung"]],
                 [i, i],
-                color="#9ca3af", linewidth=1.5, zorder=2,
+                color=STIL.MUTED, linewidth=1.5, zorder=2,
             )
 
         ax2.scatter(
@@ -351,16 +359,16 @@ def main() -> None:
             for _, r in paare_sorted.iterrows()
         ]
         ax2.set_yticks(y_pos)
-        ax2.set_yticklabels(ylabels, fontsize=7.6, color="#18181b")
-        ax2.set_xlabel("Veränderung Fortzugsrate-Gap 2013–2023 (Pp)",
-                       fontsize=9.5, color="#111114")
+        ax2.set_yticklabels(ylabels, fontsize=7.6, color=STIL.INK)
+        ax2.set_xlabel("Veränderung Fortzugsrate-Gap 2013–2023 (je 1.000 Ew.)",
+                       fontsize=9.5, color=STIL.INK)
         ax2.set_title(
             f"B) 1:1-Matching innerhalb der Landkreise (n = {len(paare_sorted)} Paare)",
-            fontsize=10.5, fontweight="bold", color="#111114", pad=10,
+            fontfamily=STIL.TITEL, fontsize=13, fontweight="bold", color=STIL.INK, pad=12, loc="left",
         )
         ax2.tick_params(axis="x", labelsize=8.8)
-        ax2.legend(loc="lower left", fontsize=8.0, frameon=True,
-                   facecolor="#ffffff", edgecolor="#e5e7eb")
+        ax2.legend(loc="upper left", fontsize=8.0, frameon=True,
+                   facecolor=STIL.BG, edgecolor=STIL.BG)
     else:
         # Panel-A-Fußnote, dass B fehlt
         ax1.text(
@@ -368,7 +376,7 @@ def main() -> None:
             "Panel B (1:1-Matching) wurde übersprungen, "
             "weil keine paarweise Matching-Datei vorliegt.\n"
             "Bitte Skript 19 so erweitern, dass es matching_paare_landkreise.csv exportiert.",
-            transform=ax1.transAxes, fontsize=8.5, color="#71717a", va="top",
+            transform=ax1.transAxes, fontsize=8.5, color=STIL.MUTED, va="top",
         )
 
     fig.savefig(OUTPUT_FILE, dpi=300, bbox_inches="tight")

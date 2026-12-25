@@ -29,6 +29,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -48,9 +55,9 @@ OUTPUT_FILE = FIGURES_DIR / "09_robustheit_forest.png"
 
 PRIM = "Fortzugsrate-Gap Veränderung"
 
-COL_BI = "#2c3e50"
-COL_MV = "#21618c"
-COL_MATCH = "#c0392b"
+COL_BI = STIL.GRAU
+COL_MV = STIL.FLIEDER
+COL_MATCH = STIL.LILA
 
 # Kurzlabels für die drei Regressionsmodelle
 MODELL_LABEL = {
@@ -285,15 +292,15 @@ def main() -> None:
     # ============================================================
     title = (
         "Robustheitsvergleich: Strukturwandel und Veränderung des "
-        f"Fortzugsrate-Gaps (2013–2023) — {n_specs} Spezifikationen"
+        f"Fortzugsrate-Gaps (2013–2023), {n_specs} Spezifikationen"
     )
 
     # Höhe dynamisch: ~0,42 Zoll pro Zeile + Grundhöhe
     fig_h = max(5.8, 0.42 * n_specs + 2.5)
-    fig, ax = plt.subplots(figsize=(11.5, fig_h), facecolor="#ffffff")
-    ax.set_facecolor("#ffffff")
-    ax.grid(True, linestyle=":", linewidth=0.6, color="#e5e7eb", zorder=0)
-    ax.axvline(0, linestyle="--", color="#374151", linewidth=1.1, zorder=2)
+    fig, ax = plt.subplots(figsize=(11.5, fig_h), facecolor=STIL.BG)
+    ax.set_facecolor(STIL.BG)
+    ax.grid(True, linestyle=":", linewidth=0.6, color=STIL.LINIE, zorder=0)
+    ax.axvline(0, linestyle="--", color=STIL.MUTED, linewidth=1.1, zorder=2)
 
     for idx, r in df_plot.iterrows():
         col = color_map.get(r["typ"], COL_BI)
@@ -307,22 +314,22 @@ def main() -> None:
         txt = f"{r['est']:+.2f} [{r['low']:.1f}; {r['high']:.1f}]"
         ax.text(
             r["high"] + 0.55, idx, txt,
-            va="center", ha="left", fontsize=8.2, color="#18181b",
+            va="center", ha="left", fontsize=8.2, color=STIL.INK,
         )
 
     ax.set_yticks(range(len(df_plot)))
-    ax.set_yticklabels(df_plot["label"], fontsize=9.0, color="#111114")
+    ax.set_yticklabels(df_plot["label"], fontsize=9.0, color=STIL.INK)
 
     xmin = min(-22.0, float(df_plot["low"].min()) - 3.0)
     xmax = max(16.0, float(df_plot["high"].max()) + 9.5)
     ax.set_xlim(xmin, xmax)
 
     ax.set_xlabel(
-        "Effekt von Strukturwandel auf Veränderung des "
-        "Fortzugsrate-Gaps (Pp, 95-%-CI)",
-        fontsize=9.8, color="#111114",
+        "Strukturwandelregionen − übrige Kreise: Veränderung des "
+        "Fortzugsrate-Gaps (je 1.000 Ew., 95-%-KI)",
+        fontsize=9.8, color=STIL.INK,
     )
-    ax.set_title(title, fontsize=11.5, fontweight="bold", color="#111114", pad=12)
+    ax.set_title(title, fontfamily=STIL.TITEL, fontsize=13.5, fontweight="bold", color=STIL.INK, pad=14, loc="left", x=-0.27)
 
     legend_handles = [
         mlines.Line2D([], [], color=COL_BI, marker="o", lw=1.8,
@@ -335,7 +342,7 @@ def main() -> None:
     ax.legend(
         handles=legend_handles, loc="lower left",
         fontsize=8.3, frameon=True,
-        facecolor="#ffffff", edgecolor="#e5e7eb",
+        facecolor=STIL.BG, edgecolor=STIL.BG,
     )
 
     fig.tight_layout()

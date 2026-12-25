@@ -150,8 +150,9 @@ rmbh = [
     "374", "376", "377",
 
     # Oberfranken
+    # 474 = Forchheim gehört dazu, 471 = Landkreis Bamberg nicht
     "462", "463", "464",
-    "471", "472", "473", "475", "476",
+    "472", "473", "474", "475", "476",
     "477", "478", "479",
 
     # Mittelfranken
@@ -161,8 +162,8 @@ rmbh = [
     "661", "662", "671", "672", "673",
     "674", "675", "676", "677", "678", "679",
 
-    # Schwaben
-    "773",
+    # Schwaben (762 = Kaufbeuren)
+    "762", "773",
 ]
 
 
@@ -173,6 +174,10 @@ rmbh = [
 lr = set(lr)
 vr = set(vr)
 rmbh = set(rmbh)
+
+# Kontrolle: Die StMWi-Tabelle markiert 43 Kreise als RmbH.
+if len(rmbh) != 43:
+    raise ValueError(f"RmbH: {len(rmbh)} Kreise statt 43")
 
 # Prüfen, ob die Gebietskategorien sich überschneiden.
 if lr & vr:

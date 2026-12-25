@@ -3,7 +3,7 @@ scripts/plots/02_strukturwandel_karte.py
 
 Erzeugt die Bayern-Karte zum Strukturwandel der Industrie (Veränderung des
 Anteils des produzierenden Gewerbes 2013–2023 in Prozentpunkten).
-Farbskala: Orange (geschrumpft) -> Grau (stabil) -> Lila (gewachsen).
+Farbskala: Gold (geschrumpft) -> Grau (stabil) -> Lila (gewachsen).
 """
 import sys
 from pathlib import Path
@@ -19,6 +19,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
+
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
 
 try:
     import config as CFG
@@ -101,35 +108,35 @@ def main() -> None:
     vmin = -vmax
     print(f"Symmetrische Skala: {vmin:.2f} bis +{vmax:.2f}, n={len(vals)}")
 
-    # Feministische 7-stufige Palette (Orange -> Grau -> Lila)
-    colors = ["#b35806", "#e08214", "#fdb863", "#d9d9d9", "#e7d4e8", "#af8dc3", "#762a83"]
+    # 7-stufige Palette der Präsentation (Gold -> Grau -> Lila)
+    colors = STIL.DIVERGENT
     cmap = ListedColormap(colors)
     norm = BoundaryNorm(np.linspace(vmin, vmax, 8), cmap.N)
 
-    fig = plt.figure(figsize=(10.5, 11.2), facecolor="#ffffff")
+    fig = plt.figure(figsize=(10.5, 11.2), facecolor=STIL.BG)
     gs = fig.add_gridspec(2, 1, height_ratios=[4.6, 1.15], hspace=0.14)
 
     # --- Karte
     ax_map = fig.add_subplot(gs[0])
-    ax_map.set_facecolor("#f0f4f8") # Sanftes Eisblau
+    ax_map.set_facecolor(STIL.BG)
 
     plot_gdf.plot(
         column="_delta", cmap=cmap, norm=norm,
-        edgecolor="#888888", linewidth=0.55, # Graue Ränder
+        edgecolor=STIL.KARTE_RAND, linewidth=0.55, # Graue Ränder
         ax=ax_map,
-        missing_kwds={"color": "#e5e7eb", "edgecolor": "#6b7280", "hatch": "////"},
+        missing_kwds={"color": STIL.KARTE_LEER, "edgecolor": STIL.MUTED, "hatch": "////"},
     )
     ax_map.set_axis_off()
 
     # Titel
-    ax_map.text(0.0, 1.06, "Strukturwandel der Industrie", transform=ax_map.transAxes,
-                fontsize=17, fontweight="bold", color="#111114")
-    ax_map.text(0.0, 1.015, "Veränderung des Anteils des produzierenden Gewerbes (2013–2023) in Prozentpunkten",
-                transform=ax_map.transAxes, fontsize=10.2, color="#52525b")
+    ax_map.text(0.0, 1.06, "Strukturwandel: Produzierendes Gewerbe und Bau", transform=ax_map.transAxes,
+                fontfamily=STIL.TITEL, fontsize=20, fontweight="bold", color=STIL.INK)
+    ax_map.text(0.0, 1.015, "Veränderung des Anteils an allen Beschäftigten (WZ08 B–F), 2013–2023, in Prozentpunkten",
+                transform=ax_map.transAxes, fontsize=10.2, color=STIL.MUTED)
 
     # --- Legende
     ax_leg = fig.add_subplot(gs[1])
-    ax_leg.set_facecolor("#ffffff")
+    ax_leg.set_facecolor(STIL.BG)
     ax_leg.set_xlim(0, 1)
     ax_leg.set_ylim(0, 1)
     ax_leg.axis("off")
@@ -137,12 +144,12 @@ def main() -> None:
     box = mpatches.FancyBboxPatch(
         (0.02, 0.08), 0.96, 0.84,
         boxstyle="round,pad=0.02,rounding_size=0.03",
-        facecolor="#ffffff", edgecolor="#e5e7eb", linewidth=1.2,
+        facecolor=STIL.BG, edgecolor=STIL.BG, linewidth=1.2,
     )
     ax_leg.add_patch(box)
 
-    ax_leg.text(0.05, 0.74, f"Vorgeschlagene Farbskala (±{vmax:.1f} Pp, 98. Perzentil)",
-                transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color="#18181b")
+    ax_leg.text(0.05, 0.74, f"Veränderung in Prozentpunkten (gekappt bei ±{vmax:.1f}, 98. Perzentil) · schraffiert: Geheimhaltung".replace(".", ",", 1),
+                transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color=STIL.INK)
 
     n_steps = 7
     bar_x0, bar_w = 0.05, 0.90
@@ -157,14 +164,14 @@ def main() -> None:
         )
         ax_leg.add_patch(rect)
 
-    ax_leg.text(0.05, 0.31, f"{-vmax:.1f}", transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color="#111114", ha="left")
-    ax_leg.text(0.05, 0.17, "Industrie geschrumpft", transform=ax_leg.transAxes, fontsize=8.3, color="#71717a", ha="left")
+    ax_leg.text(0.05, 0.31, f"−{vmax:.1f}".replace(".", ","), transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color=STIL.INK, ha="left")
+    ax_leg.text(0.05, 0.17, "Anteil gesunken", transform=ax_leg.transAxes, fontsize=8.3, color=STIL.MUTED, ha="left")
 
-    ax_leg.text(0.50, 0.31, "0", transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color="#111114", ha="center")
-    ax_leg.text(0.50, 0.17, "Stabil", transform=ax_leg.transAxes, fontsize=8.3, color="#71717a", ha="center")
+    ax_leg.text(0.50, 0.31, "0", transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color=STIL.INK, ha="center")
+    ax_leg.text(0.50, 0.17, "Stabil", transform=ax_leg.transAxes, fontsize=8.3, color=STIL.MUTED, ha="center")
 
-    ax_leg.text(0.95, 0.31, f"+{vmax:.1f}", transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color="#111114", ha="right")
-    ax_leg.text(0.95, 0.17, "Industrie gewachsen", transform=ax_leg.transAxes, fontsize=8.3, color="#71717a", ha="right")
+    ax_leg.text(0.95, 0.31, f"+{vmax:.1f}".replace(".", ","), transform=ax_leg.transAxes, fontsize=9.5, fontweight="bold", color=STIL.INK, ha="right")
+    ax_leg.text(0.95, 0.17, "Anteil gestiegen", transform=ax_leg.transAxes, fontsize=8.3, color=STIL.MUTED, ha="right")
 
     fig.savefig(OUTPUT_FILE, dpi=300, bbox_inches="tight")
     plt.close(fig)

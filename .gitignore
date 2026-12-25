@@ -15,3 +15,6 @@ data/processed/abbildungen/
 
 # RawData (falls du sie nicht im Report-Ordner brauchst)
 data/raw/
+/.quarto/
+**/*.quarto_ipynb
+__pycache__/

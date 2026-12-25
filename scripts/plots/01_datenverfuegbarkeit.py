@@ -18,6 +18,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -127,13 +134,13 @@ def main() -> None:
     # ============================================================
     # Abbildung
     # ============================================================
-    fig = plt.figure(figsize=(11.5, 7.6), facecolor="#ffffff")
+    fig = plt.figure(figsize=(11.5, 7.6), facecolor=STIL.BG)
     gs = fig.add_gridspec(2, 1, height_ratios=[1.25, 0.95], hspace=0.52)
 
     # --- Oben: thematische Verteilung
     ax1 = fig.add_subplot(gs[0])
-    ax1.set_facecolor("#ffffff")
-    bars = ax1.bar(labels_top, vals_top, color="#b39ddb", width=0.45, edgecolor="none")
+    ax1.set_facecolor(STIL.BG)
+    bars = ax1.bar(labels_top, vals_top, color=STIL.LILA, width=0.45, edgecolor="none")
     for bar, v in zip(bars, vals_top):
         ax1.text(
             bar.get_x() + bar.get_width() / 2,
@@ -143,29 +150,29 @@ def main() -> None:
             va="bottom",
             fontsize=13,
             fontweight="bold",
-            color="#111114",
+            color=STIL.INK,
         )
     ax1.set_ylim(0, max(vals_top) * 1.25)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.spines["left"].set_visible(False)
-    ax1.spines["bottom"].set_color("#d4d4d8")
+    ax1.spines["bottom"].set_color(STIL.LINIE)
     ax1.set_yticks([])
-    ax1.tick_params(axis="x", length=0, labelsize=10.5, labelcolor="#3f3f46", pad=8)
+    ax1.tick_params(axis="x", length=0, labelsize=10.5, labelcolor=STIL.INK, pad=8)
     ax1.set_title(
         "01 · THEMATISCHE VERTEILUNG (ANZAHL DER INDIKATOREN)",
         loc="left",
         fontsize=9.5,
         fontweight="bold",
-        color="#52525b",
+        color=STIL.MUTED,
         pad=12,
     )
 
     # --- Unten: Geschlechterdifferenzierung
     ax2 = fig.add_subplot(gs[1])
-    ax2.set_facecolor("#ffffff")
-    ax2.barh([0], [pct_diff], color="#7e57c2", height=0.55)
-    ax2.barh([0], [pct_ges], left=[pct_diff], color="#b39ddb", height=0.55)
+    ax2.set_facecolor(STIL.BG)
+    ax2.barh([0], [pct_diff], color=STIL.LILA, height=0.55)
+    ax2.barh([0], [pct_ges], left=[pct_diff], color=STIL.HELLGRAU, height=0.55)
 
     ax2.text(
         pct_diff / 2,
@@ -175,7 +182,7 @@ def main() -> None:
         va="center",
         fontsize=18,
         fontweight="bold",
-        color="#ffffff",
+        color=STIL.WEISS,
     )
     ax2.text(
         pct_diff + pct_ges / 2,
@@ -185,7 +192,7 @@ def main() -> None:
         va="center",
         fontsize=18,
         fontweight="bold",
-        color="#111114",
+        color=STIL.INK,
     )
 
     ax2.set_xlim(0, 100)
@@ -198,7 +205,7 @@ def main() -> None:
         transform=ax2.transAxes,
         fontsize=9.5,
         fontweight="bold",
-        color="#52525b",
+        color=STIL.MUTED,
     )
     ax2.text(
         0.0,
@@ -207,18 +214,18 @@ def main() -> None:
         transform=ax2.transAxes,
         fontsize=11,
         fontweight="bold",
-        color="#111114",
+        color=STIL.INK,
     )
 
-    ax2.plot([0.01], [-0.48], marker="s", markersize=7, color="#7e57c2",
+    ax2.plot([0.01], [-0.48], marker="s", markersize=9, color=STIL.LILA,
              linestyle="None", transform=ax2.transAxes, clip_on=False)
     ax2.text(0.025, -0.48, "Geschlechterdifferenziert (Frauen & Männer getrennt)",
-             va="center", fontsize=9.2, color="#3f3f46", transform=ax2.transAxes)
+             va="center", fontsize=9.2, color=STIL.MUTED, transform=ax2.transAxes)
 
-    ax2.plot([0.62], [-0.48], marker="s", markersize=7, color="#b39ddb",
+    ax2.plot([0.62], [-0.48], marker="s", markersize=9, color=STIL.HELLGRAU,
              linestyle="None", transform=ax2.transAxes, clip_on=False)
     ax2.text(0.635, -0.48, "Nur Gesamtwerte (keine Trennung)",
-             va="center", fontsize=9.2, color="#3f3f46", transform=ax2.transAxes)
+             va="center", fontsize=9.2, color=STIL.MUTED, transform=ax2.transAxes)
 
     ax2.text(
         0.0,
@@ -227,18 +234,19 @@ def main() -> None:
         f'ausweist. Bei den übrigen {pct_ges} % der Indikatoren (z.B. Einwohnerdichte oder Bodenfläche) liegen nur Gesamtwerte vor.',
         va="top",
         fontsize=8.5,
-        color="#71717a",
+        color=STIL.MUTED,
         transform=ax2.transAxes,
     )
 
     fig.suptitle(
         "Datenverfügbarkeit im Überblick",
         x=0.125,
-        y=0.97,
+        y=0.985,
         ha="left",
-        fontsize=16,
+        fontsize=20,
+        fontfamily=STIL.TITEL,
         fontweight="bold",
-        color="#111114",
+        color=STIL.INK,
     )
 
     fig.savefig(OUTPUT_FILE, dpi=300, bbox_inches="tight")

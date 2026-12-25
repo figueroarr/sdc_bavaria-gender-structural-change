@@ -30,6 +30,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -69,9 +76,9 @@ REIHENFOLGE = [
 ]
 
 DIM_FARBEN = {
-    "Einkommen": "#1f4e78",
-    "Care": "#2e8b67",
-    "Prekarität": "#c68b18",
+    "Einkommen": STIL.LILA,
+    "Care": STIL.FLIEDER,
+    "Prekarität": STIL.GOLD,
 }
 
 
@@ -209,14 +216,14 @@ def main() -> None:
     dims = [r[1] for r in plot_rows]
     deltas = [r[2] for r in plot_rows]
     pvals = [r[3] for r in plot_rows]
-    colors = [DIM_FARBEN.get(d, "#2e8b67") for d in dims]
+    colors = [DIM_FARBEN.get(d, STIL.FLIEDER) for d in dims]
 
     fig, ax = plt.subplots(
         figsize=(13.5, max(6.5, 0.32 * len(labels) + 2.5)),
-        facecolor="#ffffff",
+        facecolor=STIL.BG,
     )
-    ax.set_facecolor("#ffffff")
-    ax.axvline(0, linestyle="--", color="#222226", linewidth=1.1, zorder=2)
+    ax.set_facecolor(STIL.BG)
+    ax.axvline(0, linestyle="--", color=STIL.INK, linewidth=1.1, zorder=2)
 
     y_pos = np.arange(len(labels))
     ax.barh(y_pos, deltas, height=0.68, color=colors, edgecolor="none", zorder=3)
@@ -229,17 +236,17 @@ def main() -> None:
             ax.text(
                 d_val + 0.012, idx, txt,
                 va="center", ha="left",
-                fontsize=7.8, color="#18181b",
+                fontsize=7.8, color=STIL.INK,
             )
         else:
             ax.text(
                 d_val - 0.012, idx, txt,
                 va="center", ha="right",
-                fontsize=7.8, color="#18181b",
+                fontsize=7.8, color=STIL.INK,
             )
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels, fontsize=8.3, color="#18181b")
+    ax.set_yticklabels(labels, fontsize=8.3, color=STIL.INK)
 
     # X-Achse: dynamisch um 0, plus 25 % Puffer
     max_abs = max(abs(min(deltas)), abs(max(deltas)), 0.1)
@@ -251,16 +258,16 @@ def main() -> None:
     ticks = ticks[np.abs(ticks) <= max_abs * 1.25]
     ax.set_xticks(ticks)
     ax.set_xticklabels([f"{t:+.1f}" if t != 0 else "0" for t in ticks],
-                       fontsize=9, color="#52525b")
+                       fontsize=9, color=STIL.MUTED)
     ax.set_xlabel(
         "Cliff's δ (Strukturwandelregionen − übrige Kreise; 0 = kein Unterschied)",
-        fontsize=10, color="#18181b", labelpad=8,
+        fontsize=10, color=STIL.INK, labelpad=8,
     )
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#9ca3af")
-    ax.spines["bottom"].set_color("#9ca3af")
+    ax.spines["left"].set_color(STIL.MUTED)
+    ax.spines["bottom"].set_color(STIL.MUTED)
 
     # ------------------------------------------------------------
     # 6. Titel + Subtitle (mit n pro Gruppe + Definition)
@@ -286,12 +293,12 @@ def main() -> None:
     else:
         subtitle = "Cliff's δ (Ja minus Nein)"
 
-    ax.set_title(titel, fontsize=12.5, fontweight="bold",
-                 color="#111114", pad=18)
+    ax.set_title(titel, fontfamily=STIL.TITEL, fontsize=17, fontweight="bold", loc="left",
+                 color=STIL.INK, pad=30)
     ax.text(
-        0.5, 1.02, subtitle,
-        transform=ax.transAxes, ha="center",
-        fontsize=9.5, color="#52525b",
+        0.0, 1.02, subtitle,
+        transform=ax.transAxes, ha="left",
+        fontsize=10.5, color=STIL.MUTED,
     )
 
     # Legende
@@ -304,8 +311,8 @@ def main() -> None:
         loc="lower right",
         fontsize=8.5,
         frameon=True,
-        facecolor="#ffffff",
-        edgecolor="#d4d4d8",
+        facecolor=STIL.BG,
+        edgecolor=STIL.BG,
     )
 
     fig.tight_layout()

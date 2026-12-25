@@ -28,20 +28,27 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="Report_files/libs/clipboard/clipboard.min.js"></script>
-<script src="Report_files/libs/quarto-html/tabby.min.js"></script>
-<script src="Report_files/libs/quarto-html/popper.min.js"></script>
-<script src="Report_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="Report_files/libs/quarto-html/anchor.min.js"></script>
-<link href="Report_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="Report_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Report_files/libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
-<link href="Report_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="report_files/libs/quarto-html/tabby.min.js"></script>
+<script src="report_files/libs/quarto-html/popper.min.js"></script>
+<script src="report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="report_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="report_files/libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="report_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="report_files/libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
+<script src="report_files/libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
+<script src="report_files/libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<link rel="stylesheet" href="styles.css">
+<meta cr-debug-mode="true">
+<meta cr-remove-header-space="false">
 
 
+<link rel="stylesheet" href="_extensions/qmd-lab/closeread/closeread.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -52,7 +59,6 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title">Wer profitiert vom Strukturwandel?</h1>
 <p class="author">Renata Figueroa</p>
 
-<p class="date">Invalid Date</p>
 </header>
 
 
@@ -138,7 +144,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="daten" class="page-section section-rose data-section">
 <h2 id="der-blinde-fleck-daten" class="anchored">03 Der blinde Fleck: Daten</h2>
 <p>Bevor es um den Strukturwandel geht, geht es um das Messen selbst: Ein wesentlicher Teil der Lebensrealität wird in den Kreisdaten nicht erfasst.</p>
-<h3 id="datenbasis-und-datenlücken" class="anchored">3.1 Datenbasis und Datenlücken</h3>
+<h3 id="datenbasis-quellen-und-ansatz" class="anchored">3.1 Datenbasis, Quellen und Ansatz</h3>
 <p>Der Querschnitt umfasst <strong>43 INKAR-Indikatoren</strong> für <strong>96 bayerische Kreise</strong> (25 kreisfreie Städte, 71 Landkreise), Bezugsjahr <strong>2023</strong>. Die Zeitreihe 2013/2023 ergänzt ihn.</p>
 <h4 id="matrix-vorhandene-vs.-fehlende-daten" class="anchored">Matrix: Vorhandene vs.&nbsp;fehlende Daten</h4>
 <p>Der Querschnitts-Master enthält 43 INKAR-Indikatoren (Bezugsjahr 2023). Die INKAR-Zeitreihe (2013 und 2023, 95 Indikatoren in 172 Wertespalten) schließt einen Teil der Lücken des Querschnitts.</p>
@@ -229,31 +235,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-datagap">
 <p><span class="eyebrow">Zentrale Beobachtung</span> Amtliche Statistiken erfassen Geschlecht überwiegend binär und bilden Sorge- und Pflegearbeit, Mental Load, Ehrenamt oder intersektionale Mehrfachbelastungen auf Kreisebene kaum ab. Diese Tätigkeiten werden überwiegend von Frauen geleistet, und sie entscheiden mit darüber, wer im Strukturwandel mobil sein kann und wer die Transformationskosten trägt.</p>
 </div>
-<h3 id="was-die-daten-zeigen-und-was-nicht" class="anchored">3.2 Was die Daten zeigen und was nicht</h3>
-<div id="fig-verfuegbarkeit" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig">
-<div aria-describedby="fig-verfuegbarkeit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/01_datenverfuegbarkeit.png" class="img-fluid">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-verfuegbarkeit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;1: Datenverfügbarkeit im Querschnitt: 22 Indikatoren geschlechterdifferenziert (51 %), 21 nur gesamt (49 %)
-</figcaption>
-</figure>
-</div>
-<p>Nach Geschlecht aufgeschlüsselt sind die Indikatoren nur in Bildung, Wanderung, Demografie und Geschlechterstruktur. Wo eine Differenzierung fehlt, kann Geschlecht nicht in die Bewertung eingehen.</p>
-<h3 id="wer-trägt-care" class="anchored">3.3 Wer trägt Care?</h3>
-<div id="fig-donut" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig">
-<div aria-describedby="fig-donut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/12_care_geschlecht_donut.png" class="img-fluid">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-donut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;2: Frauenanteil in der Bevölkerung und unter Empfänger:innen von Sozialleistungen; darunter nicht getrennt erfasste Dimensionen
-</figcaption>
-</figure>
-</div>
-<p>Die Ringe zeigen Anteile an den jeweiligen Gruppen, keine Quoten je Geschlecht. Ein höherer Frauenanteil unter den Empfänger:innen im Alter ist für sich genommen kein Gap, weil Frauen in dieser Altersgruppe ohnehin in der Mehrheit sind. Unbezahlte Sorgearbeit selbst wird nicht gemessen.</p>
-<h3 id="datenquellen" class="anchored">3.4 Datenquellen</h3>
+<h4 id="datenquellen" class="anchored">Datenquellen</h4>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -296,7 +278,7 @@ Abbildung&nbsp;2: Frauenanteil in der Bevölkerung und unter Empfänger:innen vo
 </tr>
 </tbody>
 </table>
-<h3 id="analytischer-ansatz" class="anchored">3.5 Analytischer Ansatz</h3>
+<h4 id="analytischer-ansatz" class="anchored">Analytischer Ansatz</h4>
 <ol type="1">
 <li><strong>Querschnitt 2023:</strong> Für alle Indikatorfamilien mit konsistenten Frauen- und Männerwerten wird der <strong>Gender-Gap (Frauen − Männer)</strong> je Kreis berechnet. Ausgeschlossen sind <em>Bevölkerung</em> (absolute Zahl) und <em>Auszubildende</em> (Gesamtwert je 1.000 SV-Beschäftigte, Geschlechterwerte als Anteile, nicht vergleichbar).</li>
 <li><strong>Strukturwandel:</strong> Ein Kreis gilt als Strukturwandelregion, wenn der Anteil von Produzierendem Gewerbe und Bau (WZ08 B–F) an den SV-Beschäftigten deutlich sinkt <strong>und</strong> die Beschäftigtenzahl in B–F absolut sinkt. Details im Abschnitt <em>Strukturwandel</em>.</li>
@@ -305,6 +287,50 @@ Abbildung&nbsp;2: Frauenanteil in der Bevölkerung und unter Empfänger:innen vo
 <li><strong>Multiples Testen:</strong> Für ergänzende Auswertungen werden Benjamini-Hochberg-q-Werte ausgewiesen. Nur die primäre Zielgröße wird unkorrigiert gelesen, weil sie vorab festgelegt wurde.</li>
 </ol>
 <p>Für Bereiche ohne amtliche Daten (Mental Load, unbezahlte Care-Arbeit) wird <strong>kein Ersatzdatensatz</strong> konstruiert; die Lücke selbst ist Gegenstand der Analyse.</p>
+<h3 id="was-die-daten-zeigen-und-was-nicht" class="anchored">3.2 Was die Daten zeigen und was nicht</h3>
+<div id="fig-verfuegbarkeit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-verfuegbarkeit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/01_datenverfuegbarkeit.png" class="img-fluid">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-verfuegbarkeit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1: Datenverfügbarkeit im Querschnitt: 22 Indikatoren geschlechterdifferenziert (51 %), 21 nur gesamt (49 %)
+</figcaption>
+</figure>
+</div>
+<p>Die Abbildung zeigt oben, welche Themenfelder die 43 Indikatoren des Querschnitts abdecken, und unten, wie viele davon einen Geschlechtsbezug haben: 22 von 43 (51 %) weisen Frauen- und Männerwerte oder einen Frauenanteil aus, bei 21 (49 %) liegen nur Gesamtwerte vor. Wo die Differenzierung fehlt, kann Geschlecht nicht in die Bewertung eingehen.</p>
+<p>Aber auch die Hälfte mit Geschlechtsbezug sagt noch nichts darüber, wer die Sorgearbeit leistet. Dafür muss man auf nationale Daten schauen.</p>
+<h3 id="test-abbildungen" class="anchored">TEST: Abbildungen</h3>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-test">
+<div class="narrative">
+<p>Dieser Text soll eine violette Testbox rechts anzeigen.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-test" class="sticky">
+<h1 id="test-sticky">TEST-STICKY</h1>
+<p>Wenn du diesen Text siehst, funktioniert Closeread!</p>
+</div>
+</div>
+</div>
+</div>
+<h3 id="wer-trägt-care" class="anchored">3.4 Wer trägt Care?</h3>
+<div id="fig-donut" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-donut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/12_care_geschlecht_donut.png" class="img-fluid">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-donut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;2: Frauenanteil in der Bevölkerung und unter Empfänger:innen von Sozialleistungen; darunter nicht getrennt erfasste Dimensionen
+</figcaption>
+</figure>
+</div>
+<p>Die Ringe zeigen Anteile an den jeweiligen Gruppen, keine Quoten je Geschlecht. Ein höherer Frauenanteil unter den Empfänger:innen im Alter ist für sich genommen kein Gap, weil Frauen in dieser Altersgruppe ohnehin in der Mehrheit sind. Unbezahlte Sorgearbeit selbst wird nicht gemessen.</p>
+<p><em>Mit dieser Lücke im Hinterkopf schauen wir auf das, was die Daten zeigen können: Bildung und Wanderung.</em></p>
 </div>
 <div id="querschnitt" class="page-section section-purple-light results-section">
 <h2 id="das-paradoxon-bildungsvorsprung-und-mobilität" class="anchored">04 Das Paradoxon: Bildungsvorsprung und Mobilität</h2>
@@ -332,7 +358,7 @@ Abbildung&nbsp;4: Gender-Gap der Fortzugsrate 2023 (Frauen − Männer, je 1.000
 </figcaption>
 </figure>
 </div>
-<p>Der Fortzugsrate-Gap ist in 96 von 96 Kreisen negativ: Männer ziehen dort häufiger fort. Auch der Zuzugsrate-Gap ist in 96 Kreisen negativ. Männer sind also meist in beide Richtungen mobiler; daraus folgt nicht, dass netto mehr Männer abwandern.</p>
+<p>Der Fortzugsrate-Gap ist in 96 von 96 Kreisen negativ: Männer ziehen dort häufiger fort. Auch der Zuzugsrate-Gap ist in 96 Kreisen negativ. Orange steht für negative Werte. Männer sind also meist in beide Richtungen mobiler; daraus folgt nicht, dass netto mehr Männer abwandern.</p>
 <h3 id="die-veränderung-20132023" class="anchored">4.3 Die Veränderung 2013–2023</h3>
 <div id="fig-delta-karte" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig">
@@ -344,12 +370,14 @@ Abbildung&nbsp;5: Veränderung des Fortzugsrate-Gaps (Frauen − Männer) 2013�
 </figcaption>
 </figure>
 </div>
-<p>Ein negativer Wert bedeutet, dass sich der Gap zuungunsten des Frauenwerts verschoben hat, die Fortzugsrate der Männer also relativ gestiegen ist.</p>
+<p>Ein negativer Wert bedeutet, dass der Gap (Frauen minus Männer) 2023 stärker negativ ist als 2013, der Abstand zu den Männern also gewachsen ist.</p>
+<p>In 76 von 96 Kreisen ist die Veränderung negativ (Median −3,6 je 1.000 Einwohner:innen). Der Abstand hat sich also in den meisten Kreisen vergrößert.</p>
+<p>Ob diese Verschiebung dort stärker ausfällt, wo die Industrie schrumpft, ist die Frage des nächsten Kapitels.</p>
 </div>
 <div id="strukturwandel" class="page-section section-purple-light results-section">
 <h2 id="die-strukturwandel-hypothese" class="anchored">05 Die Strukturwandel-Hypothese</h2>
 <p>Die naheliegende Vermutung lautet: Wo die Industrie schrumpft, verschiebt sich der Fortzugsrate-Gap. Die Daten stützen das nur begrenzt.</p>
-<h3 id="abgrenzung-der-strukturwandelregionen" class="anchored">Abgrenzung der Strukturwandelregionen</h3>
+<h3 id="abgrenzung-der-strukturwandelregionen" class="anchored">5.1 Abgrenzung der Strukturwandelregionen</h3>
 <p>Ein Kreis gilt als <strong>Strukturwandelregion</strong>, wenn (1) der Anteil von Produzierendem Gewerbe und Bau (WZ08 B–F) an allen sozialversicherungspflichtig Beschäftigten um mindestens 2,0 Prozentpunkte sinkt <strong>und</strong> (2) die Beschäftigtenzahl in B–F absolut um mindestens 50 Beschäftigte bzw. 1,0 % der B–F-Beschäftigten von 2013 (der größere Wert gilt) sinkt. Die zweite Bedingung trennt echten Beschäftigungsverlust von einem bloß sinkenden Anteil, der auch bei kräftigem Dienstleistungswachstum entsteht.</p>
 <p>Zwei Eigenschaften der Daten begrenzen die Definition:</p>
 <ul>
@@ -357,7 +385,7 @@ Abbildung&nbsp;5: Veränderung des Fortzugsrate-Gaps (Frauen − Männer) 2013�
 <li><strong>Quellenbruch:</strong> 2013 stammt aus Genesis (exakt), 2023 aus der BA (auf 10 gerundet). Kleine Veränderungen können Rundungs- oder Quellenartefakte sein; deshalb der Mindestverlust. Geheime Zellen (<code>*</code>) der BA bleiben leer, bekannte Teilsummen zählen nur dann als Untergrenze, wenn die geheimen Zellen höchstens 5 % der gemeldeten Arbeitsstellen der Gruppe tragen. Untergrenzen verkleinern B–F 2023 und begünstigen damit die Einstufung „Strukturwandel”; sie sind in den Skripten 10 und 11 markiert.</li>
 </ul>
 <p>Ergebnis: <strong>16 Strukturwandelregionen</strong>, <strong>74 übrige Kreise</strong> und <strong>6 Kreise ohne Einstufung</strong> (Geheimhaltung: Ingolstadt, Garmisch-Partenkirchen, Landshut, Stadt, Coburg, Stadt, Schweinfurt, Stadt, Haßberge). Fehlen vor allem kreisfreie Städte, ist der Vergleich für Städte nicht aussagekräftig.</p>
-<h3 id="wo-ist-der-industrielle-rückgang" class="anchored">5.1 Wo ist der industrielle Rückgang?</h3>
+<h3 id="wo-ist-der-industrielle-rückgang" class="anchored">5.2 Wo ist der industrielle Rückgang?</h3>
 <div id="fig-sw-karte" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig">
 <div aria-describedby="fig-sw-karte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -369,7 +397,7 @@ Abbildung&nbsp;6: Veränderung des Beschäftigtenanteils in WZ08 B–F, 2013–2
 </figure>
 </div>
 <p>Orange steht für einen sinkenden, Violett für einen steigenden Anteil. Starke Rückgänge zeigen sich unter anderem in Teilen Oberfrankens, rund um Regensburg, im Raum Passau und in Miesbach. Schraffierte Kreise haben keine Daten.</p>
-<h3 id="der-erste-gruppenvergleich" class="anchored">5.2 Der erste Gruppenvergleich</h3>
+<h3 id="der-erste-gruppenvergleich-querschnitt-2023" class="anchored">5.3 Der erste Gruppenvergleich (Querschnitt 2023)</h3>
 <div id="fig-regionstyp" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig">
 <div aria-describedby="fig-regionstyp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -380,13 +408,16 @@ Abbildung&nbsp;7: Fortzugsrate-Gap in stabilen Kreisen und Strukturwandelregione
 </figcaption>
 </figure>
 </div>
-<p>Im Querschnitt 2023 ist der mittlere Gap in den 16 Strukturwandelregionen größer als in den 74 übrigen Kreisen (−20,0 gegenüber −14,5 je 1.000 Einwohner:innen; 6 Kreise ohne Einstufung). Der Unterschied ist jedoch <strong>nicht signifikant</strong> (p = 0,196). Ein Zusammenhang mit dem Strukturwandel ist damit weder belegt noch ausgeschlossen.</p>
+<p>Im Querschnitt 2023 ist der mittlere Gap in den 16 Strukturwandelregionen stärker negativ als in den 74 übrigen Kreisen (−20,0 gegenüber −14,5 je 1.000 Einwohner:innen; 6 Kreise ohne Einstufung). Der Unterschied ist jedoch <strong>nicht signifikant</strong> (p = 0,196). Ein Zusammenhang mit dem Strukturwandel ist damit weder belegt noch ausgeschlossen.</p>
+<h3 id="die-primäre-zielgröße-veränderung-20132023" class="anchored">5.4 Die primäre Zielgröße: Veränderung 2013–2023</h3>
+<p>Der Querschnitt sagt nur etwas über 2023. Die vorab festgelegte Zielgröße ist die Veränderung des Gaps zwischen 2013 und 2023.</p>
 <p>Median der Veränderung: −4,09 in den 16 Strukturwandelregionen gegenüber −3,24 in den 74 übrigen Kreisen (p = 0,175, Cliff’s Delta −0,22). Differenz der Mittelwerte −6,05 (95-%-Bootstrap-Intervall −19,0 bis 3,1). <strong>Kein gesicherter Unterschied</strong>.</p>
 <p>Das Intervall ist breit und enthält die 0: Bei so wenigen Strukturwandelkreisen können auch merkliche Unterschiede unentdeckt bleiben. „Nicht signifikant” heißt hier nicht, dass es keinen Effekt gibt.</p>
-<h3 id="wie-belastbar-ist-das" class="anchored">5.3 Wie belastbar ist das?</h3>
+<h3 id="wie-belastbar-ist-das" class="anchored">5.5 Wie belastbar ist das?</h3>
 <p>Von den geprüften Spezifikationen schließt nur beim 1:1-Matching der Landkreise das 95-%-Intervall die Null aus (<a href="#fig-matching" class="quarto-xref">Abbildung&nbsp;12</a>, <a href="#fig-forest" class="quarto-xref">Abbildung&nbsp;13</a> im Anhang). Es war nicht die vorab festgelegte Hauptauswertung und ist ein Hinweis, kein Beleg.</p>
 <h4 id="einordnung" class="anchored">Einordnung</h4>
 <p>In der Gesamtschau ergibt sich ein differenziertes Bild. Die Richtung ist über alle Auswertungen hinweg dieselbe: <strong>Männer ziehen häufiger fort als Frauen</strong>, nicht umgekehrt. Ob dieser Abstand in Strukturwandelregionen anders wächst als anderswo, lässt sich in der primären Auswertung nicht sichern. Zusammenhänge im Querschnitt und im Zweizeitpunktvergleich sind keine Ursachen; Wanderungsraten können zudem durch Asyl-Aufnahmeeinrichtungen verzerrt sein (Ausreißer-Auswertung).</p>
+<p><em>Der Strukturwandel erklärt die Muster also nicht gesichert. Bleibt die Frage, ob Sorgearbeit als Rahmenbedingung eine Rolle spielen könnte.</em></p>
 </div>
 <div id="care" class="page-section section-rose-light results-section">
 <h2 id="care-als-möglicher-anker" class="anchored">06 Care als möglicher Anker</h2>
@@ -405,10 +436,11 @@ Abbildung&nbsp;8: A: Care-Last-Index je Kreis. B: Care-Last-Index und Teilzeitqu
 <p>Der Care-Last-Index ist ein z-Wert (höher = mehr Sorgelast): Mittel der Belastungsindikatoren (Pflegebedürftige, Alleinerziehende, Haushalte mit Kindern) minus Mittel der Entlastungsindikatoren (Betreuung, Pflegeangebote).</p>
 <p><strong>Achtung, vorläufig:</strong> Das korrigierte Ergebnis fehlt. Die Abbildung kann noch aus der fehlerhaften Berechnung stammen. <code>scripts/plots/11_care_last_index.py</code> ausführen.</p>
 <p><strong>Einschränkung:</strong> Dies ist eine Querschnittsbetrachtung auf Kreisebene. Sie belegt weder Kausalität noch individuelle Entscheidungen und sagt nichts über den Fortzugsrate-Gap.</p>
-<h3 id="kein-gesicherter-strukturwandel-effekt-bei-care-und-einkommen" class="anchored">6.2 Kein gesicherter Strukturwandel-Effekt bei Care und Einkommen</h3>
+<h3 id="strukturwandel-care-und-einkommen" class="anchored">6.2 Strukturwandel, Care und Einkommen</h3>
 <p>Verglichen wurden 17 Kennzahlen aus Care und Prekarität. Nach Korrektur für multiples Testen erreicht keine Kennzahl q &lt; 0,10; der kleinste q-Wert liegt bei 0,51 (Veränd. Einpersonenhaushalte, INKAR-Quartil, nur Landkreise).</p>
-<p>Der Einkommens-Gap in Euro (Frauen minus Männer, Medianeinkommen) liegt bei etwa −572 € in den Strukturwandelkreisen und −571 € in den übrigen (p = 0,986). Die Lücke besteht in beiden Gruppen und ist keine Besonderheit des Strukturwandels.</p>
-<p>Die Care-Last korreliert mit Teilzeit, für den Strukturwandel lässt sich nach Korrektur für multiples Testen jedoch kein Unterschied sichern. Das belegt nicht, dass es keinen gibt. Die Effektstärken aller Kennzahlen zeigt <a href="#fig-cliff" class="quarto-xref">Abbildung&nbsp;14</a> im Anhang.</p>
+<p>Der Einkommens-Gap in Euro (Frauen minus Männer, Medianeinkommen) liegt bei etwa −572 € in den Strukturwandelkreisen und −571 € in den übrigen (p = 0,986). Die Lücke besteht in beiden Gruppen und ist keine Besonderheit des Strukturwandels. Ein Unterschied zwischen den Gruppen ist nicht gesichert; die Lücke zeigt sich in beiden.</p>
+<p>Ob Care-Last und Teilzeit zusammenhängen (6.1) und ob sich Strukturwandelregionen bei Care, Einkommen und Prekarität unterscheiden (6.2), sind getrennte Fragen. Nicht signifikant heißt nicht, dass es keinen Unterschied gibt.</p>
+<p>Die Effektstärken aller Kennzahlen zeigt <a href="#fig-cliff" class="quarto-xref">Abbildung&nbsp;14</a> im Anhang.</p>
 </div>
 <div id="karten" class="page-section section-light results-section">
 <h2 id="karten-im-vergleich" class="anchored">07 Karten im Vergleich</h2>
@@ -447,8 +479,7 @@ Abbildung&nbsp;11: Veränderung des Fortzugsrate-Gaps 2013–2023 in drei Darste
 <div id="grenzen" class="page-section section-light requirements-section">
 <h2 id="grenzen-der-analyse" class="anchored">08 Grenzen der Analyse</h2>
 <h3 id="was-die-daten-nicht-zeigen" class="anchored">8.1 Was die Daten nicht zeigen</h3>
-<p>Zurück zum Anfang (<a href="#fig-verfuegbarkeit" class="quarto-xref">Abbildung&nbsp;1</a>):</p>
-<p>Mental Load und unbezahlte Care-Arbeit kommen in den Kreisdaten nicht vor. Aus datenfeministischer Sicht liegt hier die zentrale Leerstelle: Mögliche Kosten des Wandels könnten genau dort anfallen, wo nicht gezählt wird.</p>
+<p>Wie am Anfang gezeigt (<a href="#fig-verfuegbarkeit" class="quarto-xref">Abbildung&nbsp;1</a>), kommen Mental Load und unbezahlte Care-Arbeit in den Kreisdaten nicht vor. Aus datenfeministischer Sicht liegt hier die zentrale Leerstelle: Mögliche Kosten des Wandels könnten genau dort anfallen, wo nicht gezählt wird.</p>
 <h3 id="drei-limitationen" class="anchored">8.2 Drei Limitationen</h3>
 <ol type="1">
 <li><strong>Kleine Gruppe.</strong> 16 Strukturwandelkreise sind wenig; nicht signifikant heißt nicht „kein Effekt“.</li>
@@ -626,14 +657,14 @@ Abbildung&nbsp;16: Gender-Gaps der Fortzugs- und Zuzugsrate nach RmbH-Status
 <p>Der mediane Fortzugsrate-Gap liegt in RmbH-Kreisen (n = 42) bei −7,89, in den übrigen Kreisen (n = 54) bei −13,10. Das ist ein beschreibender Vergleich ohne Signifikanztest.</p>
 <h3 id="a.4-tabellen" class="anchored">A.4 Tabellen</h3>
 <details><summary>Indikatorfamilien</summary>
-<div class="cell" data-execution_count="14">
-<div id="tbl-indikatoren" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="14">
+<div class="cell" data-execution_count="16">
+<div id="tbl-indikatoren" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="16">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-indikatoren-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;1: Indikatorfamilien mit berechenbarem Gender-Gap
 </figcaption>
 <div aria-describedby="tbl-indikatoren-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="68">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -776,14 +807,14 @@ Tabelle&nbsp;1: Indikatorfamilien mit berechenbarem Gender-Gap
 </div>
 </details>
 <details><summary>Ranking Abitur-Gap</summary>
-<div class="cell" data-execution_count="15">
-<div id="tbl-ranking-abi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="15">
+<div class="cell" data-execution_count="17">
+<div id="tbl-ranking-abi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="17">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ranking-abi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;2: Top-5 und Bottom-5 Kreise für den Gender-Gap Schulabgänger:innen mit allgemeiner Hochschulreife
 </figcaption>
 <div aria-describedby="tbl-ranking-abi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="15">
+<div class="cell-output cell-output-display" data-execution_count="69">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -868,14 +899,14 @@ Tabelle&nbsp;2: Top-5 und Bottom-5 Kreise für den Gender-Gap Schulabgänger:inn
 </div>
 </details>
 <details><summary>Strukturwandelregionen und primäre Zielgröße</summary>
-<div class="cell" data-execution_count="16">
-<div id="tbl-sw-kreise" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="16">
+<div class="cell" data-execution_count="18">
+<div id="tbl-sw-kreise" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="18">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sw-kreise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;3: Strukturwandelregionen laut Hauptdefinition (sortiert nach Anteilsverlust B–F)
 </figcaption>
 <div aria-describedby="tbl-sw-kreise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="16">
+<div class="cell-output cell-output-display" data-execution_count="70">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1057,14 +1088,14 @@ Tabelle&nbsp;3: Strukturwandelregionen laut Hauptdefinition (sortiert nach Antei
 </figure>
 </div>
 </div>
-<div class="cell" data-execution_count="17">
-<div id="tbl-primaer" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="17">
+<div class="cell" data-execution_count="19">
+<div id="tbl-primaer" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="19">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-primaer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;4: Primäre Zielgröße in drei Teilmengen (Strukturwandel minus übrige Kreise)
 </figcaption>
 <div aria-describedby="tbl-primaer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="17">
+<div class="cell-output cell-output-display" data-execution_count="71">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1145,14 +1176,14 @@ Tabelle&nbsp;4: Primäre Zielgröße in drei Teilmengen (Strukturwandel minus ü
 </figure>
 </div>
 </div>
-<div class="cell" data-execution_count="18">
-<div id="tbl-ancova" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="18">
+<div class="cell" data-execution_count="20">
+<div id="tbl-ancova" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="20">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ancova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;5: ANCOVA: Fortzugsrate-Gap 2023 ~ Strukturwandel + Fortzugsrate-Gap 2013 (HC3-robuste Standardfehler)
 </figcaption>
 <div aria-describedby="tbl-ancova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="18">
+<div class="cell-output cell-output-display" data-execution_count="72">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1260,14 +1291,14 @@ Tabelle&nbsp;5: ANCOVA: Fortzugsrate-Gap 2023 ~ Strukturwandel + Fortzugsrate-Ga
 </div>
 </details>
 <details><summary>Robustheit, Kontrollmodelle und Matching</summary>
-<div class="cell" data-execution_count="19">
-<div id="tbl-ergaenzend" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="19">
+<div class="cell" data-execution_count="21">
+<div id="tbl-ergaenzend" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="21">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ergaenzend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;6: Ergänzende Zielgrößen, alle Kreise (Strukturwandel minus übrige)
 </figcaption>
 <div aria-describedby="tbl-ergaenzend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="19">
+<div class="cell-output cell-output-display" data-execution_count="73">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1356,14 +1387,14 @@ Tabelle&nbsp;6: Ergänzende Zielgrößen, alle Kreise (Strukturwandel minus übr
 </figure>
 </div>
 </div>
-<div class="cell" data-execution_count="20">
-<div id="tbl-inkar" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="20">
+<div class="cell" data-execution_count="22">
+<div id="tbl-inkar" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="22">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inkar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;7: Veränderung des Fortzugsrate-Gaps nach Definition des Strukturwandels (Ja minus Nein)
 </figcaption>
 <div aria-describedby="tbl-inkar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="20">
+<div class="cell-output cell-output-display" data-execution_count="74">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1502,14 +1533,14 @@ Tabelle&nbsp;7: Veränderung des Fortzugsrate-Gaps nach Definition des Strukturw
 </figure>
 </div>
 </div>
-<div class="cell" data-execution_count="21">
-<div id="tbl-kontrolle" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="21">
+<div class="cell" data-execution_count="23">
+<div id="tbl-kontrolle" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="23">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kontrolle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;8: Regressionsmodelle mit Kontrollvariablen (Skript 19)
 </figcaption>
 <div aria-describedby="tbl-kontrolle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="21">
+<div class="cell-output cell-output-display" data-execution_count="75">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -2032,14 +2063,14 @@ Tabelle&nbsp;8: Regressionsmodelle mit Kontrollvariablen (Skript 19)
 </figure>
 </div>
 </div>
-<div class="cell" data-execution_count="22">
-<div id="tbl-matching" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="22">
+<div class="cell" data-execution_count="24">
+<div id="tbl-matching" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="24">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;9: 1:1-Matching der Landkreise (Skript 19)
 </figcaption>
 <div aria-describedby="tbl-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="22">
+<div class="cell-output cell-output-display" data-execution_count="76">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -2104,14 +2135,14 @@ Tabelle&nbsp;9: 1:1-Matching der Landkreise (Skript 19)
 </div>
 </details>
 <details><summary>Care, Einkommen und Prekarität</summary>
-<div class="cell" data-execution_count="23">
-<div id="tbl-einkommen" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="23">
+<div class="cell" data-execution_count="25">
+<div id="tbl-einkommen" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="25">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-einkommen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;10: Einkommen 2023: Strukturwandel (Ja) vs.&nbsp;übrige Kreise (Nein), alle Kreise
 </figcaption>
 <div aria-describedby="tbl-einkommen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="23">
+<div class="cell-output cell-output-display" data-execution_count="77">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -2224,14 +2255,14 @@ Tabelle&nbsp;10: Einkommen 2023: Strukturwandel (Ja) vs.&nbsp;übrige Kreise (Ne
 </figure>
 </div>
 </div>
-<div class="cell" data-execution_count="24">
-<div id="tbl-care" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="24">
+<div class="cell" data-execution_count="26">
+<div id="tbl-care" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="26">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-care-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabelle&nbsp;11: Care und Prekarität: Vergleich Strukturwandel vs.&nbsp;übrige Kreise, alle Kreise (q = Benjamini-Hochberg)
 </figcaption>
 <div aria-describedby="tbl-care-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="24">
+<div class="cell-output cell-output-display" data-execution_count="78">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {

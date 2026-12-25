@@ -2,7 +2,7 @@
 scripts/plots/13_fortzugsgap_2023_karte.py
 
 Bayernkarte des Fortzugsrate-Gaps 2023 (Frauen − Männer, je 1.000 Ew.)
-Mit feministischer Farbskala (Lila-Grau-Orange) und diskreter Legende.
+Mit der Farbskala der Präsentation (Gold-Grau-Lila) und diskreter Legende.
 """
 import sys
 from pathlib import Path
@@ -19,6 +19,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -34,8 +41,7 @@ GAPS_FILE = PROCESSED_DIR / "analyse_gaps_kreise.csv"
 MASTER_FILE = PROCESSED_DIR / "inkar_bayern_2023_master_final.csv"
 OUTPUT_FILE = FIGURES_DIR / "13_fortzugsgap_2023_karte.png"
 
-FARBE_SW_BOUNDARY = "#111114"
-FARBE_SW_HALO = "#F1C40F"
+FARBE_SW_BOUNDARY = STIL.INK
 
 
 def add_custom_legend(fig, limit, cmap, desc_left, desc_mid, desc_right):
@@ -47,12 +53,12 @@ def add_custom_legend(fig, limit, cmap, desc_left, desc_mid, desc_right):
     box = mpatches.FancyBboxPatch(
         (0.02, 0.05), 0.96, 0.9,
         boxstyle="round,pad=0.02,rounding_size=0.03",
-        facecolor="#ffffff", edgecolor="#e5e7eb", linewidth=1.2
+        facecolor=STIL.BG, edgecolor=STIL.BG, linewidth=1.2
     )
     ax_leg.add_patch(box)
 
-    ax_leg.text(0.05, 0.75, "Vorgeschlagene Farbskala", 
-                fontsize=9.5, fontweight="bold", color="#18181b")
+    ax_leg.text(0.05, 0.75, "Frauen − Männer, je 1.000 Ew. (Enden gekappt) · dunkel umrandet: Strukturwandelregionen", 
+                fontsize=9.5, fontweight="bold", color=STIL.INK)
 
     n_steps = 7
     bar_x0, bar_w = 0.05, 0.90
@@ -60,17 +66,17 @@ def add_custom_legend(fig, limit, cmap, desc_left, desc_mid, desc_right):
     for i in range(n_steps):
         rect = mpatches.Rectangle(
             (bar_x0 + i * step_w + 0.002, 0.45), step_w - 0.004, 0.16,
-            facecolor=cmap(i), edgecolor="white", linewidth=0.5
+            facecolor=cmap(i), edgecolor=STIL.BG, linewidth=0.5
         )
         ax_leg.add_patch(rect)
 
-    ax_leg.text(0.05, 0.30, f"{-limit:.1f}", fontsize=9.5, fontweight="bold", color="#111114", ha="left")
-    ax_leg.text(0.05 + bar_w/2, 0.30, "0", fontsize=9.5, fontweight="bold", color="#111114", ha="center")
-    ax_leg.text(0.05 + bar_w, 0.30, f"+{limit:.1f}", fontsize=9.5, fontweight="bold", color="#111114", ha="right")
+    ax_leg.text(0.05, 0.30, f"−{limit:.1f}".replace(".", ","), fontsize=9.5, fontweight="bold", color=STIL.INK, ha="left")
+    ax_leg.text(0.05 + bar_w/2, 0.30, "0", fontsize=9.5, fontweight="bold", color=STIL.INK, ha="center")
+    ax_leg.text(0.05 + bar_w, 0.30, f"+{limit:.1f}".replace(".", ","), fontsize=9.5, fontweight="bold", color=STIL.INK, ha="right")
 
-    ax_leg.text(0.05, 0.15, desc_left, fontsize=8.3, color="#71717a", ha="left")
-    ax_leg.text(0.05 + bar_w/2, 0.15, desc_mid, fontsize=8.3, color="#71717a", ha="center")
-    ax_leg.text(0.05 + bar_w, 0.15, desc_right, fontsize=8.3, color="#71717a", ha="right")
+    ax_leg.text(0.05, 0.15, desc_left, fontsize=8.3, color=STIL.MUTED, ha="left")
+    ax_leg.text(0.05 + bar_w/2, 0.15, desc_mid, fontsize=8.3, color=STIL.MUTED, ha="center")
+    ax_leg.text(0.05 + bar_w, 0.15, desc_right, fontsize=8.3, color=STIL.MUTED, ha="right")
 
 
 def main() -> None:
@@ -114,34 +120,33 @@ def main() -> None:
     limit = max(abs(vmin), abs(vmax), 1.0) # Symmetrie erzwingen
     print(f"Symmetrische Skala: {-limit:.2f} bis +{limit:.2f}, n={len(vals)}")
 
-    # Feministische 7-stufige Palette (Lila -> Grau -> Orange)
-    colors = ["#b35806", "#e08214", "#fdb863", "#d9d9d9", "#e7d4e8", "#af8dc3", "#762a83"]
+    # 7-stufige Palette der Präsentation (Gold -> Grau -> Lila)
+    colors = STIL.DIVERGENT
     cmap = ListedColormap(colors)
     norm = BoundaryNorm(np.linspace(-limit, limit, 8), cmap.N)
 
-    fig, ax = plt.subplots(figsize=(10.5, 11.5), facecolor="#ffffff")
+    fig, ax = plt.subplots(figsize=(10.5, 11.5), facecolor=STIL.BG)
     ax.set_position([0.02, 0.20, 0.96, 0.70])
-    ax.set_facecolor("#f0f4f8") # Sanftes Eisblau statt Weiß
+    ax.set_facecolor(STIL.BG)
 
     plot_df.plot(
         column="gap_Fortzugsrate",
         cmap=cmap, norm=norm,
-        edgecolor="#888888", linewidth=0.55, # Graue Ränder
+        edgecolor=STIL.KARTE_RAND, linewidth=0.55, # Graue Ränder
         ax=ax,
-        missing_kwds={"color": "#e5e7eb", "edgecolor": "#6b7280", "hatch": "////"},
+        missing_kwds={"color": STIL.KARTE_LEER, "edgecolor": STIL.MUTED, "hatch": "////"},
     )
 
     sw_gdf = plot_df[plot_df["_is_sw"]]
     if not sw_gdf.empty:
         sw_gdf.boundary.plot(ax=ax, color=FARBE_SW_BOUNDARY, linewidth=2.1)
-        sw_gdf.boundary.plot(ax=ax, color=FARBE_SW_HALO, linewidth=0.9, linestyle="--")
 
     ax.set_axis_off()
 
-    ax.text(0.5, 1.06, "Gender-Gap der Fortzugsrate in Bayern 2023 (Frauen − Männer)",
-            transform=ax.transAxes, ha="center", fontsize=12, fontweight="bold", color="#111114")
-    ax.text(0.5, 1.02, "Je 1.000 Einwohner:innen · negative Werte = Männer ziehen häufiger fort",
-            transform=ax.transAxes, ha="center", fontsize=9.5, color="#52525b")
+    ax.text(0.0, 1.06, "Gender-Gap der Fortzugsrate in Bayern 2023 (Frauen − Männer)",
+            transform=ax.transAxes, ha="left", fontfamily=STIL.TITEL, fontsize=17, fontweight="bold", color=STIL.INK)
+    ax.text(0.0, 1.02, "Je 1.000 Einwohner:innen · negative Werte = Männer ziehen häufiger fort",
+            transform=ax.transAxes, ha="left", fontsize=10.5, color=STIL.MUTED)
 
     add_custom_legend(fig, limit, cmap, 
                       "Männer ziehen häufiger fort", "Gleichstand", "Frauen ziehen häufiger fort")

@@ -1,23 +1,17 @@
 """
 scripts/plots/12_care_geschlecht_donut.py
 
-Konzentrischer Donut: Wer trägt Care in Bayern (2023)?
+Konzentrischer Donut: Was lässt sich in Bayern 2023 nach Geschlecht messen?
 
-Zeigt NUR die geschlechterdifferenzierten Paare, die in INKAR wirklich
-als Frauen- UND Männer-Wert vorliegen:
-  1. Bevölkerung gesamt
-  2. Grundsicherung im Alter (Altersarmut)
+Ringe (Frauenanteil, aus INKAR):
+  1. Bevölkerung gesamt (Vergleichswert, keine Care-Dimension)
+  2. SGB II-Empfänger:innen
+  3. Grundsicherung im Alter (Altersarmut)
 
-Die Info-Box benennt explizit, welche zentralen Care-Dimensionen in
-INKAR NICHT geschlechterdifferenziert sind — das ist der feministische
-Kern: "Was nicht gezählt wird, zählt nicht."
-
-WICHTIG: Teilzeit wird NICHT als Ring gezeigt, weil die verfügbaren
-Spalten ('Teilzeitbeschäftige Frauen__2023' = 39-59 % und
-'Teilzeitbeschäftigte__2023' = 20-37 %) QUOTEN sind, keine Anzahlen.
-Aus Quoten allein lässt sich der Frauen-Anteil an allen Teilzeit-
-beschäftigten nicht berechnen, ohne die absoluten Beschäftigtenzahlen
-nach Geschlecht (die in INKAR fehlen).
+ACHTUNG Einheiten: Fast alle INKAR-Werte sind QUOTEN je Kreis (%, je 100
+Einwohner, Euro je Person), keine Personenzahlen. Sie dürfen nicht über die
+Kreise summiert werden. Ring 2 und 3 und die Info-Box zeigen deshalb den
+ungewichteten Mittelwert der 96 Kreise. Nur die Bevölkerung wird summiert.
 
 Datenquellen:
 - data/processed/inkar_bayern_zeitreihe.csv (Skript 15)
@@ -38,6 +32,13 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+PLOTS_DIR = Path(__file__).resolve().parent
+if str(PLOTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PLOTS_DIR))
+import praesentation_stil as STIL
+
+STIL.aktivieren()
+
 try:
     import config as CFG
     PROCESSED_DIR = Path(getattr(CFG, "PROCESSED_DIR", PROJECT_ROOT / "data" / "processed"))
@@ -54,8 +55,8 @@ OUTPUT_FILE = FIGURES_DIR / "12_care_geschlecht_donut.png"
 
 JAHR = 2023
 
-COL_FRAUEN = "#6d28d9"
-COL_MAENNER = "#9ca3af"
+COL_FRAUEN = STIL.LILA
+COL_MAENNER = STIL.GRAU
 
 
 def fmt_deutsch(val, decimals=0):
@@ -64,9 +65,10 @@ def fmt_deutsch(val, decimals=0):
     return f"{val:,.{decimals}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def summiere(df, col):
+def mittel(df, col):
+    """Ungewichteter Mittelwert der Kreise (INKAR liefert Quoten)."""
     if df is not None and col in df.columns:
-        return pd.to_numeric(df[col], errors="coerce").sum()
+        return pd.to_numeric(df[col], errors="coerce").mean()
     return np.nan
 
 
@@ -98,20 +100,18 @@ def baue_ringe(zr, master):
     else:
         print("  ⚠ Bevölkerung: keine Frauen/Männer-Paare gefunden.")
 
-    # --- Ring 2: Grundsicherung im Alter ---
-    f_gr = summiere(zr, f"Weibliche Empfänger von Grundsicherung im Alter (Altersarmut)__{JAHR}")
-    m_gr = summiere(zr, f"Männliche Empfänger von Grundsicherung im Alter (Altersarmut)__{JAHR}")
-    if pd.notna(f_gr) and pd.notna(m_gr) and (f_gr + m_gr) > 0:
-        ringe.append({
-            "label": "Grundsicherung im Alter",
-            "frauen": f_gr, "maenner": m_gr,
-            "anteil_frauen": f_gr / (f_gr + m_gr) * 100,
-        })
-        print(f"  ✓ Grundsicherung im Alter: {fmt_deutsch(f_gr)} Frauen, "
-              f"{fmt_deutsch(m_gr)} Männer "
-              f"({f_gr / (f_gr + m_gr) * 100:.1f} %)")
-    else:
-        print("  ⚠ Grundsicherung im Alter: keine Paare.")
+    # --- Ring 2 und 3: Frauenanteil in %, Mittelwert der Kreise ---
+    for label, col in [
+        ("SGB II-Empfänger:innen", f"Weibliche SGB II-Empfänger__{JAHR}"),
+        ("Grundsicherung im Alter",
+         f"Weibliche Empfänger von Grundsicherung im Alter (Altersarmut)__{JAHR}"),
+    ]:
+        anteil = mittel(zr, col)
+        if pd.notna(anteil):
+            ringe.append({"label": label, "anteil_frauen": anteil})
+            print(f"  ✓ {label}: {anteil:.1f} % Frauen (Mittel der Kreise)")
+        else:
+            print(f"  ⚠ {label}: Spalte '{col}' fehlt.")
 
     return ringe
 
@@ -141,38 +141,38 @@ def main() -> None:
         )
 
     # ------------------------------------------------------------
-    # Fehlende Dimensionen für Info-Box
+    # Info-Box: was sonst vorliegt und was fehlt (Mittelwerte der Kreise)
     # ------------------------------------------------------------
-    pflege = summiere(zr, f"Pflegebedürftige__{JAHR}")
-    allein = summiere(zr, f"Alleinerziehende erwerbsfähige Leistungsberechtigte__{JAHR}")
-    sgb2_f = summiere(zr, f"Weibliche SGB II-Empfänger__{JAHR}")
-    alg1_f = summiere(zr, f"ALG I-Leistungen Frauen__{JAHR}")
-    tz_f_avg = pd.to_numeric(zr.get(f"Teilzeitbeschäftige Frauen__{JAHR}"), errors="coerce").mean() \
-        if f"Teilzeitbeschäftige Frauen__{JAHR}" in zr.columns else np.nan
-    tz_ges_avg = pd.to_numeric(zr.get(f"Teilzeitbeschäftigte__{JAHR}"), errors="coerce").mean() \
-        if f"Teilzeitbeschäftigte__{JAHR}" in zr.columns else np.nan
+    pflege = mittel(zr, f"Pflegebedürftige__{JAHR}")
+    allein = mittel(zr, f"Alleinerziehende erwerbsfähige Leistungsberechtigte__{JAHR}")
+    alg1_f = mittel(zr, f"ALG I-Leistungen Frauen__{JAHR}")
+    alg1_m = mittel(zr, f"ALG I-Leistungen Männer__{JAHR}")
+    tz_f = mittel(zr, f"Teilzeitbeschäftige Frauen__{JAHR}")
+    tz_ges = mittel(zr, f"Teilzeitbeschäftigte__{JAHR}")
 
-    info_zeilen = [
-        ("Pflegebedürftige", f"{fmt_deutsch(pflege)} – nur Gesamtzahl", "geschlechtsblind"),
-        ("Alleinerziehende (Leistungsberechtigte)", f"{fmt_deutsch(allein)} – nur Gesamtzahl", "geschlechtsblind"),
-        ("SGB II-Empfänger:innen", f"{fmt_deutsch(sgb2_f)} Frauen – Männer fehlt", "unvollständig"),
-        ("ALG I-Leistungen", f"{fmt_deutsch(alg1_f)} € Frauen – Männer fehlt", "unvollständig"),
-        ("Teilzeit",
-         f"Frauen-Quote ⌀{tz_f_avg:.1f} % vs. Gesamt ⌀{tz_ges_avg:.1f} %"
-         if pd.notna(tz_f_avg) and pd.notna(tz_ges_avg) else "–",
-         "kein Paar (nur Quoten)"),
-        ("Mental Load / unbezahlte Sorgearbeit", "–", "nicht erfasst"),
+    info_bloecke = [
+        ("Nicht erfasst", [
+            "Unbezahlte Sorgearbeit und Mental Load",
+        ]),
+        ("Nur als Gesamtwert, ohne Geschlecht", [
+            f"Pflegebedürftige: {fmt_deutsch(pflege, 1)} je 100 Einwohner:innen",
+            f"Alleinerziehende: {fmt_deutsch(allein, 1)} % der erwerbsfähigen Leistungsberechtigten (SGB II)",
+        ]),
+        ("Nach Geschlecht vorhanden, aber nicht als Anteil", [
+            f"Teilzeitquote: Frauen {fmt_deutsch(tz_f, 1)} %, alle Beschäftigten {fmt_deutsch(tz_ges, 1)} %",
+            f"Arbeitslosengeld I im Monat: Frauen {fmt_deutsch(alg1_f)} €, Männer {fmt_deutsch(alg1_m)} €",
+        ]),
     ]
 
     # ------------------------------------------------------------
     # Plot
     # ------------------------------------------------------------
-    fig, ax = plt.subplots(figsize=(11.5, 9.5), facecolor="#ffffff")
-    ax.set_facecolor("#ffffff")
+    fig, ax = plt.subplots(figsize=(11.5, 9.5), facecolor=STIL.BG)
+    ax.set_facecolor(STIL.BG)
 
     outer_radius = 1.0
-    ring_width = 0.28
-    gap = 0.05
+    ring_width = 0.19
+    gap = 0.04
     label_positions = []
 
     for i, ring in enumerate(ringe):
@@ -186,7 +186,7 @@ def main() -> None:
             startangle=90,
             counterclock=False,
             colors=[COL_FRAUEN, COL_MAENNER],
-            wedgeprops=dict(width=ring_width, edgecolor="#ffffff", linewidth=2.0),
+            wedgeprops=dict(width=ring_width, edgecolor=STIL.BG, linewidth=2.0),
         )
 
         mid_angle_rad = np.deg2rad(90 - anteil_f / 2)
@@ -196,7 +196,7 @@ def main() -> None:
             r_mid * np.sin(mid_angle_rad),
             f"{anteil_f:.1f} %".replace(".", ","),
             ha="center", va="center",
-            fontsize=14, fontweight="bold", color="#ffffff",
+            fontsize=12, fontweight="bold", color=STIL.WEISS,
         )
 
         label_positions.append((ring, radius))
@@ -210,17 +210,17 @@ def main() -> None:
             xytext=(1.15, y_pos),
             ha="left", va="center",
             fontsize=10.5, fontweight="bold",
-            color="#111114",
-            arrowprops=dict(arrowstyle="-", color="#9ca3af", linewidth=0.8),
+            color=STIL.INK,
+            arrowprops=dict(arrowstyle="-", color=STIL.MUTED, linewidth=0.8),
         )
 
     # Mitte
-    ax.text(0, 0.08, "Wer trägt", ha="center", va="center",
-            fontsize=14, fontweight="bold", color="#111114")
+    ax.text(0, 0.09, "Wer trägt", ha="center", va="center",
+            fontfamily=STIL.TITEL, fontsize=15, fontweight="bold", color=STIL.INK)
     ax.text(0, -0.06, "Care?", ha="center", va="center",
-            fontsize=14, fontweight="bold", color="#111114")
+            fontfamily=STIL.TITEL, fontsize=15, fontweight="bold", color=STIL.INK)
     ax.text(0, -0.22, "Bayern 2023", ha="center", va="center",
-            fontsize=9.5, color="#52525b")
+            fontsize=9.5, color=STIL.MUTED)
 
     ax.legend(
         handles=[
@@ -234,34 +234,33 @@ def main() -> None:
     # ------------------------------------------------------------
     # Info-Box: was fehlt und warum
     # ------------------------------------------------------------
-    info_text = "NICHT geschlechterdifferenziert in INKAR:\n"
-    for name, detail, status in info_zeilen:
-        info_text += f"  ✗  {name}\n     {detail}  ·  {status}\n"
-
-    info_text += "\n→ Die größten Care-Kategorien sind geschlechtsblind erfasst."
+    info_text = "Was INKAR zu Care und Armut sonst liefert (Mittelwert der 96 Kreise)\n"
+    for titel, zeilen in info_bloecke:
+        info_text += f"\n{titel}\n" + "\n".join(f"   ·  {z}" for z in zeilen) + "\n"
+    info_text = info_text.rstrip("\n")
 
     ax.text(
-        0.5, -0.18, info_text,
+        0.5, -0.10, info_text,
         transform=ax.transAxes,
-        ha="center", va="top",
-        fontsize=9.0, color="#374151",
+        ha="center", va="top", multialignment="left",
+        fontsize=9.5, color=STIL.INK,
         linespacing=1.5,
         bbox=dict(
-            boxstyle="round,pad=0.7",
-            facecolor="#f9fafb", edgecolor="#e5e7eb", linewidth=1.0,
+            boxstyle="square,pad=1.0",
+            facecolor=STIL.GELB, edgecolor="none", linewidth=1.0,
         ),
     )
 
     fig.suptitle(
-        "«Wer trägt Care?» — Geschlechterverteilung in Bayern 2023",
-        x=0.5, y=1.00, ha="center",
-        fontsize=15, fontweight="bold", color="#111114",
+        "Wer trägt Care? Die Daten zeigen es kaum",
+        x=0.5, y=0.94, ha="center",
+        fontfamily=STIL.TITEL, fontsize=19, fontweight="bold", color=STIL.INK,
     )
     ax.text(
         0.5, 1.04,
-        f"Anteil Frauen (violett) vs. Männer (grau) — {len(ringe)} von 8 Care-Dimensionen sind geschlechterdifferenziert",
+        "Frauenanteil in Bayern 2023 (INKAR). Messbar sind Bevölkerung und Armut, unbezahlte Sorgearbeit fehlt.",
         transform=ax.transAxes, ha="center", va="bottom",
-        fontsize=10, color="#52525b",
+        fontsize=10, color=STIL.MUTED,
     )
 
     ax.set_xlim(-1.15, 2.3)
@@ -269,12 +268,12 @@ def main() -> None:
     ax.set_aspect("equal")
     ax.axis("off")
 
-    fig.savefig(OUTPUT_FILE, dpi=300, bbox_inches="tight")
+    fig.savefig(OUTPUT_FILE, dpi=300, bbox_inches="tight", pad_inches=0.35)
     plt.close(fig)
 
     print(f"\nGespeichert: {OUTPUT_FILE}")
     print(f"  Ringe im Donut: {len(ringe)}")
-    print(f"  Fehlende Dimensionen in Info-Box: {len(info_zeilen)}")
+    print(f"  Blöcke in der Info-Box: {len(info_bloecke)}")
 
 
 if __name__ == "__main__":
