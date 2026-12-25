@@ -10,7 +10,7 @@ Ringe (Frauenanteil, aus INKAR):
 
 ACHTUNG Einheiten: Fast alle INKAR-Werte sind QUOTEN je Kreis (%, je 100
 Einwohner, Euro je Person), keine Personenzahlen. Sie dürfen nicht über die
-Kreise summiert werden. Ring 2 und 3 und die Info-Box zeigen deshalb den
+Kreise summiert werden. Ring 2 und 3 zeigen deshalb den
 ungewichteten Mittelwert der 96 Kreise. Nur die Bevölkerung wird summiert.
 
 Datenquellen:
@@ -141,33 +141,9 @@ def main() -> None:
         )
 
     # ------------------------------------------------------------
-    # Info-Box: was sonst vorliegt und was fehlt (Mittelwerte der Kreise)
-    # ------------------------------------------------------------
-    pflege = mittel(zr, f"Pflegebedürftige__{JAHR}")
-    allein = mittel(zr, f"Alleinerziehende erwerbsfähige Leistungsberechtigte__{JAHR}")
-    alg1_f = mittel(zr, f"ALG I-Leistungen Frauen__{JAHR}")
-    alg1_m = mittel(zr, f"ALG I-Leistungen Männer__{JAHR}")
-    tz_f = mittel(zr, f"Teilzeitbeschäftige Frauen__{JAHR}")
-    tz_ges = mittel(zr, f"Teilzeitbeschäftigte__{JAHR}")
-
-    info_bloecke = [
-        ("Nicht erfasst", [
-            "Unbezahlte Sorgearbeit und Mental Load",
-        ]),
-        ("Nur als Gesamtwert, ohne Geschlecht", [
-            f"Pflegebedürftige: {fmt_deutsch(pflege, 1)} je 100 Einwohner:innen",
-            f"Alleinerziehende: {fmt_deutsch(allein, 1)} % der erwerbsfähigen Leistungsberechtigten (SGB II)",
-        ]),
-        ("Nach Geschlecht vorhanden, aber nicht als Anteil", [
-            f"Teilzeitquote: Frauen {fmt_deutsch(tz_f, 1)} %, alle Beschäftigten {fmt_deutsch(tz_ges, 1)} %",
-            f"Arbeitslosengeld I im Monat: Frauen {fmt_deutsch(alg1_f)} €, Männer {fmt_deutsch(alg1_m)} €",
-        ]),
-    ]
-
-    # ------------------------------------------------------------
     # Plot
     # ------------------------------------------------------------
-    fig, ax = plt.subplots(figsize=(11.5, 9.5), facecolor=STIL.BG)
+    fig, ax = plt.subplots(figsize=(11.5, 8.2), facecolor=STIL.BG)
     ax.set_facecolor(STIL.BG)
 
     outer_radius = 1.0
@@ -231,29 +207,9 @@ def main() -> None:
         ncol=2, frameon=False, fontsize=10,
     )
 
-    # ------------------------------------------------------------
-    # Info-Box: was fehlt und warum
-    # ------------------------------------------------------------
-    info_text = "Was INKAR zu Care und Armut sonst liefert (Mittelwert der 96 Kreise)\n"
-    for titel, zeilen in info_bloecke:
-        info_text += f"\n{titel}\n" + "\n".join(f"   ·  {z}" for z in zeilen) + "\n"
-    info_text = info_text.rstrip("\n")
-
-    ax.text(
-        0.5, -0.10, info_text,
-        transform=ax.transAxes,
-        ha="center", va="top", multialignment="left",
-        fontsize=9.5, color=STIL.INK,
-        linespacing=1.5,
-        bbox=dict(
-            boxstyle="square,pad=1.0",
-            facecolor=STIL.GELB, edgecolor="none", linewidth=1.0,
-        ),
-    )
-
     fig.suptitle(
         "Wer trägt Care? Die Daten zeigen es kaum",
-        x=0.5, y=0.94, ha="center",
+        x=0.5, y=0.96, ha="center",
         fontfamily=STIL.TITEL, fontsize=19, fontweight="bold", color=STIL.INK,
     )
     ax.text(
@@ -273,7 +229,6 @@ def main() -> None:
 
     print(f"\nGespeichert: {OUTPUT_FILE}")
     print(f"  Ringe im Donut: {len(ringe)}")
-    print(f"  Blöcke in der Info-Box: {len(info_bloecke)}")
 
 
 if __name__ == "__main__":

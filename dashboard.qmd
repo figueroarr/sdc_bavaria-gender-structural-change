@@ -1,6 +1,6 @@
 ---
 title: "Wer profitiert vom Strukturwandel?"
-subtitle: "Dashboard zum Datenprojekt"
+subtitle: "Datenprojekt · Renata Figueroa"
 author: "Renata Figueroa"
 lang: de
 format:
@@ -43,7 +43,7 @@ def cfg(name, default=None):
 # ---------------------------------------------------------------
 # Farben wie im Bericht (styles.css) und in den Karten
 # ---------------------------------------------------------------
-LILA = "#5A2391"
+LILA = "#4B1683"
 FLIEDER = "#F4F1F9"
 INK = "#121014"
 GRAU = "#C9C2D3"
@@ -132,6 +132,7 @@ def kurz(name):
     return name
 
 
+
 # ---------------------------------------------------------------
 # Kreisgrenzen: Pfad aus config.py oder erste passende Datei in data/
 # ---------------------------------------------------------------
@@ -174,6 +175,15 @@ def lade_geo():
 
 GEO = lade_geo()
 
+# Fertige Abbildungen aus figures/ (gleiches Farbschema wie im Bericht)
+def abb(datei, alt, aktiv=False):
+    """<img> für eine Abbildung aus figures/; fehlt die Datei, steht dort ein Hinweis."""
+    if not Path("figures", datei).exists():
+        return f'<p class="quelle">Abbildung figures/{datei} fehlt. Bitte zuerst die Plot-Skripte ausführen.</p>'
+    klasse = "abb aktiv" if aktiv else "abb"
+    return f'<img class="{klasse}" src="figures/{datei}" alt="{alt}" loading="lazy">'
+
+
 # Zufallsversatz für die Punkte im Streifendiagramm (fest, damit es gleich aussieht)
 rng = np.random.default_rng(7)
 KREISE = sorted(df["kreisname"].dropna().unique().tolist())
@@ -210,74 +220,75 @@ dict(icon="arrow-left-right", value=int((w < 0).sum()))
 dict(icon="eye-slash", value=f"{N_GETRENNT} von {N_INDIKATOREN}")
 ```
 
-## Karte und Erklärung {height="640px"}
+## Karte und Erklärung {height="760px"}
 
-### Karte {width=65%}
+### Karte {width=66%}
 
 ```{python}
 #| title: "Abstand zwischen Frauen und Männern je Kreis"
+# Farbstufen wie in den Karten des Berichts: Ocker = Männer höher, Lila = Frauen höher
+STUFEN = ["#9A6200", "#E0A400", "#FFDD7A", "#DEDDDA", "#D0B8E8", "#9B6BCB", "#4B1683"]
+# Stufen ohne Übergang: jede Farbe gilt für ein Siebtel der Skala (Grenzen exakt k/7)
+STUFEN_SKALA = [[round(k / 7, 6), c] for i, c in enumerate(STUFEN) for k in (i, i + 1)]
+
+
 def karte():
     fig = go.Figure()
-    # Grundfläche, damit Kreise ohne Wert grau erscheinen
+    # Grundfläche: Kreise ohne Wert
     fig.add_trace(go.Choropleth(
         geojson=GEO, featureidkey="properties.Kennziffer", locations=df["Kennziffer"],
-        z=np.zeros(len(df)), colorscale=[[0, "#DCD6E5"], [1, "#DCD6E5"]], showscale=False,
-        marker_line_color="white", marker_line_width=0.5, hoverinfo="skip", name="keine Angabe"))
-    spalten = list(IND)
+        z=np.zeros(len(df)), colorscale=[[0, "#EEEAF3"], [1, "#EEEAF3"]], showscale=False,
+        marker_line_color="#A9A6AE", marker_line_width=0.5, hoverinfo="skip"))
 
     def werte(c):
-        """Farbwerte, Grenzen und Hover-Texte für einen Indikator."""
         v = df[c]
-        grenze = float(np.nanpercentile(v.abs(), 98)) or 1.0
-        hover = np.stack([df["kreisname"], df["gruppe"],
-                          v.map(lambda x: de(x, 1, True) + " " + EINHEIT[c])], axis=-1)
-        return v.clip(-grenze, grenze), grenze, hover
+        # Symmetrisch um 0 wie in den Berichtskarten; einzelne Ausreißer (z. B. Bamberg, Stadt)
+        # würden sonst fast alles grau machen, deshalb reicht die Skala bis zum 95. Perzentil
+        g = float(np.nanpercentile(v.abs(), 95)) or 1.0
+        hover = np.stack([df["kreisname"], df["gruppe"], v.map(lambda x: de(x, 1, True) + " " + EINHEIT[c])], axis=-1)
+        striche = dict(tickvals=[-g, 0, g],
+                       ticktext=[f"≤ {de(-g, 1)}<br>Männer höher", "0<br>Gleichstand", f"≥ {de(g, 1)}<br>Frauen höher"])
+        return v.clip(-g, g), g, hover, striche
 
-    def striche(g):
-        """Beschriftung der Farbleiste: Zahlen plus Bedeutung an den Enden."""
-        return dict(tickvals=[-g, -g / 2, 0, g / 2, g],
-                    ticktext=[f"{de(-g, 0)} Männer höher", de(-g / 2, 0), "0", de(g / 2, 0), f"{de(g, 0)} Frauen höher"])
-
-    z0, g0, h0 = werte(spalten[0])
+    spalten = list(IND)
+    z0, g0, h0, s0 = werte(spalten[0])
     fig.add_trace(go.Choropleth(
         geojson=GEO, featureidkey="properties.Kennziffer", locations=df["Kennziffer"],
-        z=z0, zmin=-g0, zmax=g0, zmid=0, colorscale=SKALA, customdata=h0,
+        z=z0, zmin=-g0, zmax=g0, colorscale=STUFEN_SKALA, customdata=h0,
         hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]}<br>%{customdata[2]}<extra></extra>",
-        marker_line_color="white", marker_line_width=0.4, name="Wert",
-        colorbar=dict(title=dict(text=EINHEIT[spalten[0]], side="right"), thickness=12, len=0.75,
-                      outlinewidth=0, tickfont=dict(size=12), tickmode="array", **striche(g0))))
+        marker_line_color="#A9A6AE", marker_line_width=0.5,
+        colorbar=dict(orientation="h", x=0.5, xanchor="center", y=0, yanchor="top", len=0.75, thickness=14,
+                      outlinewidth=0, tickfont=dict(size=12), tickmode="array", ticks="", **s0,
+                      title=dict(text=EINHEIT[spalten[0]], side="top", font=dict(size=12)))))
     knoepfe = []
     for c in spalten:
-        z, g, h = werte(c)
+        z, g, h, st = werte(c)
         knoepfe.append(dict(label=kurz(IND[c]), update={
             "z": [[None if pd.isna(x) else float(x) for x in z]], "zmin": [-g], "zmax": [g],
             "customdata": [h.tolist()], "colorbar.title.text": EINHEIT[c],
-            "colorbar.tickvals": [striche(g)["tickvals"]], "colorbar.ticktext": [striche(g)["ticktext"]]}))
+            "colorbar.tickvals": [st["tickvals"]], "colorbar.ticktext": [st["ticktext"]]}))
     sw = df[df["gruppe"] == "Strukturwandelregion"]
     fig.add_trace(go.Choropleth(
         geojson=GEO, featureidkey="properties.Kennziffer", locations=sw["Kennziffer"],
         z=np.zeros(len(sw)), colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]], showscale=False,
-        marker_line_color=INK, marker_line_width=2.2, hoverinfo="skip", name="Strukturwandelregion"))
-    fig.update_layout(
-        geo=dict(fitbounds="locations", visible=False, bgcolor="rgba(0,0,0,0)"),
-        margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor="rgba(0,0,0,0)",
-        font=SCHRIFT, hoverlabel=dict(font=SCHRIFT, bgcolor="white", bordercolor=INK))
+        marker_line_color="#2A0E4F", marker_line_width=2.0, hoverinfo="skip"))
+    # Mercator statt Plattkarte, damit Bayern nicht in die Breite gezogen wird
+    fig.update_geos(projection_type="mercator", fitbounds="locations", visible=False, bgcolor="rgba(0,0,0,0)")
+    fig.update_layout(margin=dict(l=0, r=0, t=0, b=64), paper_bgcolor="rgba(0,0,0,0)",
+                      font=SCHRIFT, hoverlabel=dict(font=SCHRIFT, bgcolor="white", bordercolor=INK))
     return fig, knoepfe
 
 
 def auswahlfeld(knoepfe):
-    """Ein normales Auswahlfeld über der Karte; es tauscht nur die Farbwerte aus."""
-    import json, html
-    optionen = "".join(f'<option value="{i}">{html.escape(k["label"])}</option>'
-                       for i, k in enumerate(knoepfe))
+    """Auswahlfeld über der Karte; es tauscht nur die Farbwerte aus."""
+    import html
+    optionen = "".join(f'<option value="{i}">{html.escape(k["label"])}</option>' for i, k in enumerate(knoepfe))
     daten = json.dumps([k["update"] for k in knoepfe], allow_nan=False)
     # Plotly lädt sonst eine Weltkarte aus dem Netz; die brauchen wir nicht (Hintergrund ist aus)
     leer = '{"type":"Topology","arcs":[],"objects":{"coastlines":{"type":"GeometryCollection","geometries":[]},"land":{"type":"GeometryCollection","geometries":[]},"ocean":{"type":"GeometryCollection","geometries":[]},"lakes":{"type":"GeometryCollection","geometries":[]},"rivers":{"type":"GeometryCollection","geometries":[]},"countries":{"type":"GeometryCollection","geometries":[]},"subunits":{"type":"GeometryCollection","geometries":[]}},"transform":{"scale":[0.036003600360036005,0.018001800180018002],"translate":[-180,-90]}}'
     return HTML(f"""
 <script>window.PlotlyGeoAssets = {{topojson: {{world_110m: {leer}}}}};</script>
-<label class="feld kartenwahl"><span>Indikator auf der Karte</span>
-  <select>{optionen}</select>
-</label>
+<label class="feld kartenwahl"><select aria-label="Indikator auf der Karte">{optionen}</select></label>
 <script>
 (() => {{
   const feld = document.currentScript.previousElementSibling.querySelector("select");
@@ -292,27 +303,31 @@ def auswahlfeld(knoepfe):
 
 
 if GEO is None:
-    print("Keine Kreisgrenzen gefunden. Bitte in scripts/config.py GEOJSON = 'Pfad/zur/Datei' setzen.")
+    from plotly.offline import get_plotlyjs
+    display(HTML("<p>Keine Kreisgrenzen gefunden. Bitte in scripts/config.py GEOJSON = 'Pfad/zur/Datei' setzen.</p>"
+                 f"<script>{get_plotlyjs()}</script>"))
 else:
     fig, knoepfe = karte()
     display(auswahlfeld(knoepfe))
     display(fig)
 ```
 
-### Lesehilfe {width=35%}
+### Lesehilfe {width=34%}
 
 ::: {.card title="So liest du die Karte"}
-Orange heißt, der Wert der Männer ist höher. Lila heißt, der Wert der Frauen ist höher. Grau sind Kreise ohne Angabe.
-
-Schwarz umrandet sind die `{python} N_SW` Strukturwandelregionen. Dort ist der Anteil von Produzierendem Gewerbe und Bau von 2013 bis 2023 deutlich gesunken.
-
-Fahr mit der Maus über einen Kreis, dann siehst du den genauen Wert.
+::: {.lesehilfe}
+- []{.feld-farbe style="background:#E0A400"} **Ocker und Gelb:** Der Wert der Männer ist höher.
+- []{.feld-farbe style="background:#9B6BCB"} **Lila:** Der Wert der Frauen ist höher.
+- []{.feld-farbe style="background:#DEDDDA"} **Grau:** ausgeglichen
+- []{.feld-farbe .feld-rand} **Dunkle Umrandung:** die `{python} N_SW` Strukturwandelregionen, starker Rückgang von Produzierendem Gewerbe und Bau 2013–2023
+- []{.bi .bi-cursor .feld-symbol} Fahr mit der Maus über einen Kreis, dann siehst du den genauen Wert.
+:::
 :::
 
 ::: {.card title="Was die Karte nicht zeigt"}
+::: {.hinweis}
 Die Karte zeigt nur, was amtlich gezählt wird. Für unbezahlte Sorgearbeit, Mental Load und Ehrenamt gibt es auf Kreisebene keine Zahlen. Darum geht es auf der Seite „Was fehlt“.
-
-Alle Werte als sortierte Liste stehen unter „Kreise vergleichen“.
+:::
 :::
 
 # Kreise vergleichen {scrolling="false"}
@@ -340,7 +355,7 @@ opt_kreis = '<option value="">keiner</option>' + "".join(
 felder = "".join(
     f'<div class="kreisfeld"><i style="background:{f}"></i>'
     f'<select id="vg-k{i}" aria-label="Kreis {i + 1}">{opt_kreis}</select></div>'
-    for i, f in enumerate(["#121014", "#0E7C7B", "#B5179E", "#2F5DA8"]))
+    for i, f in enumerate(["#121014", "#C99400", "#8E5CC7", "#0E7C7B"]))
 print(f"""
 <label class="feld"><span>Indikator</span><select id="vg-ind">{opt_ind}</select></label>
 <div class="feld"><span>Kreise markieren (bis zu vier)</span>{felder}</div>
@@ -355,8 +370,8 @@ Darunter siehst du die gewählten Kreise bei allen Indikatoren auf einmal.
 ```{=html}
 <script>
 (() => {
-  const FARBEN = ["#121014", "#0E7C7B", "#B5179E", "#2F5DA8"];
-  const LILA = "#5A2391", INK = "#121014";
+  const FARBEN = ["#121014", "#C99400", "#8E5CC7", "#0E7C7B"];
+  const LILA = "#4B1683", INK = "#121014";
   const KURZGRUPPE = {"Strukturwandelregion": "Strukturwandel", "Übrige Kreise": "übrige", "Ohne Einstufung": "ohne Einstufung"};
   const SCHRIFT = {family: "Nunito, system-ui, sans-serif", color: INK, size: 14};
   const fmt = x => x == null ? "n. v." :
@@ -476,57 +491,37 @@ Darunter siehst du die gewählten Kreise bei allen Indikatoren auf einmal.
 
 # Strukturwandel
 
-## Ergebnis {height="420px"}
+## Ergebnis {height="560px"}
 
-### Primäre Zielgröße {width=60%}
+### Abbildung {width=62%}
 
 ```{python}
-#| title: "Wächst der Abstand beim Fortzug in Strukturwandelregionen stärker?"
-f = Path("data/processed/analyse_gaps_zeitreihe.csv")
-spalten = ["Zielgröße", "Teilmenge", "Differenz (Mittel)", "CI95 unten", "CI95 oben"]
-ZR = pd.read_csv(f, sep=";") if f.exists() else pd.DataFrame()
-def forest():
-    z = ZR[ZR["Zielgröße"] == "Fortzugsrate-Gap Veränderung"].iloc[::-1]
-    farbe = [LILA if (o < 0 or u > 0) else "#6B6478" for u, o in zip(z["CI95 unten"], z["CI95 oben"])]
-    fig = go.Figure(go.Scatter(
-        x=z["Differenz (Mittel)"], y=z["Teilmenge"], mode="markers",
-        marker=dict(size=15, color=farbe, line=dict(color="white", width=2)),
-        error_x=dict(type="data", symmetric=False, thickness=6, width=0, color=GRAU,
-                     array=z["CI95 oben"] - z["Differenz (Mittel)"],
-                     arrayminus=z["Differenz (Mittel)"] - z["CI95 unten"]),
-        customdata=np.stack([z["CI95 unten"].map(de), z["CI95 oben"].map(de),
-                             z["Differenz (Mittel)"].map(lambda x: de(x, 2, True))], axis=-1),
-        hovertemplate="<b>%{y}</b><br>Differenz: %{customdata[2]}<br>"
-                      "95 %: %{customdata[0]} bis %{customdata[1]}<extra></extra>"))
-    fig.add_vline(x=0, line_dash="dash", line_color=INK)
-    fig.update_layout(
-        xaxis=dict(title="Unterschied zu den übrigen Kreisen, je 1.000 Einw. (Punkt mit 95-%-Intervall)",
-                   zeroline=False, gridcolor="#DED8E8"),
-        yaxis=dict(title=None), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=10, r=20, t=10, b=10), showlegend=False,
-        font=dict(**SCHRIFT, size=14), hoverlabel=dict(font=SCHRIFT, bgcolor="white", bordercolor=INK))
-    return fig
-
-
-if not set(spalten) <= set(ZR.columns):
-    print("analyse_gaps_zeitreihe.csv fehlt oder hat andere Spaltennamen.")
-else:
-    display(forest())
+#| output: asis
+print(abb("09b_strukturwandel_einfluss.png", "Unterschied der Veränderung des Fortzugsrate-Gaps mit 95-%-Intervallen", True))
 ```
 
-### Einordnung {width=40%}
+### Einordnung {width=38%}
 
 ::: {.card title="Was heißt das?"}
 Jeder Punkt zeigt, wie viel stärker oder schwächer der Abstand beim Fortzug in Strukturwandelregionen gewachsen ist als in den übrigen Kreisen. Der Balken ist das 95-%-Intervall.
 
-Reicht ein Balken über die gestrichelte Nulllinie, bleibt das Ergebnis offen. So ist es bei der vorab festgelegten Hauptauswertung: Sie findet keinen gesicherten Unterschied.
+Reicht ein Balken über die Nulllinie, bleibt das Ergebnis offen. So ist es bei der vorab festgelegten Hauptauswertung: Sie findet keinen gesicherten Unterschied.
 
-Mit `{python} N_SW` Strukturwandelregionen ist die Gruppe klein. Einen kleinen Effekt würde die Auswertung deshalb leicht übersehen.
+Nur der Vergleich von zwölf ähnlichen Landkreis-Paaren zeigt einen schwachen Hinweis. Mit `{python} N_SW` Strukturwandelregionen ist die Gruppe klein, ein kleiner Effekt wäre deshalb leicht zu übersehen.
 
 [Alle Berechnungen, auch das Matching, stehen im Anhang des Berichts.]{.quelle}
 :::
 
-## Liste
+## Details {height="620px"}
+
+### Regionstyp {width=45%}
+
+```{python}
+#| output: asis
+print(abb("03_fortzugsgap_regionstyp.png", "Gender-Gap der Fortzugsrate 2023 in stabilen Regionen und Strukturwandelregionen", True))
+```
+
+### Liste {width=55%}
 
 ```{python}
 #| title: "Die Strukturwandelregionen im Einzelnen"
@@ -539,6 +534,7 @@ zeilen = "".join("<tr>" + "".join(f'<td{"" if i == 0 else " class=zahl"}>{v}</td
                  for r in sw.sort_values("Kreis").itertuples(index=False))
 HTML(f'<div class="tabellenrahmen"><table class="tabelle"><thead><tr>{kopf}</tr></thead><tbody>{zeilen}</tbody></table></div>')
 ```
+
 
 # Was fehlt
 
@@ -564,7 +560,7 @@ dict(icon="people", value="fehlt")
 
 ## Matrix {height="640px"}
 
-### Tabelle {width=60%}
+### Tabelle {width=55%}
 
 ::: {.card title="Welche Daten es nach Geschlecht gibt"}
 | Bereich | Querschnitt 2023 | Zeitreihe 2013/2023 | Anmerkung |
@@ -582,7 +578,30 @@ dict(icon="people", value="fehlt")
 | Ehrenamt | [nein]{.fehlt} | [nein]{.fehlt} | nicht in amtlichen Regionaldaten |
 :::
 
-### Warum das wichtig ist {width=40%}
+### Verfügbarkeit {width=45%}
+
+```{python}
+#| output: asis
+print(abb("01_datenverfuegbarkeit.png", "Anteil der Indikatoren mit getrennten Werten für Frauen und Männer", True))
+```
+
+## National {height="620px"}
+
+### Donut {width=32%}
+
+```{python}
+#| output: asis
+print(abb("12_care_geschlecht_donut.png", "Geschlechterverteilung der Care-Indikatoren in Bayern 2023", True))
+```
+
+### Mental Load {width=38%}
+
+```{python}
+#| output: asis
+print(abb("15_mental_load.png", "Mental Load: Anteil der Mütter und Väter, die Aufgaben überwiegend selbst übernehmen", True))
+```
+
+### Warum das wichtig ist {width=30%}
 
 ::: {.card title="Was nicht gezählt wird, zählt nicht"}
 Amtliche Statistiken kennen beim Geschlecht meist nur Frau und Mann. Sorge- und Pflegearbeit, Mental Load und Ehrenamt tauchen in den Kreisdaten kaum auf.
@@ -591,5 +610,5 @@ Diese Arbeit leisten vor allem Frauen. Bundesweit liegt der Gender Care Gap bei 
 
 Wer Strukturwandel nur an Arbeitsplätzen und Einkommen misst, sieht einen großen Teil der Arbeit von Frauen also gar nicht.
 
-[Quellen: INKAR (BBSR), Bundesagentur für Arbeit, Destatis; D’Ignazio und Klein (2020).]{.quelle}
+[Quellen: INKAR (BBSR), Bundesagentur für Arbeit, Destatis (ZVE 2022), hkk Gesundheitsreport 2025; D’Ignazio und Klein (2020).]{.quelle}
 :::

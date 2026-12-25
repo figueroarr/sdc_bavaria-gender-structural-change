@@ -125,3 +125,63 @@ a:focus-visible, select:focus-visible, button:focus-visible, .nav-link:focus-vis
   outline: 3px solid $violett !important; outline-offset: 2px;
 }
 #quarto-skip-link, #quarto-skip-link:focus { border: 1px solid transparent !important; }
+
+// ===== Überblick nach Entwurf: helle Karten, ruhigere Hierarchie =====
+$karte-weiss: #FFFFFF;
+$rand-hell:   #E7E2EF;
+body, .quarto-dashboard-content { background: #F4F1F8; }
+
+// Kopfzeile: mehr Luft, Untertitel mit Quelle und Stand in eigener Zeile
+.navbar { background: #F4F1F8 !important; padding-top: 1rem; padding-bottom: .9rem; }
+.navbar-title { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; }
+.navbar-title-text a { font-size: 1.45rem; font-weight: 700; }
+.navbar .navbar-subtitle { display: block; font-size: .95rem; color: $grau !important; margin: 0; }
+.navbar .navbar-author { display: none !important; }
+.navbar .nav-link { font-weight: 500; color: #3E3850 !important; }
+.navbar .nav-link.active, .navbar .nav-link.active:hover { background: #E9E2F5 !important; color: $tinte !important; font-weight: 600; }
+.navbar .nav-link:hover { background: #EEE9F6 !important; }
+
+// Karten: weiß, feiner Rand, kaum Schatten
+.card { background: $karte-weiss; border: 1px solid $rand-hell; border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(43, 15, 74, .04), 0 2px 8px rgba(43, 15, 74, .04); }
+.card-header { font-size: 1.05rem; font-weight: 600; padding: 1.1rem 1.4rem .3rem; }
+
+// Kennzahlen: alle gleich hell, Zahl oben, Erklärung darunter
+.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box.html-fill-item.html-fill-container,
+.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box.html-fill-item.html-fill-container:has([data-icon="eye-slash"]) {
+  background-color: $karte-weiss !important; color: $tinte !important;
+  border: 1px solid $rand-hell !important; border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(43, 15, 74, .04), 0 2px 8px rgba(43, 15, 74, .04) !important;
+}
+.bslib-value-box .value-box-area { justify-content: flex-start !important; }
+.bslib-value-box .value-box-value { order: 1; font-weight: 600 !important; color: $tinte !important; margin: 0 0 .35rem; }
+.bslib-value-box .value-box-title { order: 2; color: $grau !important; font-size: 1rem; max-width: 30ch; }
+.bslib-value-box:has([data-icon="eye-slash"]) .value-box-title { color: $grau !important; }
+.bslib-value-box:has([data-icon="eye-slash"]) .value-box-value { color: $tinte !important; }
+
+// Fertige Abbildungen behalten ihren lila Hintergrund
+.card:has(.abb) { background: #F6F0FC; }
+
+// Lesehilfe: Liste mit Farbfeldern
+.lesehilfe ul { list-style: none; padding: 0; margin: .2rem 0 0; display: grid; gap: .85rem; }
+.lesehilfe li { position: relative; padding-left: 2.1rem; line-height: 1.45; }
+.lesehilfe b, .lesehilfe strong { font-weight: 700; color: $tinte; }
+.feld-farbe, .feld-symbol { position: absolute; left: 0; top: .1rem; }
+.feld-farbe { display: block; width: 1.3rem; height: 1.3rem; border-radius: 4px; }
+.feld-rand { border: 2px solid #2A0E4F; background: transparent; }
+.feld-symbol { font-size: 1.15rem; color: $tinte; line-height: 1.2; }
+
+// Hinweis als ruhiger Kasten mit Akzent links
+.hinweis { flex: none; align-self: stretch; background: #F6F2FB; border-left: 4px solid $violett; border-radius: 10px; padding: 1rem 1.2rem; }
+.hinweis p { margin: 0; }
+
+.navbar .navbar-brand-container, .navbar .navbar-title { display: flex !important; flex-direction: column !important; align-items: flex-start !important; }
+.navbar .navbar-title > div { display: block !important; margin: 0 !important; }
+.navbar .navbar-title > .navbar-author { display: none !important; }
+.navbar .navbar-collapse { justify-content: flex-end; }
+.navbar .navbar-nav { margin-left: auto; align-items: center; }
+.navbar .navbar-nav .nav-item { display: flex; align-items: center; }
+.navbar .nav-link { line-height: 1.3; }
+.card-body:has(.hinweis) { display: block !important; }
+.card table thead th, table.tabelle thead th { --bs-table-bg: #FFFFFF; background: #FFFFFF !important; }
+.card:has(.abb) table thead th { background: #F6F0FC !important; }
